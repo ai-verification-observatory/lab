@@ -56,12 +56,12 @@ Never edit `src/data/` by hand: rerun the indexer and commit its output.
 | `scripts/` | `index.mjs`, the indexer that writes `src/data/` |
 | `src/data/` | the committed snapshot every page is built from |
 | `src/lib/` | typed access to the snapshot, relations, Markdown rendering, number formatting |
-| `src/app/` | the shell (`layout.tsx`) and one folder per view, each with its `page.tsx` and a stylesheet scoped under the view's root class |
+| `src/app/` | the shell (`layout.tsx`) and one folder per view, each with its `page.tsx`; an index view may add a stylesheet scoped under its root class. Detail pages share the inspector layout in `src/styles/` |
 | `src/components/`, `src/styles/` | shared components, the design tokens and the component styles |
 | `next.config.ts` | Next.js settings: trailing slashes, as the URLs were first published |
 | `.github/workflows/` | CI: check and build on every pull request and push to `main` |
 | `public/` | files served as they are (the icon) |
-| `.impeccable/` | design-tool records: the Map's direction contract |
+| `.impeccable/` | design-tool records: the Overview's direction contract and the detector settings; `review/` holds local screenshots and is ignored by git |
 
 Add a row for each top-level folder you create.
 

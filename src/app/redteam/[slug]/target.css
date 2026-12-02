@@ -1,4 +1,0 @@
-/* Scoped to this view: every rule sits under .p-target. */
-.p-target {
-  .src { display: block !important; line-height: 1.4; }
-}
