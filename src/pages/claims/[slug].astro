@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Md from '../../components/Md.astro';
+import TrackCell from '../../components/TrackCell.astro';
+import ProblemList from '../../components/ProblemList.astro';
+import { type Claim, claims, track, byTrack, problemsOf, byProblem, isOpen, kbCtx, sameLinks } from '../../lib/kb';
+
+export function getStaticPaths() {
+  return claims.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Claim };
+const ctx = kbCtx(c.path);
+const ts = c.tracks.map(track).sort(byTrack);
+const blocking = ts.flatMap((t) => problemsOf(t.slug)).filter((p) => isOpen(p) && p.priority === 'high').sort(byProblem);
+const tracksStructured = sameLinks(c.sections.find((s) => s.heading === 'Tracks'), 'tracks', c.tracks);
+---
+<Base title={c.title} description={`Claim: ${c.title}`}>
+  <div class="wrap">
+    <div class="detail">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/claims/">Claims</a><span>/</span><a href={`/claims/#${c.category}`}>{c.category}</a></nav>
+      <h1 class="claim-h">{c.title}</h1>
+    </header>
+      <div class="detail-main">
+        {c.sections.map((s) => (
+          <section>
+            {s.heading && <h2>{s.heading}</h2>}
+            {s.heading === 'Tracks' && ts.length === 0 ? (
+              <div class="gapbox"><i class="blank-q">?</i><p><strong>Gap.</strong> No research track gives evidence for this claim. A track that would cover it starts as a pull request to the knowledge base.</p></div>
+            ) : s.heading === 'Tracks' && tracksStructured ? (
+              <div class="tilerow">{ts.map((t) => <TrackCell t={t} size="mini" />)}</div>
+            ) : <Md text={s.md} ctx={ctx} />}
+          </section>
+        ))}
+        {blocking.length > 0 && (
+          <section>
+            <h2>High-priority problems on these tracks</h2>
+            <ProblemList list={blocking} showTrack />
+          </section>
+        )}
+      </div>
+      <Plate type="Claim" path={c.path} updated={c.updated}>
+        <dt>Category</dt><dd>{c.category}</dd>
+        <dt>Polarity</dt><dd>{c.polarity}</dd>
+        <dt>Tracks</dt><dd>{ts.length || <span class="gapnote">none: gap</span>}</dd>
+      </Plate>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .claim-h { font-size: var(--t-2xl) !important; max-width: 36ch !important; }
+  .gapbox { display: flex; gap: 1rem; align-items: flex-start; border: 1.5px dashed var(--ink-3); padding: 1rem 1.25rem; max-width: 60ch; }
+  .gapbox .blank-q { flex: none; margin-top: 0.15rem; }
+  .gapnote { border: 1.5px dashed var(--ink-3); padding: 0.1rem 0.35rem; font-weight: 600; font-size: var(--t-xs); }
+</style>

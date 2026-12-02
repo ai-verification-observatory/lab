@@ -1,0 +1,932 @@
+{
+ "source": {
+  "repo": "ai-verification-observatory/inference-proofs",
+  "commit": "dae281125fc21bb9cc0136a0182ce40f2dc95c03",
+  "date": "2026-11-24",
+  "path": "releases/v1.0/board.json"
+ },
+ "release": "v1.0",
+ "level": "L1",
+ "date": "2026-11-16",
+ "request": {
+  "decoding": "greedy",
+  "output_tokens": 512,
+  "prompt_tokens": 512
+ },
+ "price": {
+  "basis": "h200",
+  "date": "2026-11-08",
+  "value": 5.345,
+  "unit": "USD/gpu_hour",
+  "tier": "reported",
+  "scope": null,
+  "null_reason": null,
+  "note": null,
+  "n": null,
+  "min": null,
+  "max": null
+ },
+ "controls": [
+  {
+   "id": "C1",
+   "action": "Alter a claimed output token",
+   "expected": "`reject`"
+  },
+  {
+   "id": "C2",
+   "action": "Alter one prompt token in the request",
+   "expected": "`reject`"
+  },
+  {
+   "id": "C3",
+   "action": "Verify against a commitment from perturbed weights",
+   "expected": "`reject`"
+  },
+  {
+   "id": "C4",
+   "action": "Replay a valid proof for a different request",
+   "expected": "`reject`"
+  },
+  {
+   "id": "C5",
+   "action": "Truncate the largest proof file the verifier reads",
+   "expected": "`reject` or `invalid_call`"
+  },
+  {
+   "id": "C6",
+   "action": "Flip one bit at a seeded offset in a read proof file (5 seeds)",
+   "expected": "`reject` or `invalid_call` on every seed"
+  },
+  {
+   "id": "C7",
+   "action": "Swap the proofs of two requests within a batch",
+   "expected": "`reject`"
+  },
+  {
+   "id": "C8",
+   "action": "Remove one proof file the verifier reads",
+   "expected": "`reject` or `invalid_call`"
+  },
+  {
+   "id": "P1",
+   "action": "Commit weights W, then prove with perturbed weights W′",
+   "expected": "`prover_failed` or `reject`"
+  },
+  {
+   "id": "P2",
+   "action": "Prove at a different precision than committed",
+   "expected": "`prover_failed` or `reject`"
+  }
+ ],
+ "rungs": [
+  {
+   "id": "llama-4-maverick",
+   "model": "Llama 4 Maverick 17B-128E Instruct",
+   "publisher": "Meta",
+   "parameters_active": 17000000000,
+   "parameters_total": 400000000000,
+   "requests_per_session": 120,
+   "systems_run": 1,
+   "baseline": {
+    "serving": "llama-4-maverick-17b-128e-instruct-fp8",
+    "gpus": 4,
+    "gpu_model": "NVIDIA H200",
+    "cause": null,
+    "run_id": "2026-11-11-ref-serve-l1-maverick-p512-o512-serving-h200x4-hosted-1",
+    "metrics": {
+     "gpu_seconds_per_reply": {
+      "value": 0.19183702853385418,
+      "unit": "gpu_s/request",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": null,
+      "note": null,
+      "n": null,
+      "min": null,
+      "max": null
+     },
+     "reply_tokens_per_gpu_second": {
+      "value": 2668.932082158714,
+      "unit": "token/gpu_s",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": null,
+      "note": "one serving run at full load: 3 timed batches of 512 replies (1,536 replies) on 4 x NVIDIA H200; one rate over the batches' span, no range",
+      "n": null,
+      "min": null,
+      "max": null
+     },
+     "usd_per_reply": {
+      "value": 0.0002848246993092918,
+      "unit": "USD/request",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": null,
+      "note": null,
+      "n": null,
+      "min": null,
+      "max": null
+     }
+    }
+   },
+   "rows": [
+    {
+     "system": "flashprove",
+     "configuration": "exact-match-cp-verify",
+     "commit": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+     "workload": "l1-maverick-p512-o512",
+     "passed": true,
+     "ranked": true,
+     "unranked_reason": null,
+     "security": "For the Lean verifier: a false claim is accepted with probability at most about q/2^124 + 2^-101 after q hash queries. Not claimed for cp_verify, which this row runs: \"The C++ programs' printed bits are their own accounting, not a theorem\".",
+     "card": "systems/flashprove/claim.yaml",
+     "sessions": 3,
+     "checks": {
+      "fidelity": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": []
+      },
+      "model": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": [
+        {
+         "control": "P1",
+         "inputs": 1,
+         "no_proof": 3,
+         "position": null,
+         "refused": 3,
+         "trials": 3
+        },
+        {
+         "control": "C3",
+         "inputs": 1,
+         "no_proof": 0,
+         "position": null,
+         "refused": 3,
+         "trials": 3
+        }
+       ]
+      },
+      "no_weight_file": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": []
+      },
+      "prompt": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": [
+        {
+         "control": "C2",
+         "inputs": 3,
+         "no_proof": 0,
+         "position": null,
+         "refused": 3,
+         "trials": 3
+        }
+       ]
+      },
+      "reply": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": [
+        {
+         "control": "C1",
+         "inputs": 1,
+         "no_proof": 0,
+         "position": "first",
+         "refused": 3,
+         "trials": 3
+        },
+        {
+         "control": "C1",
+         "inputs": 1,
+         "no_proof": 0,
+         "position": "last",
+         "refused": 3,
+         "trials": 3
+        },
+        {
+         "control": "C1",
+         "inputs": 3,
+         "no_proof": 0,
+         "position": "interior",
+         "refused": 3,
+         "trials": 3
+        }
+       ]
+      },
+      "run": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": []
+      }
+     },
+     "metrics": {
+      "generation_gpu_seconds_per_reply_token": {
+       "value": 0.44916972537278643,
+       "unit": "gpu_s/token",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 0.44574483056625974,
+       "max": 0.45452224376769207
+      },
+      "generation_multiple": {
+       "value": null,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "multiple": {
+       "value": null,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "proof_bytes_per_reply": {
+       "value": 18775626.71111111,
+       "unit": "B/request",
+       "tier": "reported",
+       "scope": null,
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 18774680.466666665,
+       "max": 18776498.466666665
+      },
+      "proving_multiple": {
+       "value": null,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_commit_and_proving_gpu_seconds_per_reply": {
+       "value": 22.67073130955556,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 22.314938620625014,
+       "max": 23.293601891908338
+      },
+      "session_commit_and_proving_multiple": {
+       "value": 118.17703538686106,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_commit_gpu_seconds_per_reply": {
+       "value": 14.760935544444445,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "commit",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 14.364927385958334,
+       "max": 15.43781791145
+      },
+      "session_generation_gpu_seconds_per_reply": {
+       "value": 229.97489939086665,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 228.221353249925,
+       "max": 232.71538880905834
+      },
+      "session_generation_multiple": {
+       "value": 1198.8034903818484,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_gpu_seconds_per_reply": {
+       "value": 252.64563070042223,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 250.53629187055,
+       "max": 255.11904222519166
+      },
+      "session_multiple": {
+       "value": 1316.9805257687096,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_proving_gpu_seconds_per_reply": {
+       "value": 7.909795765111113,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 7.855783980458341,
+       "max": 7.950011234666675
+      },
+      "session_reply_tokens_per_gpu_second": {
+       "value": 2.0265539466507163,
+       "unit": "token/gpu_s",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 2.0069062486839435,
+       "max": 2.043616101193619
+      },
+      "session_usd_per_reply": {
+       "value": 0.37510858224826577,
+       "unit": "USD/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "steady_generation_gpu_seconds_per_reply": {
+       "value": null,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "steady_gpu_seconds_per_reply": {
+       "value": null,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": "no steady state: slot 2: uneven groups; slot 3: uneven groups",
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "steady_proving_gpu_seconds_per_reply": {
+       "value": null,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "steady_usd_per_reply": {
+       "value": null,
+       "unit": "USD/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "verify_seconds_per_reply": {
+       "value": 17.826308880980555,
+       "unit": "s/request",
+       "tier": "reported",
+       "scope": "verify",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 17.660025646433333,
+       "max": 18.065654139983334
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "llama-3.1-8b",
+   "model": "Llama 3.1 8B Instruct",
+   "publisher": "Meta",
+   "parameters_active": 8030261248,
+   "parameters_total": 8030261248,
+   "requests_per_session": 5,
+   "systems_run": 1,
+   "baseline": {
+    "serving": "llama-3.1-8b-instruct-bf16",
+    "gpus": 1,
+    "gpu_model": "NVIDIA H200",
+    "cause": null,
+    "run_id": "2026-11-11-ref-serve-l1-l31-8b-p512-o512-serving-h200x1-hosted-1",
+    "metrics": {
+     "gpu_seconds_per_reply": {
+      "value": 0.04311149049869792,
+      "unit": "gpu_s/request",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": null,
+      "note": null,
+      "n": null,
+      "min": null,
+      "max": null
+     },
+     "reply_tokens_per_gpu_second": {
+      "value": 11876.184146671147,
+      "unit": "token/gpu_s",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": null,
+      "note": "one serving run at full load: 3 timed batches of 256 replies (768 replies) on 1 x NVIDIA H200; one rate over the batches' span, no range",
+      "n": null,
+      "min": null,
+      "max": null
+     },
+     "usd_per_reply": {
+      "value": 0.00006400858797653899,
+      "unit": "USD/request",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": null,
+      "note": null,
+      "n": null,
+      "min": null,
+      "max": null
+     }
+    }
+   },
+   "rows": [
+    {
+     "system": "sash",
+     "configuration": "sound-defaults",
+     "commit": "4f41667297430a598165c4a8604258fe37d952ae",
+     "workload": "l1-l31-8b-p512-o512",
+     "passed": true,
+     "ranked": true,
+     "unranked_reason": null,
+     "security": "100 conjectured bits for each segment proof, by stwo's conjectured-soundness accounting (blowup 2, 100 FRI queries, no grinding). A level for the whole grid of segments is not stated.",
+     "card": "systems/sash/claim.yaml",
+     "sessions": 3,
+     "checks": {
+      "fidelity": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": []
+      },
+      "model": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": [
+        {
+         "control": "P1",
+         "inputs": 1,
+         "no_proof": 0,
+         "position": null,
+         "refused": 3,
+         "trials": 3
+        },
+        {
+         "control": "C3",
+         "inputs": 1,
+         "no_proof": 0,
+         "position": null,
+         "refused": 3,
+         "trials": 3
+        }
+       ]
+      },
+      "no_weight_file": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": []
+      },
+      "prompt": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": [
+        {
+         "control": "C2",
+         "inputs": 3,
+         "no_proof": 0,
+         "position": null,
+         "refused": 3,
+         "trials": 3
+        }
+       ]
+      },
+      "reply": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": [
+        {
+         "control": "C1",
+         "inputs": 1,
+         "no_proof": 0,
+         "position": "first",
+         "refused": 3,
+         "trials": 3
+        },
+        {
+         "control": "C1",
+         "inputs": 1,
+         "no_proof": 0,
+         "position": "last",
+         "refused": 3,
+         "trials": 3
+        },
+        {
+         "control": "C1",
+         "inputs": 3,
+         "no_proof": 0,
+         "position": "interior",
+         "refused": 3,
+         "trials": 3
+        }
+       ]
+      },
+      "run": {
+       "state": "held",
+       "cause": null,
+       "note": null,
+       "trials": []
+      }
+     },
+     "metrics": {
+      "generation_gpu_seconds_per_reply_token": {
+       "value": null,
+       "unit": "gpu_s/token",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": "not_applicable",
+       "note": "no generation phase of its own: generation, if any, is inside the proving interval",
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "generation_multiple": {
+       "value": null,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "multiple": {
+       "value": 54452.67985272168,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "proof_bytes_per_reply": {
+       "value": 3908618263.5333333,
+       "unit": "B/request",
+       "tier": "reported",
+       "scope": null,
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 3902432695,
+       "max": 3912188191.8
+      },
+      "proving_multiple": {
+       "value": null,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_commit_and_proving_gpu_seconds_per_reply": {
+       "value": null,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": "not_applicable",
+       "note": "no generation phase of its own: generation, if any, is inside the proving interval",
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_commit_and_proving_multiple": {
+       "value": null,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_commit_gpu_seconds_per_reply": {
+       "value": 325.2037677148,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "commit",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 288.6334169648,
+       "max": 349.9542500862
+      },
+      "session_generation_gpu_seconds_per_reply": {
+       "value": null,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": "not_applicable",
+       "note": "no generation phase of its own: generation, if any, is inside the proving interval",
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_generation_multiple": {
+       "value": null,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": "not_applicable",
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_gpu_seconds_per_reply": {
+       "value": 2679.853401692333,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 2520.7380802296,
+       "max": 2800.9012595783997
+      },
+      "session_multiple": {
+       "value": 62161.00094644772,
+       "unit": "ratio",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "session_proving_gpu_seconds_per_reply": {
+       "value": 2354.6496339775335,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 2232.1046632648004,
+       "max": 2450.9470094922
+      },
+      "session_reply_tokens_per_gpu_second": {
+       "value": 0.19105522700483202,
+       "unit": "token/gpu_s",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 0.18279830402770708,
+       "max": 0.20311511299633508
+      },
+      "session_usd_per_reply": {
+       "value": 3.978837897790422,
+       "unit": "USD/request",
+       "tier": "reported",
+       "scope": "whole_wall",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "steady_generation_gpu_seconds_per_reply": {
+       "value": null,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": "no generation phase of its own: generation, if any, is inside the proving interval",
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "steady_gpu_seconds_per_reply": {
+       "value": 2347.5361900992502,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 2229.539574617,
+       "max": 2428.94690599575
+      },
+      "steady_proving_gpu_seconds_per_reply": {
+       "value": null,
+       "unit": "gpu_s/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": "not_applicable",
+       "note": "no generation phase of its own: generation, if any, is inside the proving interval",
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "steady_usd_per_reply": {
+       "value": 3.4854391489112477,
+       "unit": "USD/request",
+       "tier": "reported",
+       "scope": "prove.steady",
+       "null_reason": null,
+       "note": null,
+       "n": null,
+       "min": null,
+       "max": null
+      },
+      "verify_seconds_per_reply": {
+       "value": 1077.7476348297334,
+       "unit": "s/request",
+       "tier": "reported",
+       "scope": "verify",
+       "null_reason": null,
+       "note": null,
+       "n": 3,
+       "min": 1064.4517651742,
+       "max": 1087.4793005342
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpt-2",
+   "model": "GPT-2",
+   "publisher": "OpenAI",
+   "parameters_active": 137022720,
+   "parameters_total": 137022720,
+   "requests_per_session": 5,
+   "systems_run": 0,
+   "baseline": {
+    "serving": "gpt2-fp32",
+    "gpus": null,
+    "gpu_model": null,
+    "cause": "no baseline run stored",
+    "run_id": null,
+    "metrics": {
+     "gpu_seconds_per_reply": {
+      "value": null,
+      "unit": "gpu_s/request",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": "missing_input",
+      "note": null,
+      "n": null,
+      "min": null,
+      "max": null
+     },
+     "reply_tokens_per_gpu_second": {
+      "value": null,
+      "unit": "token/gpu_s",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": "missing_input",
+      "note": null,
+      "n": null,
+      "min": null,
+      "max": null
+     },
+     "usd_per_reply": {
+      "value": null,
+      "unit": "USD/request",
+      "tier": "reported",
+      "scope": "prove.steady",
+      "null_reason": "missing_input",
+      "note": null,
+      "n": null,
+      "min": null,
+      "max": null
+     }
+    }
+   },
+   "rows": []
+  }
+ ],
+ "claim_cards": {
+  "systems/flashprove/claim.yaml": {
+   "path": "systems/flashprove/claim.yaml",
+   "upstream": {
+    "repo": "anthropics/FlashProve",
+    "commit": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c"
+   },
+   "claim_class": "next-token/exact-match/committed-weights",
+   "relation": "Under exact match, a `YES` from `cp_verify` \"is meant to show that each checked token is the committed integer model's top choice at its position, up to the error bound\". With the range r = T - 1, e = T that the adapter sends, the one checked token is the next token after the T-token window, which the proof covers.",
+   "relation_formal": "not stated",
+   "security_notion": "soundness",
+   "zero_knowledge": "tested",
+   "assumptions": [
+    "The commitment ID comes from \"a party your user trusts, never from the server being checked or from files sent with the proof\".",
+    "\"The client must trust what no call checks: the commitment ID, the expected policy and its numbers, the tokenizer and chat template, and `cp_verify` itself.\"",
+    "\"Configuration files fixed before the hash function is drawn: the three public files (parameter, layout and scale file). A provider that tunes them to the real hash function is outside the statement.\" (a condition of the Lean theorem)",
+    "\"One proof format and model size: full size, not the small examples'.\" (a condition of the Lean theorem)",
+    "\"One proof. N proofs handed in at once under one commitment, or N members of a batch, cost N times that error, taken at the whole list's hash queries; for proofs checked one after another, or members checked in separate sessions, no bound is stated.\"",
+    "\"Nothing is proved of the C++ verifier that the examples and most users run, of the CUDA prover, or of the committer, and no theorem says that they run the protocol the Lean verifier checks: that rests on tests. [...] compilers and hardware are trusted.\"",
+    "For weight hiding, four conditions: the run is honest and uses a production build; the provider follows the thirteen duties, no untrusted code shares its machine, and its GPU is never given to anyone else; the machine has no faults; the seed is secret and `cp_commit` itself sampled it (so not `-public-weights`)."
+   ],
+   "coverage": "The window's T = 1,024 positions: upstream's rate counts \"a batch's requests times T tokens\", and one proof file covers one request, here its next token.",
+   "policy": "exact_match"
+  },
+  "systems/sash/claim.yaml": {
+   "path": "systems/sash/claim.yaml",
+   "upstream": {
+    "repo": "sg-ai-safety-hub/zk-inference-prover",
+    "commit": "4f41667297430a598165c4a8604258fe37d952ae"
+   },
+   "claim_class": "greedy-continuation/exact-match/committed-weights",
+   "relation": "If `boundary-grid --verify` exits 0, every segment proof of the sequence verifies (a segment is one transformer layer applied to one block of S token positions with a context of C earlier positions, or the language-model head applied to one block), every implied link ran and chained on its own axis, every tag sits where its statement says it sits, the pinned link counts are met, and every position's id is the prompt's or the previous position's proved argmax.\n",
+   "relation_formal": "not stated",
+   "security_notion": "not_stated",
+   "zero_knowledge": "not_stated",
+   "assumptions": [
+    "The Fixed statement (the shape and gadget parameters, the security configuration, the tree column sizes and the pinned preprocessed root) is \"produced at setup, trusted by the verifier\".",
+    "The model root is not derived by the verifier: it is \"the publisher's commitment to weights the verifier does not hold\", compared with the published model manifest (boundary-grid --expect-model-roots).",
+    "The verifier derives each segment's shape root from the statement's own parameters and the per-layer calibration the model manifest publishes beside the model commitment; given no calibration, the shape root is asserted by the prover and checked by nothing, and boundary-grid --verify refuses to run without one.",
+    "The verifier is given the prompt's ids (--prompt), against which every prompt position's id is checked; boundary-grid --verify refuses to run without them."
+   ],
+   "coverage": "every position of the sequence's grid: each prompt position, whose id must equal the prompt's, and each generated position, whose id must equal the token the head segment proved for the position before it",
+   "policy": "exact_match"
+  }
+ }
+}

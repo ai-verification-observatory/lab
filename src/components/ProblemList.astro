@@ -1,0 +1,32 @@
+---
+import Prio from './Prio.astro';
+import { type Problem, track } from '../lib/kb';
+interface Props { list: Problem[]; showTrack?: boolean }
+const { list, showTrack = false } = Astro.props;
+---
+<ul class="plist">
+  {list.map((p) => {
+    const t = track(p.track);
+    return (
+      <li data-area={t.area}>
+        <Prio p={p.priority} />
+        <div>
+          <a href={`/problems/${p.slug}/`}><b>{p.title}</b></a>
+          <p>{p.question}</p>
+        </div>
+        <span class="plist-m">{showTrack && <><i class="dot" />{t.title} · </>}{p.kind}{p.status !== 'open' && <> · <b>{p.status}</b></>}</span>
+      </li>
+    );
+  })}
+</ul>
+
+<style is:global>
+  .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .plist li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .plist li > .prio { align-self: start; margin-top: 0.4rem; }
+  .plist a { text-decoration: none; }
+  .plist a:hover { text-decoration: underline; }
+  .plist p { color: var(--ink-2); font-size: var(--t-s); margin-top: 0.15rem; max-width: 64ch; }
+  .plist-m { font-size: var(--t-xs); color: var(--ink-3); white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; }
+  @media (max-width: 40rem) { .plist li { grid-template-columns: 2rem 1fr; } .plist-m { grid-column: 2; white-space: normal; } }
+</style>

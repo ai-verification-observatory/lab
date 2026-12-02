@@ -1,0 +1,242 @@
+---
+import Base from '../layouts/Base.astro';
+import TrackCell from '../components/TrackCell.astro';
+import ClaimRow from '../components/ClaimRow.astro';
+import { kb, values, tracksIn, claimsIn, claims, track, problems, byProblem, isOpen, counts, areaOf, meaning } from '../lib/kb';
+
+const categories = values('claims', 'category');
+const maturities = values('tracks', 'maturity');
+const high = problems.filter((p) => isOpen(p) && p.priority === 'high').sort(byProblem);
+const gaps = claims.filter((c) => c.tracks.length === 0);
+// Predicted blanks sit in the empty ground under the last pair of adjacent columns with room for them
+// (one cell row of slack for the head); with no such pair they form a shelf under the table.
+const heights = kb.areas.map((a) => tracksIn(a.id).length);
+const room = (i: number) => Math.max(heights[i], heights[i + 1]) + gaps.length + 1 <= Math.max(...heights);
+const slot = heights.slice(0, -1).map((_, i) => i).findLast(room) ?? -1;
+---
+<Base>
+  <div class="wrap">
+    <header class="map-head">
+      <h1>Where AI verification research stands, and what is still open.</h1>
+      <p class="map-sum">
+        <span><b>{counts.tracks}</b> tracks in {counts.areas} areas</span>
+        <span><b>{counts.open}</b> open problems, {counts.high} high priority</span>
+        <span><b>{counts.claims}</b> claims, {counts.gaps ? <a href="#gaps">{counts.gaps} with no track</a> : 'every one with a track'}</span>
+        <span><b>{counts.projects}</b> projects, {counts.orphanTracks} tracks with none</span>
+        <span><b>{counts.findings}</b> findings</span>
+      </p>
+      <dl class="legend" data-area="methods" aria-label="How to read the table">
+        <div><dt>Fill is maturity</dt><dd>{maturities.map((m) => <span class="lg" title={`${m}: ${meaning('maturity').values[m]}`}><i class={`sw m-${m}`} />{m}</span>)}</dd></div>
+        <div><dt>In each cell</dt><dd><span class="lg"><b class="lg-n">5 <i /><i /></b>open problems, one square per high priority</span><span class="lg"><i class="lg-p">1</i>projects</span></dd></div>
+        <div><dt>Gap</dt><dd><span class="lg"><i class="sw blank" />a claim no track covers</span></dd></div>
+      </dl>
+    </header>
+
+    <div class="map" data-map>
+      <section class="ptable" aria-label="Research tracks by area">
+        <p class="readout" aria-live="polite" data-readout>Open a track or a claim to see what connects them.</p>
+        <div class="fams">
+          {kb.areas.map((a, i) => {
+            const ts = tracksIn(a.id);
+            return (
+              <div class="fam" data-area={a.id} style={`--col: ${i + 1}`}>
+                <h2 class="fam-h"><a href={`/tracks/#${a.id}`} title={a.blurb}>{a.label}</a><span>{ts.length}</span></h2>
+                <div class="fam-cells">{ts.map((t) => <TrackCell t={t} />)}</div>
+              </div>
+            );
+          })}
+          {gaps.length > 0 && (
+            <div class:list={['gaps', slot < 0 && 'shelf']} id="gaps" style={slot < 0 ? undefined : `--col: ${slot + 1}`}>
+              <h2 class="fam-h gaps-h">No track yet<span>{gaps.length}</span></h2>
+              <div class="gap-cells">
+                {gaps.map((c) => (
+                  <a class="cell gapcell" href={`/claims/${c.slug}/`} data-claim={c.slug} data-tracks="" aria-label={`Gap: ${c.title} No track gives evidence for this claim.`}>
+                    <span class="cell-top" aria-hidden="true"><span class="cell-n">?</span></span>
+                    <span class="cell-t" aria-hidden="true">{c.title}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section class="claims" aria-labelledby="claims-h">
+        <h2 id="claims-h" class="sec">Claims an agreement might ask to verify <span class="n">{counts.claims}</span></h2>
+        {categories.map((cat) => (
+          <div class="cat">
+            <h3>{cat}</h3>
+            <ul class="claim-list">
+              {claimsIn(cat).map((c) => <li><ClaimRow c={c} link /></li>)}
+            </ul>
+          </div>
+        ))}
+      </section>
+    </div>
+
+    <section class="hp" aria-labelledby="hp-h">
+      <h2 id="hp-h" class="sec">High-priority open problems <span class="n">{high.length}</span></h2>
+      <table class="grid-table">
+        <thead><tr><th>Problem</th><th>Track</th><th>Kind</th><th>Status</th></tr></thead>
+        <tbody>
+          {high.map((p) => {
+            const t = track(p.track);
+            return (
+              <tr>
+                <td><a href={`/problems/${p.slug}/`}><b>{p.title}</b></a><span class="q">{p.question}</span></td>
+                <td><a class="chip" href={`/tracks/${t.slug}/`} data-area={t.area} title={areaOf(t.area).label}><i class="dot" />{t.title}</a></td>
+                <td data-l="problem">{p.kind}</td>
+                <td>{p.status}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="more"><a href="/problems/">All {counts.open} open problems, filterable by kind, priority and area</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const map = document.querySelector<HTMLElement>('[data-map]')!;
+  const readout = map.querySelector<HTMLElement>('[data-readout]')!;
+  if (matchMedia('(hover: hover)').matches) readout.textContent = 'Point at a claim or a track to see what connects them.';
+  const idle = readout.textContent;
+  const cells = [...map.querySelectorAll<HTMLElement>('[data-track]')];
+  const rows = [...map.querySelectorAll<HTMLElement>('[data-claim]')];
+  const total = map.querySelectorAll('.claim[data-claim]').length;
+  const words = (s?: string) => new Set((s ?? '').split(' ').filter(Boolean));
+  const n = (k: number, one: string, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;
+  let on: HTMLElement | null = null;
+
+  function clear() {
+    on = null;
+    map.classList.remove('linking');
+    for (const el of map.querySelectorAll('.lit, .self')) el.classList.remove('lit', 'self');
+    readout.textContent = idle;
+  }
+  function light(el: HTMLElement) {
+    if (el === on) return;
+    clear();
+    on = el;
+    map.classList.add('linking');
+    el.classList.add('self', 'lit');
+    const name = el.querySelector('.cell-t, .claim-t')?.textContent ?? '';
+    if (el.dataset.track !== undefined) {
+      const linked = words(el.dataset.claims);
+      const where = new Map<string, number>();
+      for (const r of rows) {
+        r.classList.toggle('lit', linked.has(r.dataset.claim!));
+        if (linked.has(r.dataset.claim!) && r.dataset.cat) where.set(r.dataset.cat, (where.get(r.dataset.cat) ?? 0) + 1);
+      }
+      readout.textContent = linked.size
+        ? `${name} gives evidence for ${n(linked.size, 'claim')}: ${[...where].map(([c, k]) => `${k} in ${c}`).join(', ')}.`
+        : `${name} gives evidence for none of the ${total} claims.`;
+    } else {
+      const linked = words(el.dataset.tracks);
+      for (const c of cells) c.classList.toggle('lit', linked.has(c.dataset.track!));
+      for (const r of rows) if (r.dataset.claim === el.dataset.claim) r.classList.add('lit');
+      readout.textContent = linked.size
+        ? `${n(linked.size, 'track gives', 'tracks give')} evidence for this claim.`
+        : 'No track gives evidence for this claim. It is a gap.';
+    }
+  }
+  const target = (ev: Event) => (ev.target as HTMLElement).closest<HTMLElement>('[data-track], [data-claim]');
+  map.addEventListener('pointerover', (ev) => {
+    const el = target(ev);
+    if (el) light(el);
+    else if (!(ev.target as HTMLElement).closest('.fam-cells, .claim-list')) clear();
+  });
+  map.addEventListener('pointerleave', clear);
+  map.addEventListener('focusin', (ev) => { const el = target(ev); if (el) light(el); });
+  map.addEventListener('focusout', (ev) => { if (!map.contains(ev.relatedTarget as Node)) clear(); });
+</script>
+
+<style>
+  .map-head { padding: 1.5rem 0 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 3rem; align-items: end; }
+  .map-head h1 { font-size: var(--t-2xl); font-weight: 700; font-stretch: 92%; letter-spacing: -0.02em; max-width: 26ch; grid-column: 1; }
+  .map-sum { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; color: var(--ink-2); font-size: var(--t-s); }
+  .map-sum b { color: var(--ink); font-weight: 700; }
+  .map-sum a { color: var(--ink); text-decoration: underline dashed var(--ink-3); text-underline-offset: 0.25em; }
+  .legend { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: grid; gap: 0.4rem; font-size: var(--t-xs); color: var(--ink-2); }
+  .legend > div { display: grid; grid-template-columns: 6.5rem auto; gap: 0.75rem; align-items: center; }
+  .legend dt { color: var(--ink-3); }
+  .legend dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+  .lg { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .lg .sw { width: 0.85rem; height: 0.85rem; }
+  .lg .sw:not(.blank) { outline: 1px solid var(--rule-2); }
+  .lg .blank { border-width: 1.5px; }
+  .lg-n { font-weight: 700; color: var(--ink); }
+  .lg-n { display: inline-flex; align-items: center; gap: 2px; }
+  .lg-n i { width: 5px; height: 5px; background: var(--ink); border-radius: 1px; }
+  .lg-n i:first-of-type { margin-left: 0.2rem; }
+  .lg-p { font: 600 var(--t-2xs)/1 var(--sans); width: 1.05rem; height: 1.05rem; display: inline-grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-style: normal; }
+
+  .map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); gap: 2.5rem; align-items: start; }
+  .ptable { position: sticky; top: calc(var(--shell-h) + 1rem); display: grid; gap: 0.5rem; }
+  .fams { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: start; }
+  .fam { display: grid; gap: 1px; grid-column: var(--col); grid-row: 1; }
+  .fam + .fam .fam-cells { margin-left: -1px; }
+  .fam-h {
+    font-size: var(--t-xs); font-weight: 650; line-height: 1.15; color: var(--deep);
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 0.4rem;
+    height: 3.3rem; padding: 0.3rem 0.55rem 0.4rem; border-top: 3px solid var(--solid);
+  }
+  .fam-h a { text-decoration: none; }
+  .fam-h a:hover { text-decoration: underline; }
+  .fam-h span { font-weight: 500; color: var(--ink-3); }
+  .fam-cells { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .readout { font-size: var(--t-s); color: var(--ink-2); min-height: 1.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Predicted blanks: claims no track covers, drawn as cells the table has not filled */
+  .gaps { grid-column: var(--col) / span 2; grid-row: 1; align-self: end; display: grid; gap: 1px; padding-left: 0.75rem; }
+  .gaps.shelf { grid-column: 1 / -1; grid-row: 2; align-self: start; padding: 1rem 0 0; }
+  .gaps-h { height: auto; color: var(--ink-2); border-top: 3px dashed var(--ink-3); }
+  .gap-cells { display: grid; gap: 4px; }
+  .shelf .gap-cells { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+  .gapcell { border: 1.5px dashed var(--ink-3); background: var(--ground); color: var(--ink); }
+  .gapcell .cell-t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-stretch: 90%; font-weight: 500; line-height: 1.3; }
+  .gapcell:hover, .gapcell:focus-visible, .gapcell.self { border-style: solid; border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+
+  .claims { display: grid; gap: 1.1rem; }
+  .claims h2 { margin-bottom: 0; }
+  .cat h3 { font-size: var(--t-xs); font-weight: 650; color: var(--ink-3); text-transform: capitalize; padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule-2); }
+  .map:global(.linking) :global([data-track]:not(.lit)),
+  .map:global(.linking) :global(.claim:not(.lit)),
+  .map.linking .gapcell:not(.lit) { opacity: 0.2; }
+  .map :global(.cell.lit:not(.self)) { box-shadow: inset 0 0 0 2px var(--ink); }
+
+  .hp { margin-top: 4rem; }
+  .hp td:nth-child(2) { width: 15rem; }
+  .hp td:nth-child(3), .hp td:nth-child(4) { white-space: nowrap; color: var(--ink-2); }
+  .more { margin-top: 1rem; font-size: var(--t-s); }
+
+  @media (max-height: 50rem) {
+    .ptable { position: static; }
+  }
+
+  @media (max-width: 80rem) {
+    .map { grid-template-columns: 1fr; }
+    .ptable { position: static; }
+  }
+  @media (max-width: 64rem) {
+    .map-head { grid-template-columns: 1fr; }
+    .legend { grid-column: 1; grid-row: auto; }
+  }
+  /* Phones: family sections, never a shrunken table */
+  @media (max-width: 48rem) {
+    .fams { grid-template-columns: 1fr; gap: 1.25rem; }
+    .fam, .gaps { grid-column: auto; grid-row: auto; align-self: auto; padding: 0; }
+    .fam + .fam .fam-cells { margin-left: 0; }
+    .fam-h { height: auto; }
+    .fam-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fam-cells > :global(:last-child:nth-child(odd)) { grid-column: span 2; }
+    .hp td[data-l]::after { content: ' ' attr(data-l); }
+    .gapcell .cell-t { hyphens: manual; }
+    .hp table thead { display: none; }
+    .hp tr { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+    .hp td { border: 0; padding: 0; }
+    .hp td:first-child { grid-column: 1 / -1; }
+    .hp td:nth-child(2) { width: auto; grid-column: 1 / -1; }
+  }
+</style>

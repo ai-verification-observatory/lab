@@ -6,9 +6,11 @@ Instructions for coding agents and humans working in this repository. `CLAUDE.md
 
 The research platform of the AI Verification Observatory. It reads the organisation's repositories, mainly the [knowledge base](https://github.com/ai-verification-observatory/knowledge-base), and renders them as one navigable map of claims, tracks, open problems, projects and findings. `README.md` holds the readers, the views, the data sources, the open questions and the decisions. Where an open question is still blank, ask a maintainer before building on an assumption.
 
-## No stack yet
+## Stack
 
-Framework, data pipeline, hosting and the contract with other repositories are not chosen. Do not pick them yourself. Once decided, record the decision and its reason in `README.md` § Decisions, then fill in § Commands below.
+Astro (static output), TypeScript, plain CSS. Data comes from a committed snapshot in `src/data/`, written by `scripts/index.mjs`; see `README.md` § Data pipeline, interim. The live pipeline, hosting and the contract with other repositories are not chosen. Do not pick them yourself. Record every decision and its reason in `README.md` § Decisions.
+
+Visual decisions live in `DESIGN.md` and product context in `PRODUCT.md`. Read both before changing a page.
 
 ## Rules
 
@@ -31,7 +33,15 @@ Shared findings live in https://github.com/ai-verification-observatory/knowledge
 
 ## Commands
 
-None yet.
+```bash
+npm install
+npm run index    # refresh src/data/ from ../knowledge-base (KB_PATH overrides) and GitHub; GITHUB_TOKEN lifts rate limits
+npm run dev      # local server at http://localhost:4321
+npm run build    # static site in dist/; fails on a link to a missing note
+npm run check    # astro check (types) and node tests
+```
+
+Never edit `src/data/` by hand: rerun the indexer and commit its output.
 
 ## Layout
 
@@ -41,6 +51,13 @@ None yet.
 | `AGENTS.md` | this file |
 | `CLAUDE.md` | imports this file |
 | `LICENSE`, `LICENSES/` | Apache-2.0 for code, CC BY 4.0 for text |
+| `PRODUCT.md`, `DESIGN.md` | product context and the visual system |
+| `scripts/` | `index.mjs`, the indexer that writes `src/data/` |
+| `src/data/` | the committed snapshot every page is built from |
+| `src/lib/` | typed access to the snapshot, relations, Markdown rendering, number formatting |
+| `src/pages/`, `src/components/`, `src/layouts/`, `src/styles/` | the views, shared components, the shell and the design tokens |
+| `public/` | files served as they are (the icon) |
+| `.impeccable/` | design-tool records: the Map's direction contract |
 
 Add a row for each top-level folder you create.
 

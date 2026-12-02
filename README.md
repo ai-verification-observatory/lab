@@ -4,8 +4,8 @@
 
 **Where does AI verification research stand, and what is still open?**
 
-[![Status: scaffold](https://img.shields.io/badge/status-scaffold-lightgrey)](#status)
-[![Stack: undecided](https://img.shields.io/badge/stack-undecided-lightgrey)](#decisions)
+[![Status: first build](https://img.shields.io/badge/status-first%20build-lightgrey)](#status)
+[![Stack: Astro, static](https://img.shields.io/badge/stack-Astro%2C%20static-lightgrey)](#stack)
 [![Licence: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/licence-Apache--2.0%20%2B%20CC%20BY%204.0-D22128)](#repository)
 [![AI Verification Observatory](https://img.shields.io/badge/org-AI%20Verification%20Observatory-0a3d62)](https://github.com/ai-verification-observatory)
 
@@ -17,7 +17,7 @@ The lab adds no facts of its own. Every page renders what a repository already r
 
 ## Status
 
-Scaffold. No code and no chosen stack. The [open questions](#open-questions) are answered before any code is written.
+First build. A static site renders every view from a snapshot of the source repositories committed in `src/data/`. The snapshot is refreshed by hand with `npm run index`; the live data pipeline ([question 2](#open-questions)) is still open. Run it with `npm install && npm run dev`.
 
 ## Contents
 
@@ -25,6 +25,8 @@ Scaffold. No code and no chosen stack. The [open questions](#open-questions) are
 - [Views](#views)
 - [Data sources](#data-sources)
 - [Open questions](#open-questions)
+- [Stack](#stack)
+- [Data pipeline, interim](#data-pipeline-interim)
 - [Principles](#principles)
 - [Where this fits](#where-this-fits)
 - [Decisions](#decisions)
@@ -73,13 +75,32 @@ Each answer becomes its own section of this README.
 
 | # | Question | What the answer must say | Answer |
 |---|---|---|---|
-| 1 | Stack | Framework, language and styling. A static site built from the repositories is the default to beat: no server, no database, every page reproducible from a commit. | open |
-| 2 | Data pipeline | Build-time read of pinned commits, or runtime reads from the GitHub API. How fast an update in a repository shows up, and how a build pins what it read. | open |
+| 1 | Stack | Framework, language and styling. A static site built from the repositories is the default to beat: no server, no database, every page reproducible from a commit. | [answered](#stack) |
+| 2 | Data pipeline | Build-time read of pinned commits, or runtime reads from the GitHub API. How fast an update in a repository shows up, and how a build pins what it read. | [interim answer](#data-pipeline-interim); the live pipeline is open |
 | 3 | Contract with other repositories | What each repository exposes for the lab (a results file, a frontmatter folder, a release asset), and who keeps it stable. | open |
 | 4 | First release | Which views ship first, for which reader. The map, claims and problems from the knowledge base need nothing else. | open |
 | 5 | Contributions | Whether readers can suggest an edit from a page, and how that becomes a pull request to the right repository. | open |
 | 6 | Hosting and domain | Where it runs, under which domain, and who holds access. | open |
 | 7 | Agent access | Whether the lab also publishes the map as structured data (for example JSON or an MCP server) for coding agents. | open |
+
+## Stack
+
+[Astro](https://astro.build) with static output, TypeScript and plain CSS. Fonts are self-hosted: Archivo (variable width and weight) for everything, Chivo Mono for commits, hashes and measured values. Pages ship no JavaScript except three small scripts: the map's claim and track linking, the problem filters, and the shell's quick find (`/`) with phone-nav centring. Each page works without them. Dependencies: `astro`, `marked` for note bodies, the two font packages; `yaml` and the type checker for development.
+
+The visual system is in `DESIGN.md`. The table on the map borrows Mendeleev's: one column per agenda area, fill density for maturity (solid for deployable, outline for speculative), and a dashed blank for a claim no track covers.
+
+## Data pipeline, interim
+
+`scripts/index.mjs` writes one snapshot to `src/data/`, which is committed:
+
+| File | Read from | How |
+|---|---|---|
+| `kb.json` | a local clone of knowledge-base (`KB_PATH`, default `../knowledge-base`) | runs its `scripts/check.py` first and stops on any error; parses notes with check.py's own `frontmatter()` and `SCHEMA`; takes value order and meanings from its `AGENTS.md` and stops if they disagree with check.py; refuses a clone with uncommitted changes |
+| `repos.json` | the organisation's public repositories on GitHub | title, question and `## Status` section of each README, at the commit its default branch pointed to |
+| `benchmarks.json` | inference-proofs `releases/v1.0/board.json`, its claim cards and its README's control table | at the same commit |
+| `redteam.json` | redteam-pouw `targets/*/README.md` | at the same commit |
+
+Every page links each fact to its file at the commit the snapshot read. Set `GITHUB_TOKEN` to lift the GitHub API rate limit. Refresh with `npm run index`, review the diff in `src/data/`, and commit it.
 
 ## Principles
 
@@ -106,6 +127,10 @@ Every choice of stack, pipeline, contract and hosting lands here, with its reaso
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-02 | The knowledge base is the lab's primary data source | It already holds typed, validated frontmatter for claims, tracks, problems, findings, projects and sources |
+| 2026-12-02 | Stack: Astro, static output, TypeScript, plain CSS, self-hosted fonts | Every page is reproducible from a commit with no server; zero JavaScript by default, small scripts only where interaction earns it |
+| 2026-12-02 | Interim pipeline: a committed snapshot in `src/data/`, written by `scripts/index.mjs` | Lets the views be built and reviewed before the live pipeline is chosen; each fact still carries its file and commit |
+| 2026-12-02 | Parse the knowledge base with its own `check.py`; take value order and meanings from its `AGENTS.md` | Rule 4: read the schema, do not fork it |
+| 2026-12-02 | Benchmarks read inference-proofs release v1.0 | Its README presents v1.0 as the current board; v0.1 is archived there and shown nowhere |
 
 ## Repository
 

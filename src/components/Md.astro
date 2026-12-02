@@ -1,0 +1,6 @@
+---
+import { md, type MdContext } from '../lib/kb';
+interface Props { text: string; ctx: MdContext; class?: string }
+const { text, ctx, class: cls } = Astro.props;
+---
+<div class:list={['prose', cls]} set:html={md(text, ctx)} />

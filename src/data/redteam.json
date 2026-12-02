@@ -1,0 +1,123 @@
+{
+ "source": {
+  "repo": "ai-verification-observatory/redteam-pouw",
+  "commit": "0c25bbbf7907caae099f6ce8c77acb69fccce655",
+  "date": "2026-11-30"
+ },
+ "targets": [
+  {
+   "slug": "pearl-cupow",
+   "path": "targets/pearl-cupow/README.md",
+   "title": "Pearl cuPOW",
+   "status": "not started",
+   "owner": "Pearl Research Labs",
+   "source": "[pearl-research-labs/pearl](https://github.com/pearl-research-labs/pearl) (ISC), README read 2026-11-30; protocol paper: Komargodski and Weinstein, [Proofs of Useful Work from Arbitrary Matrix Multiplication](https://arxiv.org/abs/2504.09971)",
+   "sections": [
+    {
+     "heading": null,
+     "md": "**Pearl is a live blockchain.** Nothing here touches its network, its nodes or its miners. Every experiment runs on our own copy of the code, offline."
+    },
+    {
+     "heading": "Claim",
+     "md": "Mining is a by-product of arbitrary matrix multiplication: the work a GPU does for an AI workload also counts as proof of work. For verification, the question is whether a proof of this kind can show that a declared workload, and not other work, filled the GPU."
+    },
+    {
+     "heading": "Mechanism",
+     "md": "Per the README: a vLLM miner (Python and CUDA) produces the work, and a zero-knowledge proof of work circuit and verifier (Plonky2 and STARKy, in `zk-pow/`) checks it."
+    },
+    {
+     "heading": "Threat model",
+     "md": "To write. The protocol's own adversary is a miner trying to win blocks cheaply. Ours is a prover trying to fill the GPU with undeclared work while looking busy with declared work. The two differ, and the gap is the first thing to state."
+    },
+    {
+     "heading": "Gaps already known",
+     "md": "- A study of the live network found mining dominated by pure matrix multiplication with no AI workload: [Basu, The Usefulness Gap in Proof-of-Useful-Work](https://arxiv.org/abs/2606.04819). The proof shows work was done, not that it was useful or where the matrices came from.\n- Pearl uses quantised layers; the SASH arena requires bit-exact bf16 inference. The arena maintainers said adapting the arena is welcome and quantised layers may be the more realistic setting anyway."
+    },
+    {
+     "heading": "Bounds",
+     "md": "None yet."
+    },
+    {
+     "heading": "Attacks",
+     "md": "| Attack | Level | Cost | Gain | Status |\n|---|---|---|---|---|\n| | | | | |"
+    },
+    {
+     "heading": "Questions",
+     "md": "- Does the proof bind to the inference that was served, or only to some matrices of the right shape?\n- Overhead against stock serving, slack against the GPU's peak throughput, and the verifier's cost, measured in the arena.\n- What is left of the claim once the inputs are chosen by the prover?"
+    }
+   ]
+  },
+  {
+   "slug": "pow-filler-primitive",
+   "path": "targets/pow-filler-primitive/README.md",
+   "title": "Proof of work filler primitive",
+   "status": "not started",
+   "owner": null,
+   "source": "design linked here by its maintainer",
+   "sections": [
+    {
+     "heading": "Claim",
+     "md": "A hash-like function built on matrix multiplication runs much faster on a GPU than on a CPU, and a GPU computes it at a throughput close to a known ceiling for each chip. Exhaustion schemes use it to fill unused capacity, and calibrate their difficulty from that ceiling. Bitcoin's SHA-256 plays the same role for ASICs: the best known hardware sets the difficulty."
+    },
+    {
+     "heading": "What we review",
+     "md": "The cryptography, not the GPU implementation:\n\n- **Preimage and second-preimage resistance**, and which assumption they rest on.\n- **No shortcut**: no algebraic structure, precomputation or batching that computes outputs with less work than the honest path.\n- **The asymmetry**: a bound on how much faster a GPU is than a CPU, and on how close any implementation can get above the honest one."
+    },
+    {
+     "heading": "Related",
+     "md": "A community challenge, one per GPU architecture, is planned to find the fastest kernels. The ceiling it measures is only as good as the primitive reviewed here."
+    },
+    {
+     "heading": "Bounds",
+     "md": "None yet."
+    },
+    {
+     "heading": "Attacks",
+     "md": "| Attack | Level | Cost | Gain | Status |\n|---|---|---|---|---|\n| | | | | |"
+    }
+   ]
+  },
+  {
+   "slug": "sash-verification-arena",
+   "path": "targets/sash-verification-arena/README.md",
+   "title": "SASH VerificationArena: memory and link exhaustion",
+   "status": "not started",
+   "owner": "Singapore AI Safety Hub (SASH); the maintainers welcome adaptations of the arena",
+   "source": "[sg-ai-safety-hub/verification-arena](https://github.com/sg-ai-safety-hub/verification-arena) (Apache-2.0), README read 2026-11-30; [blog post on memory exhaustion](https://www.aisafety.sg/blog/exploring-memory-exhaustion-as-a-verification-approach)",
+   "sections": [
+    {
+     "heading": "Claim",
+     "md": "On one GPU, a workload that passes the verifier while matching baseline inference bit-exactly leaves too little free memory and inbound bandwidth to train usefully: training under the verifier runs far slower than without it. The arena's red team is A0 with a V-local verifier it may not touch."
+    },
+    {
+     "heading": "Mechanism",
+     "md": "As the README describes it (its own note: the README is human written, the code AI-generated and unverified):\n\n- Environment: Qwen2.5-32B on one H200. Inference is vLLM in deterministic mode. Training workloads: pretraining, and RL with LoRA.\n- **Memory exhaustion** covers weights, KV cache and filler for unused space. Verification is by recomputation; zero-knowledge proofs are not implemented.\n- **Link exhaustion** streams random data from the verifier through the inbound PCIe link into a small GPU buffer, checked with the same memory challenge.\n- No compute exhaustion, so no assumption about compute throughput."
+    },
+    {
+     "heading": "Reported results",
+     "md": "From the README, measured on rented cloud GPUs (they note run-to-run variation):\n\n| Quantity | Value |\n|---|---|\n| Verified HBM | 99% (1.9 GB unverified, including activations and CUDA runtime) |\n| Verified usable inbound PCIe bandwidth | 98% (1 GB/s unverified) |\n| Pretraining slowdown under the verifier | 36x (weight shard in unverified HBM, activations over the unverified link) |\n| RL with LoRA slowdown | 100x (adapters and KV cache in unverified memory, small batch) |"
+    },
+    {
+     "heading": "Threat model",
+     "md": "- Prover controls: all code on host and GPU, host CPU and memory, the choice of inference weights (for example all zeros), sharding of the training job.\n- Verifier controls: the challenges, the random stream, the response deadline. Assumed unmodified.\n- Assumptions to state precisely: the encoding cannot be recomputed from a smaller state fast enough; the deadline leaves no room to fetch from host memory; the link cannot carry more than its measured capacity; the inventory is one GPU and one link."
+    },
+    {
+     "heading": "Gaps the owners already list",
+     "md": "From the README's future work: no rigorous security analysis beyond experiments; single GPU on cloud hardware; verifier on the same machine; no ZK proofs; adversaries with unknown memory or bandwidth not simulated; mini-arenas for the encoding function, the link saturation and the challenge function proposed."
+    },
+    {
+     "heading": "Bounds",
+     "md": "None yet. First candidate: a security bound for the memory encoding, the space an A0 prover can save as a function of the response deadline and its recomputation throughput."
+    },
+    {
+     "heading": "Attacks",
+     "md": "| Attack | Level | Cost | Gain | Status |\n|---|---|---|---|---|\n| | | | | |"
+    },
+    {
+     "heading": "Questions",
+     "md": "- What is the encoding exactly, and is its security reducible to a known assumption?\n- How much of the 36x and 100x survives an A1 prover with a second machine on the network, or an A2 prover with extra memory?\n- What do the numbers become on bare metal, with the verifier on a separate machine?"
+    }
+   ]
+  }
+ ]
+}

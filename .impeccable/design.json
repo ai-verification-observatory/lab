@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:25:03.000Z",
+  "title": "Design System: Lab",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Blue-Black Ink",
+        "canonical": "oklch(0.205 0.03 264)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ],
+        "note": "Ramp is the build's neutral ladder: ink, ink-2, ink-3, rule-2, rule, wash, ground, panel."
+      },
+      "quantify-solid": {
+        "role": "secondary",
+        "displayName": "Ochre",
+        "canonical": "oklch(0.5 0.12 66)",
+        "tonalRamp": [
+          "oklch(0.38 0.096 66)",
+          "oklch(0.5 0.12 66)",
+          "oklch(0.56 0.12 66)",
+          "oklch(0.82 0.0744 66)",
+          "oklch(0.935 0.036 66)"
+        ],
+        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      },
+      "collect-solid": {
+        "role": "secondary",
+        "displayName": "Field Green",
+        "canonical": "oklch(0.5 0.12 148)",
+        "tonalRamp": [
+          "oklch(0.38 0.096 148)",
+          "oklch(0.5 0.12 148)",
+          "oklch(0.56 0.12 148)",
+          "oklch(0.82 0.0744 148)",
+          "oklch(0.935 0.036 148)"
+        ],
+        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      },
+      "analyse-solid": {
+        "role": "secondary",
+        "displayName": "Signal Blue",
+        "canonical": "oklch(0.5 0.14 252)",
+        "tonalRamp": [
+          "oklch(0.38 0.112 252)",
+          "oklch(0.5 0.14 252)",
+          "oklch(0.56 0.14 252)",
+          "oklch(0.82 0.0868 252)",
+          "oklch(0.935 0.042 252)"
+        ],
+        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      },
+      "defend-solid": {
+        "role": "secondary",
+        "displayName": "Vermilion",
+        "canonical": "oklch(0.5 0.16 28)",
+        "tonalRamp": [
+          "oklch(0.38 0.128 28)",
+          "oklch(0.5 0.16 28)",
+          "oklch(0.56 0.16 28)",
+          "oklch(0.82 0.0992 28)",
+          "oklch(0.935 0.048 28)"
+        ],
+        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      },
+      "protocols-solid": {
+        "role": "secondary",
+        "displayName": "Violet",
+        "canonical": "oklch(0.5 0.13 308)",
+        "tonalRamp": [
+          "oklch(0.38 0.104 308)",
+          "oklch(0.5 0.13 308)",
+          "oklch(0.56 0.13 308)",
+          "oklch(0.82 0.0806 308)",
+          "oklch(0.935 0.039 308)"
+        ],
+        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      },
+      "strategy-solid": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "canonical": "oklch(0.5 0.1 196)",
+        "tonalRamp": [
+          "oklch(0.38 0.08 196)",
+          "oklch(0.5 0.1 196)",
+          "oklch(0.56 0.1 196)",
+          "oklch(0.82 0.062 196)",
+          "oklch(0.935 0.03 196)"
+        ],
+        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      },
+      "methods-solid": {
+        "role": "secondary",
+        "displayName": "Slate",
+        "canonical": "oklch(0.5 0.035 262)",
+        "tonalRamp": [
+          "oklch(0.38 0.028 262)",
+          "oklch(0.5 0.035 262)",
+          "oklch(0.56 0.035 262)",
+          "oklch(0.82 0.0217 262)",
+          "oklch(0.935 0.0105 262)"
+        ],
+        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      },
+      "held": {
+        "role": "tertiary",
+        "displayName": "Held Green",
+        "canonical": "oklch(0.5 0.12 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.036 155)",
+          "oklch(0.27 0.066 155)",
+          "oklch(0.38 0.096 155)",
+          "oklch(0.5 0.12 155)",
+          "oklch(0.62 0.108 155)",
+          "oklch(0.74 0.078 155)",
+          "oklch(0.86 0.042 155)",
+          "oklch(0.95 0.0144 155)"
+        ],
+        "note": "Ramp synthesised for the panel; the build uses only the canonical value."
+      },
+      "broke": {
+        "role": "tertiary",
+        "displayName": "Broke Red",
+        "canonical": "oklch(0.52 0.19 28)",
+        "tonalRamp": [
+          "oklch(0.15 0.057 28)",
+          "oklch(0.27 0.1045 28)",
+          "oklch(0.38 0.152 28)",
+          "oklch(0.5 0.19 28)",
+          "oklch(0.62 0.171 28)",
+          "oklch(0.74 0.1235 28)",
+          "oklch(0.86 0.0665 28)",
+          "oklch(0.95 0.0228 28)"
+        ],
+        "note": "Ramp synthesised for the panel; the build uses only the canonical value."
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool White Ground",
+        "canonical": "oklch(0.984 0.004 255)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Blue-Grey Wash",
+        "canonical": "oklch(0.962 0.006 258)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "oklch(0.4 0.025 264)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Third Ink",
+        "canonical": "oklch(0.5 0.02 264)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Graphite Hairline",
+        "canonical": "oklch(0.89 0.008 262)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "oklch(0.79 0.012 262)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "Reversed White",
+        "canonical": "oklch(0.975 0.005 262)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "on-ink-2": {
+        "role": "neutral",
+        "displayName": "Reversed Grey",
+        "canonical": "oklch(0.8 0.02 262)",
+        "tonalRamp": [
+          "oklch(0.205 0.03 264)",
+          "oklch(0.4 0.025 264)",
+          "oklch(0.5 0.02 264)",
+          "oklch(0.79 0.012 262)",
+          "oklch(0.89 0.008 262)",
+          "oklch(0.962 0.006 258)",
+          "oklch(0.984 0.004 255)",
+          "oklch(1 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "page titles on index and detail pages, 30ch maximum."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "the Map's one-sentence title, 26ch maximum, kept small so the table owns the first viewport. Claim titles on claim pages use the same size and width, 36ch maximum."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "benchmark rungs and systems."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "section heads, each followed by its count in Third Ink at 0.8125rem and weight 450."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "the question under a page title, in Second Ink, 62ch maximum."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "base text. Prose rendered from Markdown runs at line height 1.6 and 70ch maximum; its lists take square markers in Third Ink."
+      },
+      "body-dense": {
+        "displayName": "Body dense",
+        "purpose": "claim rows, tables, the Plate, problem lists."
+      },
+      "cell-title": {
+        "displayName": "Cell title",
+        "purpose": "the track name at the foot of a cell. On wide screens it breaks only at hyphens already in the name; at 56rem and below it hyphenates automatically."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "family heads, category heads, legend terms. Table heads, chips, the Weight and the Lifecycle use this size at weight 600."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "the note type at the top of the Plate. It is the only uppercase text in the system."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Lab\" in the shell."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "the commit stamp. Inline, mono runs at the larger of 0.75rem and 0.86em with proportional figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog-lift",
+        "value": "0 24px 60px -20px color-mix(in oklch, var(--ink) 35%, transparent), 0 2px 6px color-mix(in oklch, var(--ink) 8%, transparent)",
+        "purpose": "The quick-find dialog only; the one raised surface. Backdrop: oklch(0.205 0.03 264 / 0.35), written out by hand because ::backdrop cannot read root custom properties in browsers before 2024."
+      },
+      {
+        "name": "ring-speculative",
+        "value": "inset 0 0 0 1.5px var(--key)",
+        "purpose": "Stroke, not elevation: the outline that is the whole fill of a speculative cell or square."
+      },
+      {
+        "name": "ring-linked",
+        "value": "inset 0 0 0 2px var(--ink)",
+        "purpose": "Stroke, not elevation: a cell linked to the selected track or claim."
+      },
+      {
+        "name": "ring-held",
+        "value": "inset 0 0 0 1px var(--held)",
+        "purpose": "Stroke, not elevation: a benchmark gate that held."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve, for every state transition."
+      },
+      {
+        "name": "state",
+        "value": "180ms",
+        "purpose": "Cells and claim rows: opacity, background-color and color (cells also box-shadow). The disclosure chevron rotates over the same duration."
+      },
+      {
+        "name": "shell-state",
+        "value": "150ms",
+        "purpose": "Shell nav links and the find button: color, background-color, border-color. Differs from the 180ms rule; recorded as built."
+      },
+      {
+        "name": "dim",
+        "value": "opacity: 0.2",
+        "purpose": "Every unlinked cell and claim while a track or claim is selected."
+      },
+      {
+        "name": "reduced",
+        "value": "transition-duration: 0ms",
+        "purpose": "prefers-reduced-motion: reduce zeroes every transition and animation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrowest",
+        "value": "24rem",
+        "purpose": "Any chip may wrap."
+      },
+      {
+        "name": "small",
+        "value": "40rem",
+        "purpose": "The problems table and benchmark measure rows stack; problem-list meta moves under the title."
+      },
+      {
+        "name": "phone",
+        "value": "48rem",
+        "purpose": "Family sections replace the table; index tables become wrapped rows; chips on the projects index stay whole; shell drops descriptor, stamp and key hint; display and headline step down."
+      },
+      {
+        "name": "narrow",
+        "value": "56rem",
+        "purpose": "Cell titles hyphenate automatically; benchmark strips and system panels stack."
+      },
+      {
+        "name": "detail",
+        "value": "60rem",
+        "purpose": "The Plate moves above the reading column; the problem filters fold into a disclosure, closed on load unless the URL carries a filter."
+      },
+      {
+        "name": "head",
+        "value": "64rem",
+        "purpose": "Map legend moves under the title; the nav scrolls, centres the current view on load, and fades at the right edge, and at the left once scrolled."
+      },
+      {
+        "name": "map",
+        "value": "80rem",
+        "purpose": "Claims column moves under the table; the table stops sticking."
+      },
+      {
+        "name": "short",
+        "value": "50rem (max-height)",
+        "purpose": "The table stops sticking on short viewports."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Shell",
+      "kind": "nav",
+      "refersTo": "shell",
+      "description": "Sticky ink band: mark, wordmark, views, quick find, commit stamp. The current view inverts.",
+      "html": "<header class=\"ds-shell\"><a class=\"ds-brand\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"9\" height=\"9\" fill=\"currentColor\"/><rect x=\"12\" y=\"1\" width=\"9\" height=\"9\" fill=\"currentColor\" opacity=\"0.55\"/><rect x=\"1\" y=\"12\" width=\"9\" height=\"9\" fill=\"currentColor\" opacity=\"0.22\"/><rect x=\"12.75\" y=\"12.75\" width=\"7.5\" height=\"7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.2 1.6\"/></svg><b>Lab</b><span>AI Verification Observatory</span></a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Map</a><a href=\"#\">Claims</a><a href=\"#\">Tracks</a><a href=\"#\">Problems</a></nav><button class=\"ds-find-open\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M11 11l3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg> Find <kbd>/</kbd></button><a class=\"ds-stamp\" href=\"#\">knowledge-base<br>0e3910d · 2026-12-02</a></header>",
+      "css": ".ds-shell { display: flex; align-items: center; gap: 1.5rem; height: var(--shell-h); padding: 0 var(--gutter); background: var(--ink); color: var(--on-ink); font-family: var(--sans); } .ds-brand { display: flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; } .ds-brand b { font-weight: 800; font-stretch: 112%; font-size: var(--t-l); letter-spacing: -0.01em; } .ds-brand span { font-size: var(--t-xs); color: var(--on-ink-2); line-height: 1.15; max-width: 9rem; } .ds-nav { display: flex; gap: 0.15rem; flex: 1; } .ds-nav a { text-decoration: none; font-size: var(--t-s); font-weight: 500; padding: 0.35rem 0.6rem; border-radius: var(--radius); color: var(--on-ink-2); transition: color 150ms var(--ease), background-color 150ms var(--ease); } .ds-nav a:hover { color: var(--on-ink); background: color-mix(in oklch, var(--on-ink) 8%, transparent); } .ds-nav a[aria-current=\"page\"] { color: var(--ink); background: var(--on-ink); } .ds-shell :focus-visible { outline: 2px solid var(--on-ink); outline-offset: 2px; } .ds-find-open { display: flex; align-items: center; gap: 0.5rem; font: inherit; font-size: var(--t-s); background: color-mix(in oklch, var(--on-ink) 7%, transparent); border: 1px solid color-mix(in oklch, var(--on-ink) 14%, transparent); border-radius: var(--radius); color: var(--on-ink-2); padding: 0.3rem 0.5rem 0.3rem 0.6rem; cursor: pointer; transition: border-color 150ms var(--ease), color 150ms var(--ease); } .ds-find-open:hover { color: var(--on-ink); border-color: color-mix(in oklch, var(--on-ink) 35%, transparent); } .ds-find-open kbd { font: 500 var(--t-2xs) var(--mono); border: 1px solid color-mix(in oklch, var(--on-ink) 20%, transparent); border-radius: var(--radius); padding: 0 0.3rem; } .ds-stamp { font: 400 var(--t-xs) / 1.2 var(--mono); color: var(--on-ink-2); text-decoration: none; text-align: right; } .ds-stamp:hover { color: var(--on-ink); }"
+    },
+    {
+      "name": "Track Cell",
+      "kind": "custom",
+      "refersTo": "track-cell",
+      "description": "One research track. Family hue, maturity fill; open problems top left with high-priority ticks, project disc top right. Hover inverts to ink.",
+      "html": "<div class=\"ds-cells ds-fam-collect\"><a class=\"ds-cell ds-m-deployable\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">1</span><span class=\"ds-cell-p ds-none\"></span></span><span class=\"ds-cell-t\">Physical inspection</span></a><a class=\"ds-cell ds-m-engineering\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">3<span class=\"ds-cell-hi\"><i></i><i></i></span></span><span class=\"ds-cell-p ds-none\"></span></span><span class=\"ds-cell-t\">Network certifier</span></a><a class=\"ds-cell ds-m-research\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">5<span class=\"ds-cell-hi\"><i></i><i></i></span></span><span class=\"ds-cell-p\">1</span></span><span class=\"ds-cell-t\">Memory exhaustion</span></a><a class=\"ds-cell ds-m-speculative\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">2</span><span class=\"ds-cell-p ds-none\"></span></span><span class=\"ds-cell-t\">Trustworthy prover hardware</span></a></div>",
+      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-m-deployable { background: var(--solid); color: var(--on-ink); } .ds-m-engineering { background: var(--tint); color: var(--ink); } .ds-m-research { background: var(--pale); color: var(--ink); } .ds-m-speculative { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--key); } .ds-cells { display: grid; grid-template-columns: repeat(2, 7.75rem); gap: 1px; background: var(--rule); border: 1px solid var(--rule); font-family: var(--sans); font-variant-numeric: tabular-nums; } .ds-cell { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; text-decoration: none; padding: 0.45rem 0.55rem 0.5rem; min-height: 4.6rem; transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease); } .ds-cell-top { display: flex; justify-content: space-between; align-items: flex-start; line-height: 1; } .ds-cell-n { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; font-size: var(--t-s); font-stretch: 100%; } .ds-cell-hi { display: inline-flex; gap: 2px; } .ds-cell-hi i { width: 5px; height: 5px; background: currentColor; border-radius: 1px; } .ds-cell-p { font: 600 var(--t-2xs)/1 var(--sans); min-width: 1.05rem; height: 1.05rem; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--on-ink); } .ds-m-deployable .ds-cell-p { background: var(--on-ink); color: var(--deep); } .ds-none { visibility: hidden; } .ds-cell-t { font-weight: 650; font-stretch: 84%; font-size: var(--t-s); line-height: 1.12; letter-spacing: -0.005em; hyphens: manual; } .ds-cell:hover, .ds-cell:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: none; outline: none; } .ds-cell:hover .ds-cell-p, .ds-cell:focus-visible .ds-cell-p { background: var(--on-ink); color: var(--ink); }"
+    },
+    {
+      "name": "Gap Cell",
+      "kind": "custom",
+      "refersTo": "gap-cell",
+      "description": "A claim no track covers: a dashed blank with \"?\" under the \"No track yet\" head. Hover, focus or selection inverts it to ink and turns the border solid.",
+      "html": "<div class=\"ds-gaps\"><h4 class=\"ds-gaps-h\">No track yet<span>3</span></h4><a class=\"ds-gapcell\" href=\"#\"><span class=\"ds-gap-n\">?</span><span class=\"ds-gap-t\">Major decisions about this compute are made by specified parties.</span></a></div>",
+      "css": ".ds-gaps { display: grid; gap: 1px; width: 15rem; font-family: var(--sans); } .ds-gaps-h { margin: 0; display: flex; justify-content: space-between; font-size: var(--t-xs); font-weight: 650; line-height: 1.15; color: var(--ink-2); padding: 0.3rem 0.55rem 0.4rem; border-top: 3px dashed var(--ink-3); } .ds-gaps-h span { font-weight: 500; color: var(--ink-3); } .ds-gapcell { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; min-height: 4.6rem; padding: 0.45rem 0.55rem 0.5rem; text-decoration: none; border: 1.5px dashed var(--ink-3); background: var(--ground); color: var(--ink); transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease); } .ds-gap-n { font-weight: 700; font-size: var(--t-s); line-height: 1; } .ds-gap-t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--t-s); font-stretch: 90%; font-weight: 500; line-height: 1.3; } .ds-gapcell:hover, .ds-gapcell:focus-visible { border-style: solid; border-color: var(--ink); background: var(--ink); color: var(--on-ink); outline: none; }"
+    },
+    {
+      "name": "Claim Row",
+      "kind": "custom",
+      "refersTo": "claim-row",
+      "description": "A claim with its coverage strip: one square per covering track in family and maturity, tiled on a hairline. A claim with no track shows the \"?\" blank.",
+      "html": "<ul class=\"ds-claims\"><li><a class=\"ds-claim\" href=\"#\"><span class=\"ds-cov ds-tiles\"><i class=\"ds-sq ds-fam-collect ds-m-deployable\"></i><i class=\"ds-sq ds-fam-protocols ds-m-deployable\"></i><i class=\"ds-sq ds-fam-collect ds-m-engineering\"></i><i class=\"ds-sq ds-fam-collect ds-m-research\"></i></span><span>Declared compute is off and stays off.</span></a></li><li><a class=\"ds-claim\" href=\"#\"><span class=\"ds-cov\"><i class=\"ds-blank-q\">?</i></span><span>Major decisions about this compute are made by specified parties.</span></a></li></ul>",
+      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-m-deployable { background: var(--solid); color: var(--on-ink); } .ds-m-engineering { background: var(--tint); color: var(--ink); } .ds-m-research { background: var(--pale); color: var(--ink); } .ds-m-speculative { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--key); } .ds-claims { list-style: none; margin: 0; padding: 0; width: 26rem; font-family: var(--sans); } .ds-claim { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.5rem 0.4rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); font-size: var(--t-s); line-height: 1.38; transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease); } .ds-cov { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.2rem; } .ds-tiles { justify-self: start; gap: 1px; padding: 1px; background: var(--rule-2); } .ds-sq { width: 0.75rem; height: 0.75rem; border-radius: 1px; box-shadow: none; } .ds-sq.ds-m-speculative { box-shadow: inset 0 0 0 1.5px var(--key); } .ds-blank-q { width: 2rem; height: 1rem; display: grid; place-items: center; border: 1.5px dashed var(--ink-3); color: var(--ink-2); font: 700 var(--t-2xs)/1 var(--sans); font-style: normal; } .ds-claim:hover span:last-child { text-decoration: underline; text-decoration-color: var(--rule-2); } .ds-claim:focus-visible { background: var(--ink); color: var(--on-ink); outline: none; } .ds-claim:focus-visible .ds-blank-q { border-color: var(--on-ink-2); color: var(--on-ink); }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Fixed furniture on every detail page: note type, key facts, and the source file at the commit the build read.",
+      "html": "<aside class=\"ds-plate ds-fam-collect\"><p class=\"ds-type-tag\"><i class=\"ds-dot\"></i>Track</p><dl><dt>Maturity</dt><dd><i class=\"ds-sw ds-m-deployable\"></i>deployable</dd><dt>Status</dt><dd>open</dd><dt>Open problems</dt><dd>1</dd></dl><div class=\"ds-plate-src\"><a href=\"#\"><span class=\"ds-mono\">tracks/physical-inspection.md</span></a><span>at <span class=\"ds-mono\">0e3910d</span> · changed 2026-12-02</span></div></aside>",
+      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-m-deployable { background: var(--solid); color: var(--on-ink); } .ds-m-engineering { background: var(--tint); color: var(--ink); } .ds-m-research { background: var(--pale); color: var(--ink); } .ds-m-speculative { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--key); } .ds-plate { width: 19rem; background: var(--panel); border: 1px solid var(--rule); padding: 1rem 1.1rem 1.1rem; display: grid; gap: 0.9rem; font-family: var(--sans); font-size: var(--t-s); color: var(--ink); } .ds-type-tag { margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; font: 600 var(--t-2xs) / 1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); } .ds-dot { width: 0.6rem; height: 0.6rem; background: var(--key); border-radius: 1px; } .ds-sw { width: 0.75rem; height: 0.75rem; border-radius: 1px; display: inline-block; margin-right: 0.3rem; } .ds-plate dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: baseline; } .ds-plate dt { color: var(--ink-3); font-size: var(--t-xs); } .ds-plate dd { margin: 0; display: flex; align-items: center; } .ds-plate-src { border-top: 1px solid var(--rule); padding-top: 0.75rem; display: grid; gap: 0.2rem; color: var(--ink-3); font-size: var(--t-xs); word-break: break-all; } .ds-plate-src a { color: var(--ink-2); text-decoration-color: var(--rule-2); text-underline-offset: 0.2em; } .ds-plate-src a:hover { text-decoration-color: currentColor; } .ds-mono { font-family: var(--mono); font-size: max(0.75rem, 0.86em); }"
+    },
+    {
+      "name": "Weight",
+      "kind": "chip",
+      "refersTo": "weight-status-reproduced",
+      "description": "A finding's status and strength, always together. The strength segment is wash with ink text behind an ink divider; reproduced fills held green; retracted stays visible with a dashed red border and struck strength.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-weight ds-w-reproduced\"><span class=\"ds-w-strength\">measured</span><span class=\"ds-w-status\">reproduced</span></span><span class=\"ds-weight ds-w-retracted\"><span class=\"ds-w-strength\">sampled</span><span class=\"ds-w-status\">retracted</span></span></div>",
+      "css": ".ds-row { display: flex; gap: 1rem; font-family: var(--sans); } .ds-weight { display: inline-flex; align-items: stretch; font-size: var(--t-xs); font-weight: 600; line-height: 1; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; white-space: nowrap; color: var(--ink); } .ds-weight > span { padding: 0.3rem 0.45rem; } .ds-w-strength { background: var(--wash); color: var(--ink); border-right: 1px solid var(--ink); } .ds-w-reproduced .ds-w-status { background: var(--held); color: var(--on-ink); } .ds-w-retracted { border-style: dashed; border-color: var(--broke); } .ds-w-retracted .ds-w-strength { background: transparent; color: var(--ink-3); text-decoration: line-through; border-right-color: var(--broke); } .ds-w-retracted .ds-w-status { color: var(--broke); }"
+    },
+    {
+      "name": "Lifecycle",
+      "kind": "chip",
+      "refersTo": "lifecycle",
+      "description": "A project's or red-team target's status, in its source's words. Outlined in ink; dashed Third Ink when it reads scaffold, not started or not stated.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-lc\">active</span><span class=\"ds-lc ds-quiet\">scaffold</span><span class=\"ds-lc ds-quiet\">not stated</span></div>",
+      "css": ".ds-row { display: flex; gap: 1rem; font-family: var(--sans); } .ds-lc { display: inline-block; font-size: var(--t-xs); font-weight: 600; line-height: 1; white-space: nowrap; padding: 0.25rem 0.45rem; border: 1px solid var(--ink); border-radius: var(--radius); color: var(--ink); } .ds-lc.ds-quiet { border: 1.5px dashed var(--ink-3); color: var(--ink-2); }"
+    },
+    {
+      "name": "Family Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A linked track or area, led by its family key dot. Wash ground, darkens to the hairline on hover.",
+      "html": "<a class=\"ds-chip ds-fam-analyse\" href=\"#\"><i class=\"ds-dot\"></i>Proof of inference</a>",
+      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-chip { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; line-height: 1; padding: 0.3rem 0.45rem; border-radius: var(--radius); background: var(--wash); color: var(--ink-2); white-space: nowrap; text-decoration: none; } .ds-chip:hover { color: var(--ink); background: var(--rule); } .ds-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .ds-dot { width: 0.6rem; height: 0.6rem; flex: none; background: var(--key); border-radius: 1px; }"
+    },
+    {
+      "name": "Priority Mark",
+      "kind": "custom",
+      "refersTo": "priority-mark",
+      "description": "One scale for priority everywhere: three 6px squares filled ink from the left.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-prio\" role=\"img\" aria-label=\"high priority\"><i></i><i></i><i></i></span><span class=\"ds-prio\" role=\"img\" aria-label=\"medium priority\"><i></i><i></i><i class=\"ds-off\"></i></span><span class=\"ds-prio\" role=\"img\" aria-label=\"low priority\"><i></i><i class=\"ds-off\"></i><i class=\"ds-off\"></i></span></div>",
+      "css": ".ds-row { display: flex; gap: 1.5rem; } .ds-prio { display: inline-flex; gap: 2px; } .ds-prio i { width: 6px; height: 6px; background: var(--ink); border-radius: 1px; } .ds-prio i.ds-off { background: var(--rule-2); }"
+    },
+    {
+      "name": "Quick Find",
+      "kind": "input",
+      "refersTo": "find-dialog",
+      "description": "The one raised surface: search field with esc hint, results with a type column; the active result inverts to ink.",
+      "html": "<div class=\"ds-find\"><div class=\"ds-find-box\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M11 11l3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg><input type=\"search\" placeholder=\"Find a track, problem, claim, project or source\"><kbd>esc</kbd></div><ul class=\"ds-find-list\"><li class=\"ds-active\"><a href=\"#\"><span class=\"ds-find-k\">Track</span><span>Proof of inference</span></a></li><li><a href=\"#\"><span class=\"ds-find-k\">Problem</span><span>Inspection persistence</span></a></li></ul></div>",
+      "css": ".ds-find { width: 32rem; background: var(--panel); color: var(--ink); border: 1px solid var(--rule-2); border-radius: var(--radius); box-shadow: 0 24px 60px -20px color-mix(in oklch, var(--ink) 35%, transparent), 0 2px 6px color-mix(in oklch, var(--ink) 8%, transparent); font-family: var(--sans); } .ds-find-box { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); color: var(--ink-3); } .ds-find-box input { flex: 1; border: 0; outline: 0; background: none; font: inherit; font-size: var(--t-l); color: var(--ink); } .ds-find-box input::placeholder { color: var(--ink-3); } .ds-find-box kbd { font: 500 var(--t-2xs) var(--mono); border: 1px solid var(--rule-2); border-radius: var(--radius); padding: 0.05rem 0.3rem; } .ds-find-list { list-style: none; margin: 0; padding: 0.35rem; } .ds-find-list a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; align-items: baseline; padding: 0.5rem 0.65rem; text-decoration: none; color: inherit; border-radius: var(--radius); } .ds-find-list .ds-active a, .ds-find-list a:hover, .ds-find-list a:focus-visible { background: var(--ink); color: var(--on-ink); outline: none; } .ds-find-k { font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); } .ds-active .ds-find-k, .ds-find-list a:hover .ds-find-k { color: var(--on-ink-2); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Periodic Table of the Field",
+    "overview": "Lab draws AI verification research the way Mendeleev drew chemistry. One table holds every research track, grouped into seven agenda families. A cell is solid where the field can deploy today and hollow where the work is speculative. Claims that no track covers sit inside the table as dashed blanks with a question mark, left in on purpose. The page reads as an instrument: cool white ground, blue-black ink, graphite hairlines that tile cells edge to edge.\n\nDensity is the default. Modules share 1px rules with no whitespace between them, type stays small and tabular, and the first viewport carries the whole table, the counts and the legend. Colour carries two facts only: hue names the family, fill density names the maturity. Ink is reserved for the shell, for small marks and for the inversion that means selected. Width, not a second typeface, carries the type hierarchy.\n\nThe system rejects two pictures of a knowledge base: the glowing node-link graph and the card-grid dashboard. Relations show by linking in place. Point at or focus a claim and the tracks that give evidence for it stay lit while everything else drops back. Every surface that shows a fact names the file and commit it came from, because the lab renders and never authors.",
+    "keyCharacteristics": [
+      "Seven family hues, one per agenda area, each with five derived fills.",
+      "Maturity is fill density: solid, tint, pale, outline.",
+      "A gap is a dashed blank with \"?\", drawn where the missing item would sit.",
+      "Selection is ink inversion. Nothing else inverts.",
+      "Hairline tiling and flat surfaces. One shadow in the system, on the quick-find dialog.",
+      "One grotesk, Archivo, from 84% to 112% width, with tabular figures throughout.",
+      "An ink shell with a commit stamp, and the same Plate on every detail page.",
+      "State changes only, in 180ms. No entrance motion."
+    ],
+    "rules": [
+      {
+        "name": "The Family Rule",
+        "body": "Hue names the agenda area and nothing else. Set the family with `data-area` and take every fill from the five derived properties; never write a family colour by hand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fill Is Maturity Rule",
+        "body": "Deployable is solid with reversed text, engineering is tint, research is pale, speculative is paper white with a 1.5px inset outline in the family key. Four densities, no fifth.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Inversion Rule",
+        "body": "An ink ground with reversed text means selected or current: the hovered, focused or chosen track cell, gap cell, claim row, filter option or quick-find result, and the current nav item. No data state borrows it: the Weight's strength segment and the Lifecycle label are outlined in ink, never filled with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo sets everything a reader reads. Hierarchy comes from width (set with `font-stretch`) and weight, never from a second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every figure is tabular. The body sets `tnum`, so counts in cells, tables and the summary line align in columns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Machine Text Rule",
+        "body": "Chivo Mono marks machine identifiers only: commit hashes, file paths, repository names, configuration and control identifiers, keyboard keys, and measured values in benchmark tables. Prose, labels and headings never use it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Tiling Rule",
+        "body": "Modules tile on 1px rules: a 1px gap over a hairline-coloured ground. Cells tile on Graphite Hairline; coverage squares tile on Strong Hairline so pale research squares keep an edge. Where a row of tiles can end short, each tile draws its own 1px outline over no background, so empty slots show ground, never a grey slab.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Shrunken Table Rule",
+        "body": "A phone gets one section per family, never the seven-column table scaled down.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Ground Rule",
+        "body": "Nothing that rests on the page casts a shadow. The quick-find dialog, which floats above the page, is the one raised surface.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed Blank Rule",
+        "body": "A dashed line means absent, not yet, or withdrawn: gap cells, the \"?\" blank, empty states, a Lifecycle that reads scaffold, not started or not stated, a Markdown table with no filled row, a missing README status, strips and baselines with no data, a retracted finding's border. A solid line never means absence.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do set a family with `data-area` and take every fill from `--solid`, `--tint`, `--pale`, `--key` and `--deep`.",
+      "Do map maturity to fill exactly: deployable solid with reversed text, engineering tint, research pale, speculative paper white with a 1.5px inset outline in the family key.",
+      "Do draw every gap as a dashed blank (1.5px dashed Third Ink) with \"?\", where the missing item would sit.",
+      "Do tile modules on 1px hairlines: a 1px gap over a hairline-coloured ground, cells sharing edges.",
+      "Do show a finding's status and strength together, every time, with the Weight.",
+      "Do show a project's or target's status with the Lifecycle, dashed when it reads scaffold, not started or not stated.",
+      "Do keep retracted findings in place, marked: dashed Broke Red border, strength struck through.",
+      "Do give every detail page the Plate in the same position, ending with the source file at the commit the build read.",
+      "Do carry type hierarchy with Archivo's width and weight, and keep figures tabular.",
+      "Do turn the table into one section per family at 48rem and below, cells two to a row.",
+      "Do keep page copy precise: no \"secure\", \"proven\" or \"verified\" without saying what and under which assumption."
+    ],
+    "donts": [
+      "Don't use ink inversion for anything but the selected or current item.",
+      "Don't add a hue that does not name a family. Held Green and Broke Red are the only state colours.",
+      "Don't add a fifth fill density, or tint a gap to make the table look complete.",
+      "Don't hide a retracted finding, a paused track or an uncovered claim. Restyle it in place.",
+      "Don't shadow a surface that rests on the page. The quick-find dialog is the one raised surface.",
+      "Don't round a corner past 2px. The project disc is the one circle.",
+      "Don't set prose, labels or headings in Chivo Mono.",
+      "Don't set text in uppercase outside the Plate tag.",
+      "Don't shrink the table to fit a phone.",
+      "Don't add entrance motion, scroll effects or decorative transitions. State changes take 180ms on opacity, background and colour.",
+      "Don't draw relations as a node-link graph or lay entities out as a card grid."
+    ]
+  }
+}

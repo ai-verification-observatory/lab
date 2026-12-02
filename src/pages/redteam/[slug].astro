@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Md from '../../components/Md.astro';
+import Lifecycle from '../../components/Lifecycle.astro';
+import { redteam, mdInline } from '../../lib/kb';
+
+type Target = (typeof redteam.targets)[number];
+export function getStaticPaths() {
+  return redteam.targets.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Target };
+const ctx = { repo: redteam.source.repo, commit: redteam.source.commit, path: t.path };
+---
+<Base title={t.title} description={`Red-team target: ${t.title}`}>
+  <div class="wrap">
+    <div class="detail">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/redteam/">Red team</a></nav>
+      <h1>{t.title}</h1>
+    </header>
+      <div class="detail-main">
+        {t.sections.map((s) => <section>{s.heading && <h2>{s.heading}</h2>}<Md text={s.md} ctx={ctx} /></section>)}
+      </div>
+      <Plate type="Target" path={t.path} repo={redteam.source.repo} commit={redteam.source.commit}>
+        <dt>Status</dt><dd><Lifecycle value={t.status} /></dd>
+        {t.owner && <><dt>Owner</dt><dd set:html={mdInline(t.owner, ctx)} /></>}
+        {t.source && <><dt>Source</dt><dd class="src" set:html={mdInline(t.source, ctx)} /></>}
+      </Plate>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .src { display: block !important; line-height: 1.4; }
+</style>
