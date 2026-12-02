@@ -1,0 +1,22 @@
+/* Scoped to this view: every rule sits under .p-tracks. */
+.p-tracks {
+  .area { margin-top: 2.5rem; scroll-margin-top: calc(var(--shell-h) + 1rem); }
+  .area h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.6rem; font-size: var(--t-l); color: var(--deep); padding-bottom: 0.6rem; border-top: 3px solid var(--solid); padding-top: 0.6rem; }
+  .area h2 .dot { align-self: center; }
+  .blurb { font-size: var(--t-s); font-weight: 400; color: var(--ink-2); }
+  .mat { white-space: nowrap; color: var(--ink-2); }
+  .mat .sw { margin-right: 0.45rem; vertical-align: -0.1rem; }
+  table { table-layout: fixed; }
+  .c-mat { width: 9.5rem; } .c-open { width: 8rem; } .c-high { width: 4.5rem; } .c-claims { width: 5rem; } .c-proj { width: 12rem; }
+  td .chip { margin-left: 0.4rem; }
+  td:last-child .chip { margin: 0 0.3rem 0.3rem 0; }
+  .none { color: var(--ink-3); }
+  @media (max-width: 48rem) {
+    table { table-layout: auto; }
+    colgroup, thead { display: none; }
+    tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+    td { border: 0 !important; padding: 0 !important; }
+    td:first-child { flex-basis: 100%; }
+    td.num:not(:empty)::after { content: ' ' attr(data-l); color: var(--ink-3); }
+  }
+}

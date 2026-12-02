@@ -8,7 +8,7 @@ The research platform of the AI Verification Observatory. It reads the organisat
 
 ## Stack
 
-Astro (static output), TypeScript, plain CSS. Data comes from a committed snapshot in `src/data/`, written by `scripts/index.mjs`; see `README.md` § Data pipeline, interim. The live pipeline, hosting and the contract with other repositories are not chosen. Do not pick them yourself. Record every decision and its reason in `README.md` § Decisions.
+Next.js (App Router), React, TypeScript, plain CSS. Every view is prerendered at build time from a committed snapshot in `src/data/`, written by `scripts/index.mjs`; see `README.md` § Data pipeline, interim. Pages are server components. A component that runs in the browser starts with `'use client'`, takes plain props, and never imports `src/lib/kb.ts`: that module holds the whole snapshot. The live pipeline, hosting and the contract with other repositories are not chosen. Do not pick them yourself. Record every decision and its reason in `README.md` § Decisions.
 
 Visual decisions live in `DESIGN.md` and product context in `PRODUCT.md`. Read both before changing a page.
 
@@ -36,9 +36,10 @@ Shared findings live in https://github.com/ai-verification-observatory/knowledge
 ```bash
 npm install
 npm run index    # refresh src/data/ from ../knowledge-base (KB_PATH overrides) and GitHub; GITHUB_TOKEN lifts rate limits
-npm run dev      # local server at http://localhost:4321
-npm run build    # static site in dist/; fails on a link to a missing note
-npm run check    # astro check (types) and node tests
+npm run dev      # local server at http://localhost:3000
+npm run build    # prerenders every view into .next/; fails on a link to a missing note
+npm start        # serves the build
+npm run check    # route types, tsc and node tests
 ```
 
 Never edit `src/data/` by hand: rerun the indexer and commit its output.
@@ -55,7 +56,9 @@ Never edit `src/data/` by hand: rerun the indexer and commit its output.
 | `scripts/` | `index.mjs`, the indexer that writes `src/data/` |
 | `src/data/` | the committed snapshot every page is built from |
 | `src/lib/` | typed access to the snapshot, relations, Markdown rendering, number formatting |
-| `src/pages/`, `src/components/`, `src/layouts/`, `src/styles/` | the views, shared components, the shell and the design tokens |
+| `src/app/` | the shell (`layout.tsx`) and one folder per view, each with its `page.tsx` and a stylesheet scoped under the view's root class |
+| `src/components/`, `src/styles/` | shared components, the design tokens and the component styles |
+| `next.config.ts` | Next.js settings: trailing slashes, as the URLs were first published |
 | `public/` | files served as they are (the icon) |
 | `.impeccable/` | design-tool records: the Map's direction contract |
 
@@ -64,3 +67,13 @@ Add a row for each top-level folder you create.
 ## Writing style
 
 Plain, dense, active voice, short sentences. Numbers carry units and conditions.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

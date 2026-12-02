@@ -10,7 +10,7 @@ web
 
 ## Stack
 
-Delegated by the maintainer. Chosen: Astro with static output, TypeScript, plain CSS with custom properties, self-hosted fonts. A Node script indexes the source repositories into one committed JSON snapshot that the site reads at build time. Reason: the README names "a static site built from the repositories" as the default to beat; Astro ships zero JavaScript by default and allows small islands where interaction earns it. The live data pipeline and backend are explicitly deferred.
+Next.js (App Router), React, TypeScript, plain CSS with custom properties, self-hosted fonts. A Node script indexes the source repositories into one committed JSON snapshot that the app reads at build time; every view is prerendered from it. Chosen on 2026-12-02, replacing a first Astro build, when the maintainer asked for "an actual modern webapp stack … a dynamic ambitious lab platform". The live data pipeline, backend and hosting are still deferred.
 
 ## Users
 

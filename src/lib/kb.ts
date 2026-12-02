@@ -110,6 +110,30 @@ export const claimsIn = (category: string) => claims.filter((c) => c.category ==
 
 export const section = (note: Base, heading: string) => note.sections.find((s) => s.heading === heading);
 
+// ---------- view data ----------
+// Plain values for components that also render in the browser. Client components import only these
+// types, never this module, so the snapshot stays on the server.
+
+/** A track as the table draws it. */
+export type Cell = Pick<Track, 'slug' | 'title' | 'question' | 'area' | 'maturity' | 'status'> & {
+  open: number; high: number; projects: number; claims: string[]; label: string;
+};
+export function cellOf(t: Track): Cell {
+  const open = problemsOf(t.slug).filter(isOpen);
+  const high = open.filter((p) => p.priority === 'high').length;
+  const projects = projectsOf(t.slug).length;
+  const label = `${t.title}. ${areaOf(t.area).label}, ${t.maturity}. ${open.length} open problem${open.length === 1 ? '' : 's'}${high ? `, ${high} high priority` : ''}. ${projects ? `${projects} project${projects === 1 ? '' : 's'}` : 'No project'}.`;
+  const { slug, title, question, area, maturity, status } = t;
+  return { slug, title, question, area, maturity, status, open: open.length, high, projects, claims: claimsOf(t.slug).map((c) => c.slug), label };
+}
+
+/** A claim with its covering tracks, most mature first. */
+export type ClaimLine = Pick<Claim, 'slug' | 'title' | 'category'> & { tracks: Pick<Track, 'slug' | 'title' | 'maturity' | 'area'>[] };
+export function claimLineOf(c: Claim): ClaimLine {
+  const ts = c.tracks.map(track).sort((a, b) => maturityRank(a.maturity) - maturityRank(b.maturity) || byTrack(a, b));
+  return { slug: c.slug, title: c.title, category: c.category, tracks: ts.map(({ slug, title, maturity, area }) => ({ slug, title, maturity, area })) };
+}
+
 // ---------- counts for page copy ----------
 
 export const counts = {
@@ -203,7 +227,8 @@ export function sameLinks(sec: Section | undefined, folder: string, slugs: strin
 
 // ---------- quick find ----------
 
-export const findIndex = () => [
+export type FindEntry = { t: string; k: string; u: string; a?: string; q?: string };
+export const findIndex = (): FindEntry[] => [
   ...[...tracks].sort(byTrack).map((t) => ({ t: t.title, k: 'Track', u: `/tracks/${t.slug}/`, a: t.area, q: t.question })),
   ...claims.map((c) => ({ t: c.title, k: 'Claim', u: `/claims/${c.slug}/` })),
   ...[...problems].sort(byProblem).map((p) => ({ t: p.title, k: 'Problem', u: `/problems/${p.slug}/`, a: track(p.track).area, q: p.question })),

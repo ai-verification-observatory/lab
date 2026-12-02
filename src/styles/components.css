@@ -1,0 +1,105 @@
+/* Shared components. Global, as they were in the static build; page styles are scoped per view. */
+
+/* ClaimRow */
+.claim {
+  display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start;
+  padding: 0.5rem 0.4rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none;
+  font-size: var(--t-s); line-height: 1.38;
+  transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+}
+.cov { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.2rem; }
+/* Squares tile on a hairline, as cells do in the table, so pale research fills keep an edge */
+.cov.tiles { justify-self: start; gap: 1px; padding: 1px; background: var(--rule-2); }
+.sq { width: 0.75rem; height: 0.75rem; border-radius: 1px; }
+.claim:hover .claim-t, .claim:focus-visible .claim-t { text-decoration: underline; text-decoration-color: var(--rule-2); }
+.claim.self { background: var(--ink); color: var(--on-ink); outline: none; }
+.claim.self .blank-q { border-color: var(--on-ink-2); color: var(--on-ink); }
+.claim-list { list-style: none; margin: 0; padding: 0; }
+
+/* Lifecycle */
+.lc {
+  display: inline-block; font-size: var(--t-xs); font-weight: 600; line-height: 1; white-space: nowrap;
+  padding: 0.25rem 0.45rem; border: 1px solid var(--ink); border-radius: var(--radius); color: var(--ink);
+}
+.lc.quiet { border: 1.5px dashed var(--ink-3); color: var(--ink-2); }
+
+/* Plate */
+.plate {
+  position: sticky; top: calc(var(--shell-h) + 1.5rem);
+  background: var(--panel); border: 1px solid var(--rule);
+  padding: 1rem 1.1rem 1.1rem; display: grid; gap: 0.9rem; font-size: var(--t-s);
+}
+.plate dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: baseline; }
+.plate dt { color: var(--ink-3); font-size: var(--t-xs); }
+.plate dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.plate-src { border-top: 1px solid var(--rule); padding-top: 0.75rem; display: grid; gap: 0.2rem; color: var(--ink-3); font-size: var(--t-xs); word-break: break-all; }
+.plate-src a { color: var(--ink-2); }
+
+/* ProblemList */
+.plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.plist li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.plist li > .prio { align-self: start; margin-top: 0.4rem; }
+.plist a { text-decoration: none; }
+.plist a:hover { text-decoration: underline; }
+.plist p { color: var(--ink-2); font-size: var(--t-s); margin-top: 0.15rem; max-width: 64ch; }
+.plist-m { font-size: var(--t-xs); color: var(--ink-3); white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; }
+@media (max-width: 40rem) { .plist li { grid-template-columns: 2rem 1fr; } .plist-m { grid-column: 2; white-space: normal; } }
+
+/* TrackCell */
+.cell {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem;
+  text-decoration: none;
+  padding: 0.45rem 0.55rem 0.5rem;
+  min-height: 4.6rem;
+  transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.cell-top { display: flex; justify-content: space-between; align-items: flex-start; line-height: 1; }
+.cell-n { font-weight: 700; font-size: var(--t-s); font-stretch: 100%; }
+.cell-n { display: inline-flex; align-items: center; gap: 0.3rem; }
+.cell-hi { display: inline-flex; gap: 2px; }
+.cell-hi i { width: 5px; height: 5px; background: currentColor; border-radius: 1px; }
+.cell-p {
+  font: 600 var(--t-2xs)/1 var(--sans); min-width: 1.05rem; height: 1.05rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--ink); color: var(--on-ink);
+}
+.m-deployable .cell-p { background: var(--on-ink); color: var(--deep); }
+.cell-p.none { visibility: hidden; }
+.cell-t { font-weight: 650; font-stretch: 84%; font-size: var(--t-s); line-height: 1.12; letter-spacing: -0.005em; hyphens: manual; }
+@media (max-width: 56rem) { .cell-t { hyphens: auto; } }
+.cell-mini { min-height: 3.6rem; padding: 0.4rem 0.5rem; }
+.cell-mini .cell-t { font-size: var(--t-s); }
+.cell.s-paused, .cell.s-closed { filter: grayscale(1); }
+.cell:hover, .cell:focus-visible, .cell.self { background: var(--ink); color: var(--on-ink); box-shadow: none; outline: none; }
+.cell:hover .cell-p, .cell:focus-visible .cell-p, .cell.self .cell-p { background: var(--on-ink); color: var(--ink); }
+
+/* Weight */
+.weight { justify-self: start; display: inline-flex; align-items: stretch; font-size: var(--t-xs); font-weight: 600; line-height: 1; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; white-space: nowrap; }
+.weight > span { padding: 0.3rem 0.45rem; }
+.w-strength { background: var(--wash); color: var(--ink); border-right: 1px solid var(--ink); }
+.w-reproduced .w-status { background: var(--held); color: var(--on-ink); }
+.w-retracted { border-style: dashed; border-color: var(--broke); }
+.w-retracted .w-strength { background: transparent; color: var(--ink-3); text-decoration: line-through; border-right-color: var(--broke); }
+.w-retracted .w-status { color: var(--broke); }
+.res { border-right: 1px solid var(--ink); }
+.res-negative { font-style: italic; }
+
+/* Find: the quick-find dialog */
+dialog.find {
+  width: min(40rem, calc(100vw - 2rem)); max-height: min(32rem, 80dvh); margin: 12vh auto auto;
+  padding: 0; border: 1px solid var(--rule-2); border-radius: var(--radius); background: var(--panel); color: var(--ink);
+  box-shadow: 0 24px 60px -20px color-mix(in oklch, var(--ink) 35%, transparent), 0 2px 6px color-mix(in oklch, var(--ink) 8%, transparent);
+}
+/* shortcut: ::backdrop cannot read :root custom properties in browsers before 2024, so --ink is spelled out; use var(--ink) once those age out */
+dialog.find::backdrop { background: oklch(0.205 0.03 264 / 0.35); }
+.find-box { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); color: var(--ink-3); }
+.find-box input { flex: 1; border: 0; outline: 0; background: none; font-size: var(--t-l); color: var(--ink); }
+.find-box input::placeholder { color: var(--ink-3); }
+.find-box kbd { font: 500 var(--t-2xs) var(--mono); border: 1px solid var(--rule-2); border-radius: var(--radius); padding: 0.05rem 0.3rem; }
+.find-list { list-style: none; margin: 0; padding: 0.35rem; overflow-y: auto; max-height: 26rem; }
+.find-list a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; align-items: baseline; padding: 0.5rem 0.65rem; text-decoration: none; border-radius: var(--radius); }
+.find-list [aria-selected='true'] a { background: var(--ink); color: var(--on-ink); }
+.find-list [aria-selected='true'] .find-k { color: var(--on-ink-2); }
+.find-k { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); }
+.find-t { font-size: var(--t-m); line-height: 1.3; }
+.find-none { padding: 1rem 1.25rem; color: var(--ink-2); font-size: var(--t-s); }

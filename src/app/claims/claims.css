@@ -1,0 +1,12 @@
+/* Scoped to this view: every rule sits under .p-claims. */
+.p-claims {
+  .pol { font-size: var(--t-s); color: var(--ink-2); max-width: 70ch; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 2.5rem 3rem; }
+  .cat h2 { font-size: var(--t-m); text-transform: capitalize; display: flex; gap: 0.5rem; align-items: baseline; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule-2); }
+  .cat h2 span { color: var(--ink-3); font-weight: 450; font-size: var(--t-s); }
+  .cat li { border-bottom: 1px solid var(--rule); padding-bottom: 0.6rem; }
+  .cat li .claim { border-bottom: 0; font-size: var(--t-m); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; padding-left: 5.35rem; font-size: var(--t-xs); color: var(--ink-3); }
+  .meta > span:first-child { margin-right: 0.4rem; }
+  .gapnote { border: 1.5px dashed var(--ink-3); padding: 0.15rem 0.4rem; color: var(--ink-2); font-weight: 600; }
+}

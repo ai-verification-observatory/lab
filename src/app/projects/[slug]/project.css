@@ -1,0 +1,5 @@
+/* Scoped to this view: every rule sits under .p-project. */
+.p-project {
+  .readme { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .from { font-size: var(--t-xs); color: var(--ink-3); }
+}

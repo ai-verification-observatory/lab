@@ -1,0 +1,17 @@
+/* Scoped to this view: every rule sits under .p-redteam. */
+.p-redteam {
+  table { table-layout: fixed; }
+  .c-own { width: 16rem; } .c-st { width: 8rem; }
+  .own { color: var(--ink-2); font-size: var(--t-s); }
+  .absent { color: var(--ink-3); }
+  .engagements { margin-top: 3rem; }
+  .engagements ul { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: var(--t-s); display: grid; gap: 0.3rem; list-style-type: square; }
+  .engagements li::marker { color: var(--ink-3); }
+  @media (max-width: 48rem) {
+    table { table-layout: auto; }
+    colgroup, thead { display: none; }
+    tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.4rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+    td { border: 0 !important; padding: 0 !important; }
+    td:first-child { grid-column: 1 / -1; }
+  }
+}

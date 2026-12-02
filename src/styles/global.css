@@ -92,6 +92,7 @@ code { background: var(--wash); padding: 0.05em 0.3em; border-radius: var(--radi
 img, svg { display: block; }
 button, input, select { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; left: 1rem; top: 0.5rem; width: auto; height: auto; clip-path: none; z-index: 50; background: var(--panel); color: var(--ink); padding: 0.5rem 0.75rem; }
 [hidden] { display: none !important; }
 
 .wrap { width: 100%; max-width: 92rem; margin: 0 auto; padding: 0 var(--gutter); }

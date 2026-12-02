@@ -1,0 +1,10 @@
+/* Scoped to this view: every rule sits under .p-track. */
+.p-track {
+  .muted { color: var(--ink-3); }
+  .srcs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); font-size: var(--t-s); }
+  .srcs li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); display: flex; gap: 0.5rem; justify-content: space-between; align-items: baseline; }
+  .srcs a { text-decoration: none; }
+  .srcs a:hover { text-decoration: underline; }
+  .fl { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.5rem; font-size: var(--t-s); }
+  .empty { font-size: var(--t-s); }
+}

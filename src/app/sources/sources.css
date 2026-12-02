@@ -1,0 +1,15 @@
+/* Scoped to this view: every rule sits under .p-sources. */
+.p-sources {
+  .kind { margin-top: 2rem; }
+  .kind h2 { text-transform: capitalize; }
+  .kind ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-2); }
+  .kind li { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.5rem; scroll-margin-top: calc(var(--shell-h) + 1rem); }
+  .kind li:target { background: var(--wash); box-shadow: -0.75rem 0 0 var(--wash), 0.75rem 0 0 var(--wash); }
+  .s-head { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+  .s-head a { text-decoration: none; }
+  .s-head a:hover { text-decoration: underline; }
+  .kind li .why { font-size: var(--t-s); color: var(--ink-2); }
+  .s-meta { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .note { font-size: var(--t-xs); color: var(--ink-3); margin-left: auto; text-decoration: none; }
+  .note:hover { text-decoration: underline; }
+}

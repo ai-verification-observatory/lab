@@ -5,7 +5,7 @@
 **Where does AI verification research stand, and what is still open?**
 
 [![Status: first build](https://img.shields.io/badge/status-first%20build-lightgrey)](#status)
-[![Stack: Astro, static](https://img.shields.io/badge/stack-Astro%2C%20static-lightgrey)](#stack)
+[![Stack: Next.js](https://img.shields.io/badge/stack-Next.js-lightgrey)](#stack)
 [![Licence: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/licence-Apache--2.0%20%2B%20CC%20BY%204.0-D22128)](#repository)
 [![AI Verification Observatory](https://img.shields.io/badge/org-AI%20Verification%20Observatory-0a3d62)](https://github.com/ai-verification-observatory)
 
@@ -17,7 +17,7 @@ The lab adds no facts of its own. Every page renders what a repository already r
 
 ## Status
 
-First build. A static site renders every view from a snapshot of the source repositories committed in `src/data/`. The snapshot is refreshed by hand with `npm run index`; the live data pipeline ([question 2](#open-questions)) is still open. Run it with `npm install && npm run dev`.
+First build. A Next.js app renders every view from a snapshot of the source repositories committed in `src/data/`, prerendered at build time. The snapshot is refreshed by hand with `npm run index`; the live data pipeline ([question 2](#open-questions)) is still open. Run it with `npm install && npm run dev`.
 
 ## Contents
 
@@ -85,7 +85,7 @@ Each answer becomes its own section of this README.
 
 ## Stack
 
-[Astro](https://astro.build) with static output, TypeScript and plain CSS. Fonts are self-hosted: Archivo (variable width and weight) for everything, Chivo Mono for commits, hashes and measured values. Pages ship no JavaScript except three small scripts: the map's claim and track linking, the problem filters, and the shell's quick find (`/`) with phone-nav centring. Each page works without them. Dependencies: `astro`, `marked` for note bodies, the two font packages; `yaml` and the type checker for development.
+[Next.js](https://nextjs.org) (App Router) with React, TypeScript and plain CSS. Every view is prerendered at build time from the committed snapshot, so each page is still reproducible from a commit and loads as HTML; navigation between views then happens in the browser without a full reload. Four components run in the browser: the map's claim and track linking, the problem filters, the shell's quick find (`/` or Cmd-K) and the nav. They receive plain props from the server; the snapshot itself never ships to the browser. Each page reads without JavaScript. Fonts are self-hosted: Archivo (variable width and weight) for everything, Chivo Mono for commits, hashes and measured values. Dependencies: `next`, `react`, `react-dom`, `marked` for note bodies, the two font packages; `yaml`, TypeScript and type packages for development.
 
 The visual system is in `DESIGN.md`. The table on the map borrows Mendeleev's: one column per agenda area, fill density for maturity (solid for deployable, outline for speculative), and a dashed blank for a claim no track covers.
 
@@ -131,6 +131,7 @@ Every choice of stack, pipeline, contract and hosting lands here, with its reaso
 | 2026-12-02 | Interim pipeline: a committed snapshot in `src/data/`, written by `scripts/index.mjs` | Lets the views be built and reviewed before the live pipeline is chosen; each fact still carries its file and commit |
 | 2026-12-02 | Parse the knowledge base with its own `check.py`; take value order and meanings from its `AGENTS.md` | Rule 4: read the schema, do not fork it |
 | 2026-12-02 | Benchmarks read inference-proofs release v1.0 | Its README presents v1.0 as the current board; v0.1 is archived there and shown nowhere |
+| 2026-12-02 | Stack: Next.js (App Router), React, TypeScript, plain CSS. Replaces Astro | The maintainer asked for a dynamic web app, not a static site. Every view is still prerendered from the committed snapshot, and the URLs, design and behaviour are unchanged. The same code can later add request-time data, route handlers and shared client state once the pipeline, contribution and agent-access questions are answered. Hosting stays open: `next build` runs on any Node host |
 
 ## Repository
 
