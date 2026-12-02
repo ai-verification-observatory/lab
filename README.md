@@ -17,7 +17,7 @@ The lab adds no facts of its own. Every page renders what a repository already r
 
 ## Status
 
-First build. A Next.js app renders every view from a snapshot of the source repositories committed in `src/data/`, prerendered at build time. The snapshot is refreshed by hand with `npm run index`; the live data pipeline ([question 2](#open-questions)) is still open. Run it with `npm install && npm run dev`.
+First build. A Next.js app renders every view from a snapshot of the source repositories committed in `src/data/`, prerendered at build time. The snapshot is refreshed by hand with `npm run index`; the live data pipeline ([question 2](#open-questions)) is still open. Run it with `npm install && npm run dev`. CI runs `npm run check` and `npm run build` on every pull request and on `main`; Vercel deploys `main` and builds a preview of each pull request.
 
 ## Contents
 
@@ -80,7 +80,7 @@ Each answer becomes its own section of this README.
 | 3 | Contract with other repositories | What each repository exposes for the lab (a results file, a frontmatter folder, a release asset), and who keeps it stable. | open |
 | 4 | First release | Which views ship first, for which reader. The map, claims and problems from the knowledge base need nothing else. | open |
 | 5 | Contributions | Whether readers can suggest an edit from a page, and how that becomes a pull request to the right repository. | open |
-| 6 | Hosting and domain | Where it runs, under which domain, and who holds access. | open |
+| 6 | Hosting and domain | Where it runs, under which domain, and who holds access. | Vercel ([decision](#decisions)); domain and access open |
 | 7 | Agent access | Whether the lab also publishes the map as structured data (for example JSON or an MCP server) for coding agents. | open |
 
 ## Stack
@@ -132,6 +132,8 @@ Every choice of stack, pipeline, contract and hosting lands here, with its reaso
 | 2026-12-02 | Parse the knowledge base with its own `check.py`; take value order and meanings from its `AGENTS.md` | Rule 4: read the schema, do not fork it |
 | 2026-12-02 | Benchmarks read inference-proofs release v1.0 | Its README presents v1.0 as the current board; v0.1 is archived there and shown nowhere |
 | 2026-12-02 | Stack: Next.js (App Router), React, TypeScript, plain CSS. Replaces Astro | The maintainer asked for a dynamic web app, not a static site. Every view is still prerendered from the committed snapshot, and the URLs, design and behaviour are unchanged. The same code can later add request-time data, route handlers and shared client state once the pipeline, contribution and agent-access questions are answered. Hosting stays open: `next build` runs on any Node host |
+| 2026-12-02 | CI: a GitHub Actions workflow runs `npm run check` and `npm run build` on every pull request and push to `main`, on the Node version pinned in `package.json` | The build is what enforces rule 5, so it must pass before a human merges. Vercel reads the same `engines.node`, so CI and the deployment build on one Node version |
+| 2026-12-02 | Hosting: Vercel, through its GitHub integration. Production deploys from `main`; each pull request gets a preview deployment | The maintainer chose it. It builds Next.js with no configuration file, shows reviewers each pull request running before merge, and keeps no deploy token in this repository. The domain and who holds access stay open (question 6) |
 
 ## Repository
 
