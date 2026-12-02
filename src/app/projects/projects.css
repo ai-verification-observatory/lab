@@ -1,0 +1,26 @@
+/* Scoped to this view: every rule sits under .p-projects. */
+.p-projects {
+  table { table-layout: fixed; }
+  .c-track { width: 13rem; } .c-st { width: 7rem; } .c-since { width: 7rem; } .c-who { width: 9rem; } .c-n { width: 5.5rem; }
+  .c-repo { width: 34%; }
+  .q a { color: inherit; }
+  .from { font-size: var(--t-xs); color: var(--ink-2); overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 0.2em; }
+  .absent { display: block; margin-top: 0.35rem; padding: 0.3rem 0.5rem; border: 1.5px dashed var(--ink-3); color: var(--ink-2); font-size: var(--t-xs); justify-self: start; width: fit-content; }
+  .d { color: var(--ink-2); white-space: nowrap; }
+  .who { display: block; font-size: var(--t-xs); color: var(--ink-2); }
+  .ask { color: var(--ink-2); }
+  td .q.mono { font-size: var(--t-xs); color: var(--ink-3); }
+  .unlisted { margin-top: 3.5rem; }
+  .hint { font-size: var(--t-s); color: var(--ink-2); max-width: 70ch; margin-bottom: 1rem; }
+  .unlisted a { text-decoration: none; }
+  @media (max-width: 48rem) {
+    table { table-layout: auto; }
+    colgroup, thead { display: none; }
+    tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+    td { border: 0 !important; padding: 0 !important; }
+    td:first-child, td.ask { flex-basis: 100%; }
+    td .chip, .who { white-space: nowrap; }
+    td.num::after { content: ' ' attr(data-l); color: var(--ink-3); }
+    .who { display: inline; margin-right: 0.5rem; }
+  }
+}

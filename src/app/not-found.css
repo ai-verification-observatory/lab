@@ -1,0 +1,8 @@
+/* Scoped to this view: every rule sits under .nf. */
+.nf {
+  display: flex; gap: 2rem; align-items: center; padding-top: 5rem; padding-bottom: 5rem;
+  .blank-cell { width: 6rem; height: 6rem; flex: none; display: grid; place-items: center; border: 2px dashed var(--ink-3); font: 700 var(--t-3xl) var(--sans); color: var(--ink-2); }
+  h1 { font-size: var(--t-2xl); margin-bottom: 0.5rem; }
+  p { color: var(--ink-2); max-width: 56ch; }
+  kbd { font: 500 var(--t-xs) var(--mono); border: 1px solid var(--rule-2); padding: 0 0.3rem; border-radius: var(--radius); }
+}

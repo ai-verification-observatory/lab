@@ -1,0 +1,4 @@
+/* Scoped to this view: every rule sits under .p-finding. */
+.p-finding {
+  .struck { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-2); }
+}

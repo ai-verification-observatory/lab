@@ -1,8 +1,8 @@
 ---
 version: 1
 slug: "src-pages-index-astro"
-primary_target: "src/pages/index.astro"
-related_targets: []
+primary_target: "src/app/page.tsx"
+related_targets: ["src/components/MapTable.tsx", "src/app/layout.tsx"]
 ---
 
 # Lab: Map (home) and the platform shell
