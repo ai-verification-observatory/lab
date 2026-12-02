@@ -1,0 +1,16 @@
+---
+// A project's or red-team target's status, in the words its source uses.
+// Not yet running, or not stated, is drawn dashed: the absence is part of the record.
+interface Props { value?: string | null }
+const { value } = Astro.props;
+const quiet = !value || /^(scaffold|not started)$/i.test(value);
+---
+<span class:list={['lc', quiet && 'quiet']}>{value ?? 'not stated'}</span>
+
+<style is:global>
+  .lc {
+    display: inline-block; font-size: var(--t-xs); font-weight: 600; line-height: 1; white-space: nowrap;
+    padding: 0.25rem 0.45rem; border: 1px solid var(--ink); border-radius: var(--radius); color: var(--ink);
+  }
+  .lc.quiet { border: 1.5px dashed var(--ink-3); color: var(--ink-2); }
+</style>

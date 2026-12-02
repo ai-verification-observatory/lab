@@ -1,0 +1,10 @@
+---
+// One scale for priority everywhere: three squares, filled from the left.
+import { values } from '../lib/kb';
+interface Props { p: string }
+const order = values('problems', 'priority');
+const filled = order.length - order.indexOf(Astro.props.p);
+---
+<span class="prio" role="img" aria-label={`${Astro.props.p} priority`} title={`${Astro.props.p} priority`}>
+  {order.map((_, i) => <i class={i < filled ? '' : 'off'} />)}
+</span>

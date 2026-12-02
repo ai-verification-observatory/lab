@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Md from '../../components/Md.astro';
+import TrackCell from '../../components/TrackCell.astro';
+import Lifecycle from '../../components/Lifecycle.astro';
+import { type Project, projects, repos, track, kbCtx, short } from '../../lib/kb';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const t = track(p.track);
+const r = repos.find((x) => x.url === p.repo.replace(/\/$/, ''));
+---
+<Base title={p.title} description={`${p.title}: ${t.question}`}>
+  <div class="wrap" data-area={t.area}>
+    <div class="detail">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span>/</span><a href={`/tracks/${t.slug}/`}>{t.title}</a></nav>
+      <h1>{p.title}</h1>
+      {r?.question && <p class="lead">{r.question}</p>}
+    </header>
+      <div class="detail-main">
+        {p.sections.map((s) => <section>{s.heading && <h2>{s.heading}</h2>}<Md text={s.md} ctx={kbCtx(p.path)} /></section>)}
+        {r && (
+          <section class="readme">
+            <h2>Latest from the repository</h2>
+            <p class="from"><a href={`${r.url}/blob/${r.commit}/README.md`} class="ext mono">{r.name}/README.md</a> at <span class="mono">{short(r.commit)}</span>, {r.date}</p>
+            {r.status ? <Md text={r.status} ctx={{ repo: `ai-verification-observatory/${r.name}`, commit: r.commit, path: 'README.md' }} />
+              : <p class="empty">The README at this commit has no Status section.</p>}
+          </section>
+        )}
+      </div>
+      <Plate type="Project" path={p.path} updated={p.updated} area={t.area}>
+        <dt>Status</dt><dd><Lifecycle value={p.status} /></dd>
+        <dt>Track</dt><dd style="display:block"><TrackCell t={t} size="mini" /></dd>
+        <dt>Repository</dt><dd><a href={p.repo} class="ext mono">{p.repo.replace('https://github.com/', '')}</a></dd>
+        <dt>Started</dt><dd>{p.started}</dd>
+        <dt>Maintainers</dt><dd>{p.maintainers.map((m) => <a class="chip mono" href={`https://github.com/${m}`}>{m}</a>)}</dd>
+      </Plate>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .readme { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .from { font-size: var(--t-xs); color: var(--ink-3); }
+  .plate dd a.ext { word-break: break-all; }
+</style>

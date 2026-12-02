@@ -1,0 +1,29 @@
+---
+import { kb, blob, short } from '../lib/kb';
+
+interface Props { type: string; path: string; updated?: string; repo?: string; commit?: string; area?: string }
+const { type, path, updated, repo = kb.source.repo, commit = kb.source.commit, area } = Astro.props;
+---
+<aside class="plate" data-area={area}>
+  <p class="type-tag">{area && <i class="dot" />}{type}</p>
+  <dl>
+    <slot />
+  </dl>
+  <div class="plate-src">
+    <a href={blob(repo, commit, path)} class="ext"><span class="mono">{path}</span></a>
+    <span>at <span class="mono">{short(commit)}</span>{updated && <> · changed {updated}</>}</span>
+  </div>
+</aside>
+
+<style is:global>
+  .plate {
+    position: sticky; top: calc(var(--shell-h) + 1.5rem);
+    background: var(--panel); border: 1px solid var(--rule);
+    padding: 1rem 1.1rem 1.1rem; display: grid; gap: 0.9rem; font-size: var(--t-s);
+  }
+  .plate dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: baseline; }
+  .plate dt { color: var(--ink-3); font-size: var(--t-xs); }
+  .plate dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .plate-src { border-top: 1px solid var(--rule); padding-top: 0.75rem; display: grid; gap: 0.2rem; color: var(--ink-3); font-size: var(--t-xs); word-break: break-all; }
+  .plate-src a { color: var(--ink-2); }
+</style>

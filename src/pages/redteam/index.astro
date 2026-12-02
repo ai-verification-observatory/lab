@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Lifecycle from '../../components/Lifecycle.astro';
+import { redteam, repos, short, mdInline } from '../../lib/kb';
+const ctx = (path: string) => ({ repo: redteam.source.repo, commit: redteam.source.commit, path });
+const scaffolds = repos.filter((r) => r.name.startsWith('redteam'));
+---
+<Base title="Red team" description="Targets the Observatory's red teams analyse: the claim, the mechanism and what is known to break or hold.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Red team</h1>
+      <p class="lead">Designs, experiments and prototypes chosen as red-team targets. Each states a claim and an adversary. Attacks that break a target and attacks it holds against both become findings.</p>
+    </header>
+
+    <section>
+      <h2 class="sec">Targets in <a href={`https://github.com/${redteam.source.repo}/tree/${redteam.source.commit}/targets`}>redteam-pouw</a> at <span class="mono">{short(redteam.source.commit)}</span> <span class="n">{redteam.targets.length}</span></h2>
+      <table class="grid-table">
+        <colgroup><col /><col class="c-own" /><col class="c-st" /></colgroup>
+        <thead><tr><th>Target, and the claim it makes</th><th>Owner</th><th>Status</th></tr></thead>
+        <tbody>
+          {redteam.targets.map((t) => {
+            const claim = t.sections.find((s) => s.heading === 'Claim');
+            return (
+              <tr>
+                <td>
+                  <a href={`/redteam/${t.slug}/`}><b>{t.title}</b></a>
+                  {claim && <span class="q" set:html={mdInline(claim.md.split(/\n\s*\n/)[0], ctx(t.path))} />}
+                </td>
+                <td class="own">{t.owner ? <span set:html={mdInline(t.owner, ctx(t.path))} /> : <span class="absent">not stated</span>}</td>
+                <td><Lifecycle value={t.status} /></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="engagements">
+      <h2 class="sec">Engagements</h2>
+      <div class="empty">
+        <strong>No engagement has run yet.</strong>
+        <span>Engagement scopes and attack logs appear here once the red-team repositories publish them.</span>
+        <ul>{scaffolds.map((r) => <li><a href={r.url} class="ext mono">{r.name}</a> at <span class="mono">{short(r.commit)}</span>: <span set:html={mdInline((r.status ?? 'No status section.').split('\n')[0], { repo: `ai-verification-observatory/${r.name}`, commit: r.commit, path: 'README.md' })} /></li>)}</ul>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  table { table-layout: fixed; }
+  .c-own { width: 16rem; } .c-st { width: 8rem; }
+  .own { color: var(--ink-2); font-size: var(--t-s); }
+  .absent { color: var(--ink-3); }
+  .engagements { margin-top: 3rem; }
+  .engagements ul { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: var(--t-s); display: grid; gap: 0.3rem; list-style-type: square; }
+  .engagements li::marker { color: var(--ink-3); }
+  @media (max-width: 48rem) {
+    table { table-layout: auto; }
+    colgroup, thead { display: none; }
+    tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.4rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+    td { border: 0 !important; padding: 0 !important; }
+    td:first-child { grid-column: 1 / -1; }
+  }
+</style>

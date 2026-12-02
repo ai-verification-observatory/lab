@@ -1,0 +1,95 @@
+{
+ "indexed": "2026-12-02",
+ "repos": [
+  {
+   "name": "autoresearch",
+   "url": "https://github.com/ai-verification-observatory/autoresearch",
+   "description": "Agent loops that run AI verification experiments under a fixed budget and draft findings for human review.",
+   "commit": "416695ab7eea34649c12e944637311d6a7b8bb02",
+   "date": "2026-11-20",
+   "title": "Autoresearch",
+   "question": "Can coding agents run AI verification experiments in a loop and produce findings that hold up under human review?",
+   "status": "Scaffold. There is no code, no target and no chosen stack. The [open questions](#open-questions) are answered before any loop runs."
+  },
+  {
+   "name": "inference-proofs",
+   "url": "https://github.com/ai-verification-observatory/inference-proofs",
+   "description": "Provable LLM inference measured on the same hardware: overhead against production serving, proving time, proof size and check time, and what one proof establishes.",
+   "commit": "dae281125fc21bb9cc0136a0182ce40f2dc95c03",
+   "date": "2026-11-24",
+   "title": "Inference Proofs",
+   "question": "An open benchmark for provable inference.",
+   "status": null
+  },
+  {
+   "name": "knowledge-base",
+   "url": "https://github.com/ai-verification-observatory/knowledge-base",
+   "description": "Shared findings from every AI Verification Observatory repository, positive or negative, in Markdown that people and coding agents both read and write.",
+   "commit": "0e3910d7fbfeafaaf92bc8cf9929302e744876f1",
+   "date": "2026-12-02",
+   "title": "Knowledge base",
+   "question": null,
+   "status": null
+  },
+  {
+   "name": "lab",
+   "url": "https://github.com/ai-verification-observatory/lab",
+   "description": "Research platform for AI verification: claims, tracks, open problems, projects and results from every Observatory repository, in one navigable map.",
+   "commit": "3f2243570595bccdcce2361dc32f0b914cd4061a",
+   "date": "2026-12-02",
+   "title": "Lab",
+   "question": "Where does AI verification research stand, and what is still open?",
+   "status": "Scaffold. No code and no chosen stack. The [open questions](#open-questions) are answered before any code is written."
+  },
+  {
+   "name": "poc-memory-exhaustion",
+   "url": "https://github.com/ai-verification-observatory/poc-memory-exhaustion",
+   "description": "Proof of concept implementation for Memory exhaustion based schemes: Can a verifier tell that an AI accelerator's memory is full of the workload it was told about?",
+   "commit": "ad5a14aeda119c61ed01bd9fef619c64ae8083da",
+   "date": "2026-12-01",
+   "title": "Memory exhaustion",
+   "question": "Can a verifier tell that an AI accelerator's memory is full of the workload it was told about?",
+   "status": "The project implements timed DRSample challenges on one H100.\nSee [H100 experiment](#h100-experiment) for commands and limitations.\n\n\nThe program completed 1 GiB and 10 GiB H100 timing experiments.\nThese separate the tested implementations by latency; they do not establish\na lower bound on occupied VRAM. Formal occupancy claims remain open."
+  },
+  {
+   "name": "poc-proof-useful-work",
+   "url": "https://github.com/ai-verification-observatory/poc-proof-useful-work",
+   "description": "Experiment on Proof of Useful Work",
+   "commit": "7774e9bd75d13e93497983101862cb961b35fe2e",
+   "date": "2026-11-30",
+   "title": "poc-proof-useful-work",
+   "question": null,
+   "status": null
+  },
+  {
+   "name": "poc-provable-friendly-llm-design",
+   "url": "https://github.com/ai-verification-observatory/poc-provable-friendly-llm-design",
+   "description": "Co-designing LLMs to make them more amenable to ZKPs using piecewise continuous polynomials.",
+   "commit": "99110d48313916a39a547ea2857913e37d0b0d26",
+   "date": "2026-11-24",
+   "title": "Provable-friendly LLM design",
+   "question": "Can the nonlinear parts of an LLM be replaced by piecewise polynomials, how much does that change model quality, and is the result easier to prove?",
+   "status": "Active. The initial step, on Gemma 4 12B with the weights unchanged, is closed: its 26 experiments are condensed in [`gemma-4-12b/`](gemma-4-12b/README.md). The project continues on Qwen3.6-35B-A3B. No proof has been generated, so nothing here says yet whether the converted model is easier to prove."
+  },
+  {
+   "name": "redteam",
+   "url": "https://github.com/ai-verification-observatory/redteam",
+   "description": "Harness and agent workflows that red-team AI verification designs, experiments and prototypes.",
+   "commit": "6397c0dcd228c551408d1d296f0c1589c5e6600b",
+   "date": "2026-11-20",
+   "title": "Red team",
+   "question": "Can agents find what breaks a verification design before anyone relies on it?",
+   "status": "Scaffold. There is no code, no harness and no chosen stack. The [open questions](#open-questions) are answered before any agent attacks anything."
+  },
+  {
+   "name": "redteam-pouw",
+   "url": "https://github.com/ai-verification-observatory/redteam-pouw",
+   "description": "Theory first red teaming of proof of useful work and exhaustion schemes: threat models, security bounds and attacks that human and agent red teams can run.",
+   "commit": "0c25bbbf7907caae099f6ce8c77acb69fccce655",
+   "date": "2026-11-30",
+   "title": "Red team: proof of useful work",
+   "question": "What does a proof of useful work or exhaustion scheme actually guarantee, and what is the cheapest way to break it?",
+   "status": "Scaffold. No targets are analysed yet. The [open questions](#open-questions) are answered first. The foundation is Ondřej Kubů's survey, [Proof of useful work for verifying AI treaties](https://ondrejkubu.github.io/writing/pouw-verification.html)."
+  }
+ ]
+}

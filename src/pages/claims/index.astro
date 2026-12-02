@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import ClaimRow from '../../components/ClaimRow.astro';
+import { values, claimsIn, track, counts, meaning } from '../../lib/kb';
+const categories = values('claims', 'category');
+---
+<Base title="Claims" description="Claims an agreement might ask to verify, with the research tracks that give evidence for each.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Claims</h1>
+      <p class="lead">What an agreement might ask a verifier to confirm. Each claim lists the tracks that give evidence for it. {counts.gaps} of {counts.claims} have no track: they are gaps, and they stay on the map.</p>
+      <p class="pol"><b>Polarity:</b> {meaning('polarity').text}</p>
+    </header>
+    <div class="cats">
+      {categories.map((cat) => (
+        <section class="cat" id={cat}>
+          <h2>{cat} <span>{claimsIn(cat).length}</span></h2>
+          <ul class="claim-list">
+            {claimsIn(cat).map((c) => (
+              <li>
+                <ClaimRow c={c} />
+                <p class="meta">
+                  <span>{c.polarity}</span>
+                  {c.tracks.length ? c.tracks.map(track).map((t) => <a class="chip" href={`/tracks/${t.slug}/`} data-area={t.area}><i class="dot" />{t.title}</a>) : <span class="gapnote">no track</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pol { font-size: var(--t-s); color: var(--ink-2); max-width: 70ch; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 2.5rem 3rem; }
+  .cat h2 { font-size: var(--t-m); text-transform: capitalize; display: flex; gap: 0.5rem; align-items: baseline; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule-2); }
+  .cat h2 span { color: var(--ink-3); font-weight: 450; font-size: var(--t-s); }
+  .cat li { border-bottom: 1px solid var(--rule); padding-bottom: 0.6rem; }
+  .cat li :global(.claim) { border-bottom: 0; font-size: var(--t-m); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; padding-left: 5.35rem; font-size: var(--t-xs); color: var(--ink-3); }
+  .meta > span:first-child { margin-right: 0.4rem; }
+  .gapnote { border: 1.5px dashed var(--ink-3); padding: 0.15rem 0.4rem; color: var(--ink-2); font-weight: 600; }
+</style>

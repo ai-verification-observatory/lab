@@ -1,0 +1,41 @@
+---
+// One claim with its coverage strip: a square per covering track, fill by maturity, hue by area.
+// A claim no track covers shows a dashed blank: the gap is part of the map.
+import { type Claim, track, values, byTrack } from '../lib/kb';
+
+interface Props { c: Claim; link?: boolean }
+const { c, link = false } = Astro.props;
+const maturities = values('tracks', 'maturity');
+const ts = c.tracks.map(track).sort((a, b) => maturities.indexOf(a.maturity) - maturities.indexOf(b.maturity) || byTrack(a, b));
+const n = ts.length;
+---
+<a
+  href={`/claims/${c.slug}/`}
+  class:list={['claim', n === 0 && 'gap']}
+  data-claim={link ? c.slug : undefined}
+  data-tracks={link ? c.tracks.join(' ') : undefined}
+  data-cat={link ? c.category : undefined}
+>
+  <span class:list={['cov', n > 0 && 'tiles']} aria-hidden="true">
+    {n === 0 ? <i class="blank-q">?</i> : ts.map((t) => <i class={`sq m-${t.maturity}`} data-area={t.area} title={`${t.title}, ${t.maturity}`} />)}
+  </span>
+  <span class="claim-t">{c.title}</span>
+  <span class="sr">{n === 0 ? 'Gap: no track gives evidence.' : `${n} ${n === 1 ? 'track gives' : 'tracks give'} evidence.`}</span>
+</a>
+
+<style is:global>
+  .claim {
+    display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start;
+    padding: 0.5rem 0.4rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none;
+    font-size: var(--t-s); line-height: 1.38;
+    transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .cov { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.2rem; }
+  /* Squares tile on a hairline, as cells do in the table, so pale research fills keep an edge */
+  .cov.tiles { justify-self: start; gap: 1px; padding: 1px; background: var(--rule-2); }
+  .sq { width: 0.75rem; height: 0.75rem; border-radius: 1px; }
+  .claim:hover .claim-t, .claim:focus-visible .claim-t { text-decoration: underline; text-decoration-color: var(--rule-2); }
+  .claim.self { background: var(--ink); color: var(--on-ink); outline: none; }
+  .claim.self .blank-q { border-color: var(--on-ink-2); color: var(--on-ink); }
+  .claim-list { list-style: none; margin: 0; padding: 0; }
+</style>

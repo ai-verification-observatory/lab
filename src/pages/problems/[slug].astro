@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Md from '../../components/Md.astro';
+import Prio from '../../components/Prio.astro';
+import TrackCell from '../../components/TrackCell.astro';
+import Weight from '../../components/Weight.astro';
+import ProblemList from '../../components/ProblemList.astro';
+import { type Problem, problems, track, areaOf, kb, findingsFor, problemsOf, kbCtx } from '../../lib/kb';
+
+export function getStaticPaths() {
+  return problems.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Problem };
+const t = track(p.track);
+const area = areaOf(t.area);
+const ctx = kbCtx(p.path);
+const srcs = (p.sources ?? []).map((s) => kb.notes.sources[s]);
+const answers = findingsFor(p.slug);
+const siblings = problemsOf(t.slug).filter((x) => x.slug !== p.slug);
+---
+<Base title={p.title} description={p.question}>
+  <div class="wrap" data-area={t.area}>
+    <div class="detail">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/problems/">Problems</a><span>/</span><a href={`/tracks/${t.slug}/`}>{t.title}</a></nav>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.question}</p>
+    </header>
+      <div class="detail-main">
+        {p.sections.map((s) => (
+          <section>{s.heading && <h2>{s.heading}</h2>}<Md text={s.md} ctx={ctx} /></section>
+        ))}
+        <section>
+          <h2>Findings that answer it</h2>
+          {answers.length
+            ? <ul class="fl">{answers.map((f) => <li><Weight status={f.status} strength={f.strength} result={f.result} /> <a href={`/findings/${f.slug}/`}>{f.title}</a></li>)}</ul>
+            : <p class="empty">No finding names this problem yet. A result that answers part of it is reported as a finding in the knowledge base, which also moves this problem to partial or solved.</p>}
+        </section>
+        {siblings.length > 0 && (
+          <section>
+            <h2>Other problems on {t.title}</h2>
+            <ProblemList list={siblings} />
+          </section>
+        )}
+      </div>
+
+      <Plate type="Problem" path={p.path} updated={p.updated} area={t.area}>
+        <dt>Track</dt><dd class="cellslot"><TrackCell t={t} size="mini" /></dd>
+        <dt>Area</dt><dd>{area.label}</dd>
+        <dt>Kind</dt><dd>{p.kind}</dd>
+        <dt>Priority</dt><dd><Prio p={p.priority} /> {p.priority}</dd>
+        <dt>Status</dt><dd>{p.status}</dd>
+        {srcs.length > 0 && <><dt>Sources</dt><dd class="srclist">{srcs.map((s) => <a href={`/sources/#${s.slug}`}>{s.title}</a>)}</dd></>}
+      </Plate>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .cellslot { display: block !important; }
+  .cellslot .cell { width: 100%; }
+  .srclist { display: grid !important; gap: 0.35rem; }
+  .srclist a { text-decoration: none; line-height: 1.3; }
+  .srclist a:hover { text-decoration: underline; }
+  .fl { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: var(--t-s); }
+  .empty { font-size: var(--t-s); }
+</style>

@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Lifecycle from '../../components/Lifecycle.astro';
+import { projects, repos, track, findingsOf, short, mdInline } from '../../lib/kb';
+
+const repoOf = (url: string) => repos.find((r) => r.url === url.replace(/\/$/, ''));
+const covered = new Set(projects.map((p) => repoOf(p.repo)?.name).filter(Boolean));
+const unlisted = repos.filter((r) => !covered.has(r.name));
+const readme = (r: (typeof repos)[number]) => ({ repo: `ai-verification-observatory/${r.name}`, commit: r.commit, path: 'README.md' });
+---
+<Base title="Projects" description="Repositories and experiments of the AI Verification Observatory, with their status.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p class="lead">Repositories in the organisation that run an experiment, each under one track. Status comes from the project note in the knowledge base; the latest progress comes from the repository's own README, at the commit read.</p>
+    </header>
+
+    <table class="grid-table">
+      <colgroup><col /><col class="c-track" /><col class="c-st" /><col class="c-since" /><col class="c-who" /><col class="c-n" /></colgroup>
+      <thead><tr><th>Project, and the first lines of its README status</th><th>Track</th><th>Status</th><th>Since</th><th>Maintainers</th><th class="num">Findings</th></tr></thead>
+      <tbody>
+        {projects.map((p) => {
+          const t = track(p.track);
+          const r = repoOf(p.repo);
+          const src = r && <a class="from ext" href={`${r.url}/blob/${r.commit}/README.md`}><span class="mono">{r.name}/README.md</span> at <span class="mono">{short(r.commit)}</span></a>;
+          return (
+            <tr>
+              <td>
+                <a href={`/projects/${p.slug}/`}><b>{p.title}</b></a>
+                {r?.status
+                  ? <span class="q"><span set:html={mdInline(r.status.split(/\n\s*\n/)[0], readme(r))} /> {src}</span>
+                  : <span class="absent">No status section read from {src ?? <span class="mono">{p.repo}</span>}.</span>}
+              </td>
+              <td><a class="chip" href={`/tracks/${t.slug}/`} data-area={t.area}><i class="dot" />{t.title}</a></td>
+              <td><Lifecycle value={p.status} /></td>
+              <td class="d">{p.started}</td>
+              <td>{p.maintainers.map((m) => <a href={`https://github.com/${m}`} class="mono who">{m}</a>)}</td>
+              <td class="num" data-l="findings">{findingsOf(t.slug).filter((f) => f.project === p.slug).length}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+
+    {unlisted.length > 0 && (
+      <section class="unlisted">
+        <h2 class="sec">Repositories with no project note <span class="n">{unlisted.length}</span></h2>
+        <p class="hint">Public repositories of the organisation that no note in the knowledge base's <code>projects/</code> describes. Their findings cannot appear on the map until one does.</p>
+        <table class="grid-table">
+          <colgroup><col class="c-repo" /><col /></colgroup>
+          <thead><tr><th>Repository</th><th>What it asks, from its README</th></tr></thead>
+          <tbody>
+            {unlisted.map((r) => (
+              <tr>
+                <td><a href={r.url} class="ext"><b>{r.title ?? r.name}</b></a><span class="q mono">{r.name} at {short(r.commit)}</span></td>
+                <td class="ask">{r.question ?? r.description ?? <span class="absent">No question or description stated.</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  table { table-layout: fixed; }
+  .c-track { width: 13rem; } .c-st { width: 7rem; } .c-since { width: 7rem; } .c-who { width: 9rem; } .c-n { width: 5.5rem; }
+  .c-repo { width: 34%; }
+  .q :global(a) { color: inherit; }
+  .from { font-size: var(--t-xs); color: var(--ink-2); overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 0.2em; }
+  .absent { display: block; margin-top: 0.35rem; padding: 0.3rem 0.5rem; border: 1.5px dashed var(--ink-3); color: var(--ink-2); font-size: var(--t-xs); justify-self: start; width: fit-content; }
+  .d { color: var(--ink-2); white-space: nowrap; }
+  .who { display: block; font-size: var(--t-xs); color: var(--ink-2); }
+  .ask { color: var(--ink-2); }
+  td .q.mono { font-size: var(--t-xs); color: var(--ink-3); }
+  .unlisted { margin-top: 3.5rem; }
+  .hint { font-size: var(--t-s); color: var(--ink-2); max-width: 70ch; margin-bottom: 1rem; }
+  .unlisted a { text-decoration: none; }
+  @media (max-width: 48rem) {
+    table { table-layout: auto; }
+    colgroup, thead { display: none; }
+    tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+    td { border: 0 !important; padding: 0 !important; }
+    td:first-child, td.ask { flex-basis: 100%; }
+    td :global(.chip), .who { white-space: nowrap; }
+    td.num::after { content: ' ' attr(data-l); color: var(--ink-3); }
+    .who { display: inline; margin-right: 0.5rem; }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Md from '../../components/Md.astro';
+import TrackCell from '../../components/TrackCell.astro';
+import ClaimRow from '../../components/ClaimRow.astro';
+import ProblemList from '../../components/ProblemList.astro';
+import Weight from '../../components/Weight.astro';
+import {
+  type Track, tracks, areaOf, problemsOf, projectsOf, findingsOf, claimsOf, sourcesOf, relatedOf,
+  kbCtx, sameLinks, isOpen, meaning,
+} from '../../lib/kb';
+
+export function getStaticPaths() {
+  return tracks.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Track };
+const area = areaOf(t.area);
+const ctx = kbCtx(t.path);
+const problems = problemsOf(t.slug);
+const open = problems.filter(isOpen);
+const projects = projectsOf(t.slug);
+const findings = findingsOf(t.slug);
+const claims = claimsOf(t.slug);
+const sources = sourcesOf(t.slug);
+const related = relatedOf(t);
+const structured: Record<string, boolean> = {
+  'Open questions': problems.length > 0 && sameLinks(t.sections.find((s) => s.heading === 'Open questions'), 'problems', problems.map((p) => p.slug)),
+  Sources: sources.length > 0 && sameLinks(t.sections.find((s) => s.heading === 'Sources'), 'sources', sources.map((s) => s.slug)),
+};
+---
+<Base title={t.title} description={t.question}>
+  <div class="wrap" data-area={t.area}>
+    <div class="detail">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Map</a><span>/</span><a href={`/tracks/#${t.area}`}>{area.label}</a></nav>
+      <h1>{t.title}</h1>
+      <p class="lead">{t.question}</p>
+    </header>
+      <div class="detail-main">
+        {t.sections.map((s) => (
+          <section>
+            {s.heading && <h2>{s.heading}</h2>}
+            {s.heading === 'Open questions' && structured[s.heading] ? <ProblemList list={problems} />
+              : s.heading === 'Sources' && structured[s.heading] ? (
+                <ul class="srcs">{sources.map((x) => <li><a href={`/sources/#${x.slug}`}>{x.title}</a> <span class="chip">{x.kind}</span></li>)}</ul>
+              )
+              : <Md text={s.md} ctx={ctx} />}
+            {s.heading === 'What we know' && findings.length > 0 && (
+              <ul class="fl">{findings.map((f) => <li><Weight status={f.status} strength={f.strength} result={f.result} /> <a href={`/findings/${f.slug}/`}>{f.title}</a></li>)}</ul>
+            )}
+          </section>
+        ))}
+
+        <section>
+          <h2>Claims it gives evidence for</h2>
+          {claims.length ? <ul class="claim-list">{claims.map((c) => <li><ClaimRow c={c} /></li>)}</ul>
+            : <p class="empty">No claim on the menu names this track yet.</p>}
+        </section>
+
+        {related.length > 0 && (
+          <section>
+            <h2>Related tracks</h2>
+            <div class="tilerow">{related.map((r) => <TrackCell t={r} size="mini" />)}</div>
+          </section>
+        )}
+      </div>
+
+      <Plate type="Track" path={t.path} updated={t.updated} area={t.area}>
+        <dt>Area</dt><dd><a class="chip" href={`/tracks/#${t.area}`}><i class="dot" />{area.label}</a></dd>
+        <dt>Maturity</dt><dd><span><span class={`sw m-${t.maturity}`} style="margin-right: 0.35rem; vertical-align: -0.1rem" />{t.maturity}<span class="muted">, {meaning('maturity').values[t.maturity]}</span></span></dd>
+        <dt>Status</dt><dd>{t.status}</dd>
+        <dt>Open problems</dt><dd><span>{open.length}{open.some((p) => p.priority === 'high') && <span class="muted">, {open.filter((p) => p.priority === 'high').length} high priority</span>}</span></dd>
+        <dt>Projects</dt><dd>{projects.length ? projects.map((p) => <a class="chip" href={`/projects/${p.slug}/`}>{p.title}</a>) : <span class="muted">none yet</span>}</dd>
+        <dt>Findings</dt><dd>{findings.length || <span class="muted">none yet</span>}</dd>
+        {t.tags && t.tags.length > 0 && <><dt>Tags</dt><dd>{t.tags.map((g) => <span class="chip mono">{g}</span>)}</dd></>}
+      </Plate>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .muted { color: var(--ink-3); }
+  .srcs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); font-size: var(--t-s); }
+  .srcs li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); display: flex; gap: 0.5rem; justify-content: space-between; align-items: baseline; }
+  .srcs a { text-decoration: none; }
+  .srcs a:hover { text-decoration: underline; }
+  .fl { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.5rem; font-size: var(--t-s); }
+  .empty { font-size: var(--t-s); }
+</style>

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plate from '../../components/Plate.astro';
+import Md from '../../components/Md.astro';
+import Weight from '../../components/Weight.astro';
+import TrackCell from '../../components/TrackCell.astro';
+import { type Finding, findings, track, kb, kbCtx } from '../../lib/kb';
+
+export function getStaticPaths() {
+  return findings.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: Finding };
+const t = track(f.track);
+const project = kb.notes.projects[f.project];
+const answers = (f.problems ?? []).map((s) => kb.notes.problems[s]);
+---
+<Base title={f.title} description={f.title}>
+  <div class="wrap" data-area={t.area}>
+    <div class="detail">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/findings/">Findings</a><span>/</span><a href={`/tracks/${t.slug}/`}>{t.title}</a></nav>
+      <h1 class:list={[f.status === 'retracted' && 'struck']}>{f.title}</h1>
+      <p><Weight status={f.status} strength={f.strength} result={f.result} /></p>
+    </header>
+      <div class="detail-main">
+        {f.sections.map((s) => <section>{s.heading && <h2>{s.heading}</h2>}<Md text={s.md} ctx={kbCtx(f.path)} /></section>)}
+      </div>
+      <Plate type="Finding" path={f.path} updated={f.updated} area={t.area}>
+        <dt>Date</dt><dd>{f.date}</dd>
+        <dt>Result</dt><dd>{f.result}</dd>
+        <dt>Strength</dt><dd>{f.strength}</dd>
+        <dt>Status</dt><dd>{f.status}</dd>
+        <dt>Evidence</dt><dd><a href={f.evidence} class="ext mono">{f.evidence.replace(/^https:\/\/github\.com\//, '')}</a></dd>
+        <dt>Track</dt><dd style="display:block"><TrackCell t={t} size="mini" /></dd>
+        <dt>Project</dt><dd>{project ? <a href={`/projects/${project.slug}/`}>{project.title}</a> : f.project}</dd>
+        {answers.length > 0 && <><dt>Answers</dt><dd>{answers.map((p) => <a class="chip" href={`/problems/${p.slug}/`}>{p.title}</a>)}</dd></>}
+        <dt>Authors</dt><dd>{f.authors.map((a) => <a class="chip mono" href={`https://github.com/${a}`}>{a}</a>)}</dd>
+      </Plate>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .struck { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-2); }
+  .plate dd a.ext { word-break: break-all; }
+</style>
