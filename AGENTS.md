@@ -8,7 +8,7 @@ The research platform of the AI Verification Observatory. It reads the organisat
 
 ## Stack
 
-Next.js (App Router), React, TypeScript, plain CSS. Every view is prerendered at build time from a committed snapshot in `src/data/`, written by `scripts/index.mjs`; see `README.md` § Data pipeline, interim. Pages are server components. A component that runs in the browser starts with `'use client'`, takes plain props, and never imports `src/lib/kb.ts`: that module holds the whole snapshot. The live pipeline, hosting and the contract with other repositories are not chosen. Do not pick them yourself. Record every decision and its reason in `README.md` § Decisions.
+Next.js (App Router), React, TypeScript, plain CSS. Every view is prerendered at build time from a committed snapshot in `src/data/`, written by `scripts/index.mjs`; see `README.md` § Data pipeline, interim. Pages are server components. A component that runs in the browser starts with `'use client'`, takes plain props, and never imports `src/lib/kb.ts`: that module holds the whole snapshot. Vercel hosts it: production from `main`, a preview for each pull request. CI (`.github/workflows/ci.yml`) runs `npm run check` and `npm run build` on each pull request. The live pipeline, the domain and the contract with other repositories are not chosen. Do not pick them yourself. Record every decision and its reason in `README.md` § Decisions.
 
 Visual decisions live in `DESIGN.md` and product context in `PRODUCT.md`. Read both before changing a page.
 
@@ -59,6 +59,7 @@ Never edit `src/data/` by hand: rerun the indexer and commit its output.
 | `src/app/` | the shell (`layout.tsx`) and one folder per view, each with its `page.tsx` and a stylesheet scoped under the view's root class |
 | `src/components/`, `src/styles/` | shared components, the design tokens and the component styles |
 | `next.config.ts` | Next.js settings: trailing slashes, as the URLs were first published |
+| `.github/workflows/` | CI: check and build on every pull request and push to `main` |
 | `public/` | files served as they are (the icon) |
 | `.impeccable/` | design-tool records: the Map's direction contract |
 
