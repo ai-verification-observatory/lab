@@ -1,38 +1,50 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { cx } from '../lib/cx';
+import Icon, { type IconName } from './Icon';
 
-const VIEWS = [
-  ['/', 'Map'], ['/claims/', 'Claims'], ['/tracks/', 'Tracks'], ['/problems/', 'Problems'],
-  ['/findings/', 'Findings'], ['/projects/', 'Projects'], ['/benchmarks/', 'Benchmarks'],
-  ['/redteam/', 'Red team'], ['/sources/', 'Sources'],
-];
+type View = { href: string; label: string; icon: IconName; count?: number };
+type Props = {
+  groups: { label?: string; views: View[] }[];
+  areas: { id: string; label: string; count: number }[];
+};
 
-/** The nine views. The layout persists across navigation, so the current view is read here, in the browser. */
-export default function Nav() {
+/** The sidebar's source list. The layout persists across navigation, so the current view is read here, in the browser. */
+export default function Nav({ groups, areas }: Props) {
   const path = usePathname();
-  const nav = useRef<HTMLElement>(null);
-  const [scrolled, setScrolled] = useState(false);
   const current = (href: string) => (href === '/' ? path === '/' : `${path}/`.startsWith(href));
 
-  // On a phone the row scrolls: centre the current view, again whenever the row changes width
-  // (the Find button appears after hydration, and phones rotate).
+  // On a phone the sidebar is a popover over the page: close it once the reader has gone somewhere.
   useEffect(() => {
-    const el = nav.current!;
-    const centre = () => {
-      const here = el.querySelector<HTMLElement>('[aria-current]');
-      if (here) el.scrollLeft = here.offsetLeft - el.offsetLeft - (el.clientWidth - here.offsetWidth) / 2;
-    };
-    const watch = new ResizeObserver(centre);
-    watch.observe(el);
-    return () => watch.disconnect();
+    const side = document.getElementById('sidebar');
+    if (side?.matches(':popover-open')) side.hidePopover();
   }, [path]);
 
   return (
-    <nav ref={nav} className={cx('nav', scrolled && 'scrolled')} aria-label="Views" onScroll={(e) => setScrolled(e.currentTarget.scrollLeft > 0)}>
-      {VIEWS.map(([href, label]) => <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined}>{label}</Link>)}
-    </nav>
+    <>
+      {groups.map((g, i) => (
+        <nav key={i} className="side-group" aria-label={g.label ?? 'Views'}>
+          {g.label && <h2>{g.label}</h2>}
+          {g.views.map((v) => (
+            <Link key={v.href} href={v.href} className="side-link" aria-current={current(v.href) ? 'page' : undefined}>
+              <Icon name={v.icon} />
+              <span>{v.label}</span>
+              {v.count !== undefined && <span className="count">{v.count}</span>}
+            </Link>
+          ))}
+        </nav>
+      ))}
+      <nav className="side-group" aria-label="Areas">
+        <h2>Areas</h2>
+        {areas.map((a) => (
+          <Link key={a.id} href={`/tracks/#${a.id}`} className="side-link" data-area={a.id}>
+            <span className="dot" aria-hidden="true" />
+            <span>{a.label}</span>
+            <span className="count">{a.count}</span>
+          </Link>
+        ))}
+      </nav>
+    </>
   );
 }

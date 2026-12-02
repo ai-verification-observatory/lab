@@ -4,5 +4,5 @@ import { cx } from '../lib/cx';
 // Not yet running, or not stated, is drawn dashed: the absence is part of the record.
 export default function Lifecycle({ value }: { value?: string | null }) {
   const quiet = !value || /^(scaffold|not started)$/i.test(value);
-  return <span className={cx('lc', quiet && 'quiet')}>{value ?? 'not stated'}</span>;
+  return <span className={cx('badge', quiet && 'dashed')}>{value ?? 'not stated'}</span>;
 }

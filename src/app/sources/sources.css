@@ -1,15 +1,14 @@
-/* Scoped to this view: every rule sits under .p-sources. */
+/* Scoped to the sources index. */
 .p-sources {
-  .kind { margin-top: 2rem; }
-  .kind h2 { text-transform: capitalize; }
-  .kind ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-2); }
-  .kind li { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.5rem; scroll-margin-top: calc(var(--shell-h) + 1rem); }
-  .kind li:target { background: var(--wash); box-shadow: -0.75rem 0 0 var(--wash), 0.75rem 0 0 var(--wash); }
-  .s-head { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
-  .s-head a { text-decoration: none; }
-  .s-head a:hover { text-decoration: underline; }
-  .kind li .why { font-size: var(--t-s); color: var(--ink-2); }
-  .s-meta { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
-  .note { font-size: var(--t-xs); color: var(--ink-3); margin-left: auto; text-decoration: none; }
-  .note:hover { text-decoration: underline; }
+  .src { display: grid; gap: 0.5rem; scroll-margin-top: calc(var(--bar-h) + 1rem); }
+  .src:target { background: var(--select); }
+  .src-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+  .src-h .t { font-size: var(--t-15); font-weight: 600; letter-spacing: -0.012em; }
+  .src-h a.t:hover { color: var(--link); }
+  .why { font-size: var(--t-14); line-height: 1.55; color: var(--label-2); max-width: 80ch; }
+  .src-m { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+  .src-m .dot { width: 0.5rem; height: 0.5rem; }
+  .note { margin-left: auto; font-size: var(--t-11); color: var(--label-2); }
+  .note:hover { color: var(--link); }
+  @media (max-width: 44rem) { .note { margin-left: 0; flex-basis: 100%; } }
 }

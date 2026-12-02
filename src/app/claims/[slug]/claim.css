@@ -1,7 +1,0 @@
-/* Scoped to this view: every rule sits under .p-claim. */
-.p-claim {
-  .claim-h { font-size: var(--t-2xl) !important; max-width: 36ch !important; }
-  .gapbox { display: flex; gap: 1rem; align-items: flex-start; border: 1.5px dashed var(--ink-3); padding: 1rem 1.25rem; max-width: 60ch; }
-  .gapbox .blank-q { flex: none; margin-top: 0.15rem; }
-  .gapnote { border: 1.5px dashed var(--ink-3); padding: 0.1rem 0.35rem; font-weight: 600; font-size: var(--t-xs); }
-}

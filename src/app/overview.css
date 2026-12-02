@@ -1,0 +1,9 @@
+/* Scoped to the Overview. */
+.p-overview {
+  .head .lead { max-width: none; }
+  .group-h .legend { margin-left: auto; }
+  .c-prio { width: 3.25rem; }
+  .c-track { width: 15rem; }
+  .c-kind { width: 8rem; }
+  @media (max-width: 44rem) { .group-h .legend { margin-left: 0; flex-basis: 100%; } }
+}

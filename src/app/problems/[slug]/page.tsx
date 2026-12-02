@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Plate from '../../../components/Plate';
+import Toolbar from '../../../components/Toolbar';
+import Inspector from '../../../components/Inspector';
 import Md from '../../../components/Md';
 import Prio from '../../../components/Prio';
-import TrackCell from '../../../components/TrackCell';
+import TrackChip from '../../../components/TrackChip';
 import Weight from '../../../components/Weight';
 import ProblemList from '../../../components/ProblemList';
 import { problems, track, areaOf, kb, findingsFor, problemsOf, kbCtx, values, cellOf } from '../../../lib/kb';
-import './problem.css';
 
 type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -27,40 +27,42 @@ export default async function ProblemPage({ params }: Params) {
   const siblings = problemsOf(t.slug).filter((x) => x.slug !== p.slug);
 
   return (
-    <div className="wrap p-problem" data-area={t.area}>
-      <div className="detail">
-        <header className="page-head">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/problems/">Problems</Link><span>/</span><Link href={`/tracks/${t.slug}/`}>{t.title}</Link></nav>
-          <h1>{p.title}</h1>
-          <p className="lead">{p.question}</p>
-        </header>
-        <div className="detail-main">
-          {p.sections.map((s, i) => (
-            <section key={i}>{s.heading && <h2>{s.heading}</h2>}<Md text={s.md} ctx={ctx} /></section>
-          ))}
-          <section>
-            <h2>Findings that answer it</h2>
-            {answers.length
-              ? <ul className="fl">{answers.map((f) => <li key={f.slug}><Weight status={f.status} strength={f.strength} result={f.result} /> <Link href={`/findings/${f.slug}/`}>{f.title}</Link></li>)}</ul>
-              : <p className="empty">No finding names this problem yet. A result that answers part of it is reported as a finding in the knowledge base, which also moves this problem to partial or solved.</p>}
-          </section>
-          {siblings.length > 0 && (
+    <>
+      <Toolbar title={p.title} crumbs={[{ href: '/problems/', label: 'Problems' }]} />
+      <div className="page">
+        <div className="detail">
+          <article className="article">
+            <header className="head">
+              <h1>{p.title}</h1>
+              <p className="lead">{p.question}</p>
+            </header>
+            {p.sections.map((s, i) => (
+              <section key={i}>{s.heading && <h2>{s.heading}</h2>}<Md text={s.md} ctx={ctx} /></section>
+            ))}
             <section>
-              <h2>Other problems on {t.title}</h2>
-              <ProblemList list={siblings} />
+              <h2>Findings that answer it</h2>
+              {answers.length
+                ? <ul className="rows sheet">{answers.map((f) => <li key={f.slug} className="src-row"><Link href={`/findings/${f.slug}/`} className="t">{f.title}</Link><Weight status={f.status} strength={f.strength} result={f.result} /></li>)}</ul>
+                : <p className="note-line">No finding names this problem yet. A result that answers part of it is reported as a finding in the knowledge base, which also moves this problem to partial or solved.</p>}
             </section>
-          )}
-        </div>
+            {siblings.length > 0 && (
+              <section>
+                <h2>Other problems on {t.title}</h2>
+                <ProblemList list={siblings} />
+              </section>
+            )}
+          </article>
 
-        <Plate type="Problem" path={p.path} updated={p.updated} area={t.area}>
-          <dt>Track</dt><dd className="cellslot"><TrackCell c={cellOf(t)} size="mini" /></dd>
-          <dt>Area</dt><dd>{area.label}</dd>
-          <dt>Kind</dt><dd>{p.kind}</dd>
-          <dt>Priority</dt><dd><Prio p={p.priority} order={values('problems', 'priority')} /> {p.priority}</dd>
-          <dt>Status</dt><dd>{p.status}</dd>
-          {srcs.length > 0 && <><dt>Sources</dt><dd className="srclist">{srcs.map((s) => <Link key={s.slug} href={`/sources/#${s.slug}`}>{s.title}</Link>)}</dd></>}
-        </Plate>
+          <Inspector type="Problem" icon="problems" path={p.path} updated={p.updated}>
+            <dt>Track</dt><dd><TrackChip c={cellOf(t)} /></dd>
+            <dt>Area</dt><dd data-area={t.area}><span className="dot" aria-hidden="true" />{area.label}</dd>
+            <dt>Kind</dt><dd>{p.kind}</dd>
+            <dt>Priority</dt><dd><Prio p={p.priority} order={values('problems', 'priority')} />{p.priority}</dd>
+            <dt>Status</dt><dd>{p.status}</dd>
+            {srcs.length > 0 && <><dt>Sources</dt><dd className="stack-dd">{srcs.map((s) => <Link key={s.slug} href={`/sources/#${s.slug}`} className="link">{s.title}</Link>)}</dd></>}
+          </Inspector>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

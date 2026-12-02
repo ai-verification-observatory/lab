@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Plate from '../../../components/Plate';
+import Toolbar from '../../../components/Toolbar';
+import Inspector from '../../../components/Inspector';
 import Md from '../../../components/Md';
-import TrackCell from '../../../components/TrackCell';
+import Icon from '../../../components/Icon';
+import TrackChip from '../../../components/TrackChip';
 import ClaimRow from '../../../components/ClaimRow';
 import ProblemList from '../../../components/ProblemList';
 import Weight from '../../../components/Weight';
@@ -10,7 +12,6 @@ import {
   tracks, track, areaOf, problemsOf, projectsOf, findingsOf, claimsOf, sourcesOf, relatedOf,
   kbCtx, sameLinks, isOpen, meaning, cellOf, claimLineOf,
 } from '../../../lib/kb';
-import './track.css';
 
 type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -38,52 +39,69 @@ export default async function TrackPage({ params }: Params) {
   };
 
   return (
-    <div className="wrap p-track" data-area={t.area}>
-      <div className="detail">
-        <header className="page-head">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Map</Link><span>/</span><Link href={`/tracks/#${t.area}`}>{area.label}</Link></nav>
-          <h1>{t.title}</h1>
-          <p className="lead">{t.question}</p>
-        </header>
-        <div className="detail-main">
-          {t.sections.map((s, i) => (
-            <section key={i}>
-              {s.heading && <h2>{s.heading}</h2>}
-              {s.heading === 'Open questions' && structured[s.heading] ? <ProblemList list={problems} />
-                : s.heading === 'Sources' && structured[s.heading] ? (
-                  <ul className="srcs">{sources.map((x) => <li key={x.slug}><Link href={`/sources/#${x.slug}`}>{x.title}</Link> <span className="chip">{x.kind}</span></li>)}</ul>
-                )
-                : <Md text={s.md} ctx={ctx} />}
-              {s.heading === 'What we know' && findings.length > 0 && (
-                <ul className="fl">{findings.map((f) => <li key={f.slug}><Weight status={f.status} strength={f.strength} result={f.result} /> <Link href={`/findings/${f.slug}/`}>{f.title}</Link></li>)}</ul>
-              )}
-            </section>
-          ))}
+    <>
+      <Toolbar title={t.title} crumbs={[{ href: '/tracks/', label: 'Tracks' }, { href: `/tracks/#${t.area}`, label: area.label }]} />
+      <div className="page">
+        <div className="detail">
+          <article className="article">
+            <header className="head">
+              <h1>{t.title}</h1>
+              <p className="lead">{t.question}</p>
+            </header>
+            {t.sections.map((s, i) => (
+              <section key={i}>
+                {s.heading && <h2>{s.heading}</h2>}
+                {s.heading === 'Open questions' && structured[s.heading] ? <ProblemList list={problems} />
+                  : s.heading === 'Sources' && structured[s.heading] ? (
+                    <ul className="rows sheet">
+                      {sources.map((x) => (
+                        <li key={x.slug} className="src-row">
+                          <Link href={`/sources/#${x.slug}`} className="t">{x.title}</Link>
+                          <span className="badge quiet">{x.kind}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                  : <Md text={s.md} ctx={ctx} />}
+                {s.heading === 'What we know' && findings.length > 0 && (
+                  <ul className="rows sheet">
+                    {findings.map((f) => <li key={f.slug} className="src-row"><Link href={`/findings/${f.slug}/`} className="t">{f.title}</Link><Weight status={f.status} strength={f.strength} result={f.result} /></li>)}
+                  </ul>
+                )}
+              </section>
+            ))}
 
-          <section>
-            <h2>Claims it gives evidence for</h2>
-            {claims.length ? <ul className="claim-list">{claims.map((c) => <li key={c.slug}><ClaimRow c={claimLineOf(c)} /></li>)}</ul>
-              : <p className="empty">No claim on the menu names this track yet.</p>}
-          </section>
-
-          {related.length > 0 && (
             <section>
-              <h2>Related tracks</h2>
-              <div className="tilerow">{related.map((r) => <TrackCell key={r.slug} c={cellOf(r)} size="mini" />)}</div>
+              <h2>Claims it gives evidence for</h2>
+              {claims.length
+                ? <ul className="rows sheet">{claims.map((c) => <li key={c.slug}><ClaimRow c={claimLineOf(c)} /></li>)}</ul>
+                : <p className="note-line">No claim in the knowledge base names this track yet.</p>}
             </section>
-          )}
-        </div>
 
-        <Plate type="Track" path={t.path} updated={t.updated} area={t.area}>
-          <dt>Area</dt><dd><Link className="chip" href={`/tracks/#${t.area}`}><i className="dot" />{area.label}</Link></dd>
-          <dt>Maturity</dt><dd><span><span className={`sw m-${t.maturity}`} style={{ marginRight: '0.35rem', verticalAlign: '-0.1rem' }} />{t.maturity}<span className="muted">, {meaning('maturity').values[t.maturity]}</span></span></dd>
-          <dt>Status</dt><dd>{t.status}</dd>
-          <dt>Open problems</dt><dd><span>{open.length}{high > 0 && <span className="muted">, {high} high priority</span>}</span></dd>
-          <dt>Projects</dt><dd>{projects.length ? projects.map((p) => <Link key={p.slug} className="chip" href={`/projects/${p.slug}/`}>{p.title}</Link>) : <span className="muted">none yet</span>}</dd>
-          <dt>Findings</dt><dd>{findings.length || <span className="muted">none yet</span>}</dd>
-          {t.tags && t.tags.length > 0 && <><dt>Tags</dt><dd>{t.tags.map((g) => <span key={g} className="chip mono">{g}</span>)}</dd></>}
-        </Plate>
+            {related.length > 0 && (
+              <section>
+                <h2>Related tracks</h2>
+                <div className="chips">{related.map((r) => <TrackChip key={r.slug} c={cellOf(r)} />)}</div>
+              </section>
+            )}
+          </article>
+
+          <Inspector type="Track" icon="tracks" path={t.path} updated={t.updated} area={t.area}>
+            <dt>Area</dt><dd><Link className="chip" href={`/tracks/#${t.area}`}><span className="dot" aria-hidden="true" />{area.label}</Link></dd>
+            <dt>Maturity</dt>
+            <dd className="stack-dd">
+              <span className="mat"><i className={`sq m-${t.maturity}`} aria-hidden="true" />{t.maturity}</span>
+              <span className="muted">{meaning('maturity').values[t.maturity]}</span>
+            </dd>
+            <dt>Status</dt><dd>{t.status}</dd>
+            <dt>Open problems</dt><dd><span>{open.length}{high > 0 && <span className="muted">, {high} high priority</span>}</span></dd>
+            <dt>Projects</dt>
+            <dd>{projects.length ? projects.map((p) => <Link key={p.slug} className="chip" href={`/projects/${p.slug}/`}><Icon name="projects" size={13} />{p.title}</Link>) : <span className="muted">none yet</span>}</dd>
+            <dt>Findings</dt><dd>{findings.length || <span className="muted">none yet</span>}</dd>
+            {t.tags && t.tags.length > 0 && <><dt>Tags</dt><dd>{t.tags.map((g) => <span key={g} className="chip mono">{g}</span>)}</dd></>}
+          </Inspector>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

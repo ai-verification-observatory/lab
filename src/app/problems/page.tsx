@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
+import Toolbar from '../../components/Toolbar';
 import ProblemBoard, { type BoardRow, type Facet } from '../../components/ProblemBoard';
 import { kb, problems, byProblem, track, values, areaOf, meaning } from '../../lib/kb';
-import './problems.css';
 
 export const metadata: Metadata = {
   title: 'Problems',
@@ -26,21 +26,24 @@ export default function ProblemsPage() {
   });
 
   return (
-    <div className="wrap p-problems">
-      <header className="page-head">
-        <h1>Problems</h1>
-        <p className="lead">{problems.length} open questions, each under one track. Filter by what would solve one, how directly it blocks a protocol, and where it sits on the map.</p>
-      </header>
-      <ProblemBoard
-        rows={rows}
-        order={values('problems', 'priority')}
-        facets={[
-          facet('kind', 'Kind', values('problems', 'kind')),
-          facet('priority', 'Priority', values('problems', 'priority')),
-          facet('status', 'Status', values('problems', 'status')),
-          facet('area', 'Area', kb.areas.map((a) => a.id)),
-        ]}
-      />
-    </div>
+    <>
+      <Toolbar title="Problems" />
+      <div className="page p-problems">
+        <header className="head">
+          <h1>Problems</h1>
+          <p className="lead">{problems.length} open questions, each under one track. Filter by what would solve one, how directly it blocks a protocol, and where it sits on the map.</p>
+        </header>
+        <ProblemBoard
+          rows={rows}
+          order={values('problems', 'priority')}
+          facets={[
+            facet('kind', 'Kind', values('problems', 'kind')),
+            facet('priority', 'Priority', values('problems', 'priority')),
+            facet('status', 'Status', values('problems', 'status')),
+            facet('area', 'Area', kb.areas.map((a) => a.id)),
+          ]}
+        />
+      </div>
+    </>
   );
 }

@@ -1,469 +1,439 @@
 ---
 name: Lab
-description: The research platform of the AI Verification Observatory, drawn as one periodic table of the field.
+description: The research platform of the AI Verification Observatory, finished as a light desktop research dashboard in the manner of Apple's own apps.
 colors:
-  ink: "oklch(0.205 0.03 264)"
-  quantify-solid: "oklch(0.5 0.12 66)"
-  collect-solid: "oklch(0.5 0.12 148)"
-  analyse-solid: "oklch(0.5 0.14 252)"
-  defend-solid: "oklch(0.5 0.16 28)"
-  protocols-solid: "oklch(0.5 0.13 308)"
-  strategy-solid: "oklch(0.5 0.1 196)"
-  methods-solid: "oklch(0.5 0.035 262)"
-  held: "oklch(0.5 0.12 155)"
-  broke: "oklch(0.52 0.19 28)"
-  ground: "oklch(0.984 0.004 255)"
-  panel: "oklch(1 0 0)"
-  wash: "oklch(0.962 0.006 258)"
-  ink-2: "oklch(0.4 0.025 264)"
-  ink-3: "oklch(0.5 0.02 264)"
-  rule: "oklch(0.89 0.008 262)"
-  rule-2: "oklch(0.79 0.012 262)"
-  on-ink: "oklch(0.975 0.005 262)"
-  on-ink-2: "oklch(0.8 0.02 262)"
+  window: "#f5f5f7"
+  sheet: "#ffffff"
+  sheet-recessed: "#fafafc"
+  fill: "rgba(118, 118, 128, 0.12)"
+  fill-2: "rgba(118, 118, 128, 0.08)"
+  fill-3: "rgba(118, 118, 128, 0.045)"
+  material-bar: "rgba(245, 245, 247, 0.74)"
+  material-sidebar: "rgba(236, 236, 240, 0.78)"
+  material-sheet: "rgba(255, 255, 255, 0.8)"
+  material-find: "rgba(250, 250, 252, 0.84)"
+  label: "#1d1d1f"
+  label-2: "#6e6e73"
+  label-2-sidebar: "#5f5f64"
+  label-3: "#86868b"
+  separator: "rgba(0, 0, 0, 0.08)"
+  separator-strong: "rgba(0, 0, 0, 0.14)"
+  accent: "#0071e3"
+  accent-hover: "#0077ed"
+  link: "#0066cc"
+  selection-wash: "rgba(0, 113, 227, 0.1)"
+  text-selection: "#b3d7ff"
+  held: "#1f7f38"
+  broke: "#d70015"
+  production-green: "#34c759"
+  quantify: "#ff9500"
+  quantify-ink: "#c93400"
+  collect: "#34c759"
+  collect-ink: "#1f7f38"
+  analyse: "#5856d6"
+  analyse-ink: "#3634a3"
+  defend: "#ff3b30"
+  defend-ink: "#d70015"
+  protocols: "#af52de"
+  protocols-ink: "#8944ab"
+  strategy: "#30b0c7"
+  strategy-ink: "#007a8a"
+  methods: "#a2845e"
+  methods-ink: "#7f6545"
 typography:
-  display:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.25rem"
+  large-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "2.125rem"
     fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 92"
+    lineHeight: 1.08
+    letterSpacing: "-0.022em"
   headline:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 92"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 650
+    lineHeight: 1.2
+    letterSpacing: "-0.016em"
   title:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 650
-    lineHeight: 1.15
-    fontVariation: "'wdth' 92"
-  heading:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 650
-    lineHeight: 1.15
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "-0.012em"
   lead:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.45
+    letterSpacing: "-0.014em"
   body:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.5
-    fontFeature: "'tnum'"
-  body-dense:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
+    lineHeight: 1.45
+    letterSpacing: "-0.008em"
+    fontFeature: "tnum"
+  prose:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.62
+    letterSpacing: "-0.011em"
+  table:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
-    lineHeight: 1.38
-  cell-title:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 650
-    lineHeight: 1.12
-    letterSpacing: "-0.005em"
-    fontVariation: "'wdth' 84"
+    lineHeight: 1.45
+    fontFeature: "tnum"
   label:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "0.75rem"
-    fontWeight: 650
-    lineHeight: 1.15
-  tag:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.004em"
+  caption:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "0.06em"
-  wordmark:
-    fontFamily: "'Archivo Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 800
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 112"
+    lineHeight: 1.3
   mono:
-    fontFamily: "'Chivo Mono', ui-monospace, 'SF Mono', Menlo, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.2
+    fontFamily: "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+    fontSize: "0.9em"
+    letterSpacing: "0em"
 rounded:
-  none: "0px"
-  mark: "1px"
-  radius: "2px"
-  disc: "50%"
+  square: "3px"
+  chip: "6px"
+  control: "8px"
+  sheet: "12px"
+  panel: "16px"
+  pill: "999px"
 spacing:
-  hairline: "1px"
-  tick: "2px"
-  gutter: "clamp(1rem, 2.6vw, 2rem)"
-  shell: "3.25rem"
-  stack: "2.25rem"
-  split: "2.5rem"
-  region: "4rem"
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  row: "14px"
+  inset: "20px"
+  group: "36px"
+  page-gutter: "clamp(1rem, 3.2vw, 2.5rem)"
+  page-max: "76rem"
+  sidebar: "15.5rem"
+  toolbar: "3.25rem"
+  inspector: "19.5rem"
 components:
-  shell:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-ink}"
-    height: "{spacing.shell}"
-  nav-link:
-    textColor: "{colors.on-ink-2}"
-    rounded: "{rounded.radius}"
-    padding: "0.35rem 0.6rem"
-  nav-link-current:
-    backgroundColor: "{colors.on-ink}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.radius}"
-    padding: "0.35rem 0.6rem"
-  commit-stamp:
-    textColor: "{colors.on-ink-2}"
-    typography: "{typography.mono}"
-  track-cell:
-    typography: "{typography.cell-title}"
-    rounded: "{rounded.none}"
-    padding: "0.45rem 0.55rem 0.5rem"
-    height: "4.6rem"
-  track-cell-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-ink}"
-    rounded: "{rounded.none}"
-  gap-cell:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0.45rem 0.55rem 0.5rem"
-  gap-cell-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-ink}"
-    rounded: "{rounded.none}"
-  claim-row:
-    typography: "{typography.body-dense}"
-    padding: "0.5rem 0.4rem 0.5rem 0"
-  claim-row-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-ink}"
-  plate:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-dense}"
-    rounded: "{rounded.none}"
-    padding: "1rem 1.1rem 1.1rem"
-    width: "19rem"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.sheet}"
+    typography: "{typography.table}"
+    rounded: "7px"
+    padding: "0 12px"
+    height: "1.875rem"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-hover}"
+  button-secondary:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.label}"
+    typography: "{typography.table}"
+    rounded: "7px"
+    padding: "0 12px"
+    height: "1.875rem"
+  toolbar-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.label-2}"
+    rounded: "{rounded.control}"
+    size: "2rem"
+  toolbar-button-hover:
+    backgroundColor: "{colors.fill-2}"
+    textColor: "{colors.label}"
+  search-field:
+    backgroundColor: "{colors.fill}"
+    textColor: "{colors.label-2}"
+    rounded: "7px"
+    padding: "0 8px"
+    height: "1.875rem"
+  search-input:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.label}"
+    rounded: "{rounded.control}"
+    padding: "0 10px"
+    height: "2rem"
+  sidebar-row:
+    textColor: "{colors.label}"
+    rounded: "{rounded.chip}"
+    padding: "0 8px"
+    height: "1.875rem"
+  sidebar-row-hover:
+    backgroundColor: "{colors.fill-2}"
+  sidebar-row-current:
+    backgroundColor: "rgba(0, 0, 0, 0.085)"
+  sheet:
+    backgroundColor: "{colors.sheet}"
+    rounded: "{rounded.sheet}"
   chip:
-    backgroundColor: "{colors.wash}"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.radius}"
-    padding: "0.3rem 0.45rem"
-  chip-hover:
-    backgroundColor: "{colors.rule}"
-    textColor: "{colors.ink}"
-  weight-strength:
-    backgroundColor: "{colors.wash}"
-    textColor: "{colors.ink}"
-  weight-status-reproduced:
-    backgroundColor: "{colors.held}"
-    textColor: "{colors.on-ink}"
-  weight-status-retracted:
-    textColor: "{colors.broke}"
-  lifecycle:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.radius}"
-    padding: "0.25rem 0.45rem"
-  lifecycle-quiet:
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.radius}"
-    padding: "0.25rem 0.45rem"
-  find-dialog:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.radius}"
-    width: "40rem"
-  priority-mark:
-    backgroundColor: "{colors.ink}"
-    rounded: "{rounded.mark}"
-    size: "6px"
-  find-option-active:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-ink}"
-    rounded: "{rounded.radius}"
+    backgroundColor: "{colors.fill-2}"
+    textColor: "{colors.label}"
+    typography: "{typography.label}"
+    rounded: "{rounded.chip}"
+    padding: "3px 8px"
+  track-chip-deployable:
+    backgroundColor: "{colors.collect-ink}"
+    textColor: "{colors.sheet}"
+    rounded: "{rounded.chip}"
+    padding: "5px 10px"
+  badge:
+    backgroundColor: "{colors.fill-2}"
+    textColor: "{colors.label}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "2px 8px"
+  badge-quiet:
+    backgroundColor: "transparent"
+    textColor: "{colors.label-2}"
+    rounded: "{rounded.pill}"
+    padding: "2px 8px"
+  badge-dashed:
+    backgroundColor: "transparent"
+    textColor: "{colors.label-2}"
+    rounded: "{rounded.pill}"
+    padding: "2px 8px"
+  gap-mark:
+    backgroundColor: "transparent"
+    textColor: "{colors.label-2}"
+    rounded: "{rounded.chip}"
+    padding: "4px 10px"
+  find-row-selected:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.sheet}"
+    rounded: "9px"
+    padding: "7px 10px"
 ---
 
 # Design System: Lab
 
 ## Overview
 
-**Creative North Star: "The Periodic Table of the Field"**
+**Creative North Star: "The Research Workspace, Finished Like a First-Party App"**
 
-Lab draws AI verification research the way Mendeleev drew chemistry. One table holds every research track, grouped into seven agenda families. A cell is solid where the field can deploy today and hollow where the work is speculative. Claims that no track covers sit inside the table as dashed blanks with a question mark, left in on purpose. The page reads as an instrument: cool white ground, blue-black ink, graphite hairlines that tile cells edge to edge.
+Lab is a research dashboard drawn the way the category ships it, at the finish of Apple's own apps. A frosted sidebar lists the views and the seven agenda areas. A toolbar sits over scrolling content. Tables and lists live on white sheets laid on window grey. Every note page carries an inspector with its source file at the commit read. A Spotlight-style panel finds any note from ⌘K or /. The page is dense, quiet and light. Colour is reserved for meaning: area hue, maturity fill, interaction blue, held green and broken red.
 
-Density is the default. Modules share 1px rules with no whitespace between them, type stays small and tabular, and the first viewport carries the whole table, the counts and the legend. Colour carries two facts only: hue names the family, fill density names the maturity. Ink is reserved for the shell, for small marks and for the inversion that means selected. Width, not a second typeface, carries the type hierarchy.
+Glass is a material, not a decoration. It appears only where content scrolls beneath a surface: the sidebar, the toolbar, the find panel, sticky table heads and the phone sidebar popover. Everything else is opaque. Nothing animates on load. Interaction moves are short (120 to 200ms for hovers and toggles) and all motion stops under reduced motion.
 
-The system rejects two pictures of a knowledge base: the glowing node-link graph and the card-grid dashboard. Relations show by linking in place. Point at or focus a claim and the tracks that give evidence for it stay lit while everything else drops back. Every surface that shows a fact names the file and commit it came from, because the lab renders and never authors.
+The system rejects the marketing hero, rows of big-number tiles, and glass used for show or at the cost of legibility. Dark appearance is not designed yet: the use scene (a desk in daylight, a shared screen) set light first. Do not invent dark tokens; design dark as its own pass.
 
 **Key Characteristics:**
-- Seven family hues, one per agenda area, each with five derived fills.
-- Maturity is fill density: solid, tint, pale, outline.
-- A gap is a dashed blank with "?", drawn where the missing item would sit.
-- Selection is ink inversion. Nothing else inverts.
-- Hairline tiling and flat surfaces. One shadow in the system, on the quick-find dialog.
-- One grotesk, Archivo, from 84% to 112% width, with tabular figures throughout.
-- An ink shell with a commit stamp, and the same Plate on every detail page.
-- State changes only, in 180ms. No entrance motion.
+- Window grey under white sheets, separated by hairlines and a whisper of shadow.
+- Frosted material only where content passes beneath it.
+- System font stack (San Francisco on Apple devices), tabular figures everywhere, system monospace for commits, paths and hashes.
+- One interaction blue; links a step darker.
+- Seven area hues from Apple's system palette, each paired with an ink that holds 4.5:1 on white.
+- Maturity drawn as fill; gaps drawn dashed and neutral.
+- An authored icon set on a 20-unit grid with a 1.5 stroke.
 
 ## Colors
 
-A cool neutral ground under one blue-black ink, with seven categorical family hues that never mean anything but their agenda area.
+A neutral Apple window palette with one blue for interaction and a fixed set of seven semantic area hues.
 
 ### Primary
-- **Blue-Black Ink** (oklch(0.205 0.03 264)): the shell band, body text, priority squares, the project disc, the 1px border of the Weight and the Lifecycle, and the inversion fill for the selected or current item. Translucent ink, such as the dialog shadow, is mixed from the token with `color-mix`. The quick-find backdrop is the one place ink is written out by hand (at 35% alpha), because `::backdrop` cannot read root custom properties in browsers before 2024; a code comment says so.
+- **Apple Blue** (accent): selection, focus rings, primary buttons, the selected row in find, checked filter boxes, sidebar and inspector header icons, the active sort arrow, the filter count pill. Its hover is a step lighter (accent-hover). The focus ring is the same blue at 50% alpha, 3px wide, 1px offset.
+- **Link Blue** (link): every text link, in prose, leads, group asides, inspector source paths and `.linkish` text buttons. Hover underlines at 1px with a 0.18em offset. Titles of rows turn link blue on hover rather than underlining.
+- **Selection Wash** (selection-wash): the targeted source row on the Sources view. A 5% accent mix also tints the lit rows of the coverage matrix.
+- **Text Selection** (text-selection): the `::selection` background.
 
-### Secondary
-The seven families. Each area sets a hue and a chroma on `[data-area]`; every fill derives from those two numbers. The swatches above are each family's solid.
+### Secondary: the seven areas
+Each agenda area has a hue (`--area`) for dots, tints and washes, and an ink (`--area-ink`) for solid fills, outlines and coloured text. The ink holds 4.5:1 on white; the bright hue never carries text.
+- **Quantify compute**: orange (quantify) with burnt orange ink (quantify-ink).
+- **Collect evidence**: green (collect) with forest ink (collect-ink).
+- **Analyse evidence**: indigo (analyse) with deep indigo ink (analyse-ink).
+- **Defend against physical circumvention**: red (defend) with crimson ink (defend-ink).
+- **Protocols**: purple (protocols) with plum ink (protocols-ink).
+- **Strategy**: teal (strategy) with deep teal ink (strategy-ink).
+- **Methods**: brown (methods) with umber ink (methods-ink).
 
-- **Ochre** (oklch(0.5 0.12 66)): Quantify compute.
-- **Field Green** (oklch(0.5 0.12 148)): Collect evidence.
-- **Signal Blue** (oklch(0.5 0.14 252)): Analyse evidence.
-- **Vermilion** (oklch(0.5 0.16 28)): Defend against physical circumvention.
-- **Violet** (oklch(0.5 0.13 308)): Protocols.
-- **Teal** (oklch(0.5 0.1 196)): Strategy.
-- **Slate** (oklch(0.5 0.035 262)): Methods. Near neutral; the Map legend borrows it to show the fill ladder without implying a family.
+An element with `data-area` and no known area falls back to label-3 hue and label-2 ink.
 
-Five fills per family, written once in the stylesheet as custom properties:
-
-- **Solid** (`--solid`, oklch(0.5 c h)): deployable cell fill, the 3px rule above each family column and area heading, the left rule on a project.
-- **Key** (`--key`, oklch(0.56 c h)): family dots on chips and the Plate, and the speculative outline.
-- **Deep** (`--deep`, oklch(0.38 0.8c h)): family head text, area heading text, and the numeral on a project disc inside a deployable cell.
-- **Tint** (`--tint`, oklch(0.82 0.62c h)): engineering cell fill.
-- **Pale** (`--pale`, oklch(0.935 0.3c h)): research cell fill.
-
-### Tertiary
-- **Held Green** (oklch(0.5 0.12 155)): a reproduced finding's status, a benchmark gate that held, a passing verdict, and the 3px rule that marks production serving (1×) on the benchmark chart, repeated as its key beside each rung's "Production serving" line.
-- **Broke Red** (oklch(0.52 0.19 28)): a retracted finding's border and status, a gate that broke, a failing verdict.
+### Tertiary: outcome colours
+- **Held Green** (held): reproduced findings, passed gates, the "ok" verdict. As a fill it is mixed 10% into white.
+- **Broke Red** (broke): retracted findings (struck through), failed gates, the "bad" verdict, the strike line on broken items. As a fill it is mixed 8% into white.
+- **Production Green** (production-green): the production-serving rule at 1× on the benchmark chart and its key. It is Apple's system green, hard-coded in the benchmarks stylesheet.
 
 ### Neutral
-- **Cool White Ground** (oklch(0.984 0.004 255)): the page, sticky table heads, gap cells, and the empty slots of a tile row.
-- **Paper White** (oklch(1 0 0)): raised flat surfaces: the Plate, tiled list items, speculative cells, the dialog.
-- **Blue-Grey Wash** (oklch(0.962 0.006 258)): row hover, chips, inline code, notices, the strength segment of the Weight.
-- **Second Ink** (oklch(0.4 0.025 264)): secondary text, table heads, leads, and the text inside dashed absence marks.
-- **Third Ink** (oklch(0.5 0.02 264)): tertiary text, counts, square list markers, and the dashed stroke of gap blanks, the "?" blank, quiet Lifecycle labels, "none yet" rows and missing-status lines.
-- **Graphite Hairline** (oklch(0.89 0.008 262)): the 1px rules that cells tile on, row dividers, the outline of each tile in a tile row.
-- **Strong Hairline** (oklch(0.79 0.012 262)): table head underlines, category rules, the ground under coverage squares, empty-state dashes, no-data strips on the benchmark chart.
-- **Reversed White** (oklch(0.975 0.005 262)): text on ink, the current nav item. Mixed into transparent at 7% to 35% for the shell's translucent fills and borders.
-- **Reversed Grey** (oklch(0.8 0.02 262)): secondary text on ink: nav links, the descriptor, the commit stamp.
+- **Window Grey** (window): the page and `html` background, and the browser theme colour.
+- **Sheet White** (sheet): every sheet, the secondary button, the search input.
+- **Recessed Sheet** (sheet-recessed): the inspector's source footer and table group rows.
+- **Fills** (fill, fill-2, fill-3): grey at 12%, 8% and 4.5% alpha. fill is the sidebar search field; fill-2 is chips, badges, hovered controls and the callout; fill-3 is hovered table rows and blockquotes.
+- **Materials** (material-bar, material-sidebar, material-sheet, material-find): translucent fills used only with the frosted backdrop filter.
+- **Label** (label): primary text. **Secondary Label** (label-2): meta, counts, leads, captions. In the sidebar, secondary label darkens to label-2-sidebar to hold 4.5:1 on the darker material. **Tertiary Label** (label-3): icons, list markers, chevrons and dashed outlines only. It measures 3.6:1 and never carries text.
+- **Separators** (separator, separator-strong): 1px hairlines between rows and sections; the stronger one rings quiet badges and keycaps.
 
 ### Named Rules
-**The Family Rule.** Hue names the agenda area and nothing else. Set the family with `data-area` and take every fill from the five derived properties; never write a family colour by hand.
+**The Ink Carries Text Rule.** An area's bright hue fills dots, tints and washes. Text, outlines and solid fills use the area ink.
 
-**The Fill Is Maturity Rule.** Deployable is solid with reversed text, engineering is tint, research is pale, speculative is paper white with a 1.5px inset outline in the family key. Four densities, no fifth.
+**The One Blue Rule.** Blue means "you can act here or you have acted". It never names an area or a state of the data.
 
-**The One Inversion Rule.** An ink ground with reversed text means selected or current: the hovered, focused or chosen track cell, gap cell, claim row, filter option or quick-find result, and the current nav item. No data state borrows it: the Weight's strength segment and the Lifecycle label are outlined in ink, never filled with it.
+**The Tertiary Is Not Text Rule.** label-3 is for icons and decoration. Any text in grey uses label-2.
 
 ## Typography
 
-**Display Font:** Archivo Variable (with ui-sans-serif, system-ui)
-**Body Font:** Archivo Variable (with ui-sans-serif, system-ui)
-**Label/Mono Font:** Chivo Mono (with ui-monospace, SF Mono, Menlo), weights 400 and 500
+**Display Font:** none. Large titles use the system stack at weight 700.
+**Body Font:** the system stack: -apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI Variable Text, Segoe UI, system-ui, Roboto, Helvetica Neue, Arial, sans-serif.
+**Label/Mono Font:** ui-monospace, SF Mono, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace.
 
-**Character:** One grotesk stretched and compressed across its width axis (62% to 125% loaded, 84% to 112% used) does the work of a type family: wide and heavy for the wordmark, condensed for cell titles so long track names fit a 124px cell. Chivo Mono appears only where the text is a machine identifier.
-
-The scale is fixed at a ratio of about 1.2: 0.6875, 0.75, 0.8125, 0.9375, 1.125, 1.375, 1.75 and 2.25rem. Below 48rem the two largest steps drop to 1.5rem and 1.75rem. Weights in use are 400, 450, 500, 600, 650, 700 and 800. Every size in the build is a scale step, except inline mono.
+**Character:** the platform's own voice. Tight negative tracking on titles, tabular figures on every number, and monospace only where the text is a machine identifier.
 
 ### Hierarchy
-- **Display** (700, 2.25rem, 1.15, 92% width, -0.02em): page titles on index and detail pages, 30ch maximum.
-- **Headline** (700, 1.75rem, 1.15, 92% width, -0.02em): the Map's one-sentence title, 26ch maximum, kept small so the table owns the first viewport. Claim titles on claim pages use the same size and width, 36ch maximum.
-- **Title** (650, 1.375rem, 1.15, 92% width): benchmark rungs and systems.
-- **Heading** (650, 1.125rem, 1.15): section heads, each followed by its count in Third Ink at 0.8125rem and weight 450.
-- **Lead** (400, 1.125rem, 1.45): the question under a page title, in Second Ink, 62ch maximum.
-- **Body** (400, 0.9375rem, 1.5): base text. Prose rendered from Markdown runs at line height 1.6 and 70ch maximum; its lists take square markers in Third Ink.
-- **Body dense** (400, 0.8125rem, 1.38): claim rows, tables, the Plate, problem lists.
-- **Cell title** (650, 0.8125rem, 1.12, 84% width, -0.005em): the track name at the foot of a cell. On wide screens it breaks only at hyphens already in the name; at 56rem and below it hyphenates automatically.
-- **Label** (650, 0.75rem, 1.15): family heads, category heads, legend terms. Table heads, chips, the Weight and the Lifecycle use this size at weight 600.
-- **Tag** (600, 0.6875rem, 1, 0.06em, uppercase): the note type at the top of the Plate. It is the only uppercase text in the system.
-- **Wordmark** (800, 1.125rem, 112% width, -0.01em): "Lab" in the shell.
-- **Mono** (400, 0.75rem, 1.2): the commit stamp. Inline, mono runs at the larger of 0.75rem and 0.86em with proportional figures.
+- **Large Title** (700, 2.125rem, 1.08, -0.022em): one per page, in the page head, up to 32ch. 1.75rem under 40rem.
+- **Headline** (650, 1.25rem, -0.016em): group headings above sheets and section headings in articles. A count follows in 0.9375rem at 450, secondary label.
+- **Lead** (400, 1.0625rem, 1.45): the line under the large title, in secondary label with bold counts in label, up to 66ch. On note pages it rises to 1.1875rem.
+- **Title** (600, 0.875rem, -0.012em): row titles in tables and lists. Area names use 0.9375rem at 600; system names in benchmarks use 1.0625rem at 650.
+- **Body** (400, 0.875rem, 1.45): the base size of the app.
+- **Table** (400, 0.8125rem): table cells, sidebar rows, toolbar crumbs, buttons, the inspector.
+- **Prose** (400, 1rem, 1.62, -0.011em): Markdown rendered from notes, up to 68ch.
+- **Label** (500, 0.75rem): chips, badges, legends, table heads (at 600 in secondary label), captions.
+- **Caption** (600, 0.6875rem): sidebar group headings, filter legends, find section heads, coverage column heads, keycaps.
+- **Mono** (0.9em, no tracking, proportional figures off): commit hashes, file paths, config strings.
+
+The find field sets its query at 1.375rem, -0.022em, as Spotlight does; 1.0625rem on a phone.
 
 ### Named Rules
-**The One Family Rule.** Archivo sets everything a reader reads. Hierarchy comes from width (set with `font-stretch`) and weight, never from a second display face.
+**The Tabular Figures Rule.** `font-variant-numeric: tabular-nums` sits on `body`. Every count, date and measure lines up in a column without extra work.
 
-**The Tabular Rule.** Every figure is tabular. The body sets `tnum`, so counts in cells, tables and the summary line align in columns.
+**The Machine Text Rule.** Monospace marks text a machine wrote: commits, paths, hashes, configs. Never use it for emphasis or labels.
 
-**The Machine Text Rule.** Chivo Mono marks machine identifiers only: commit hashes, file paths, repository names, configuration and control identifiers, keyboard keys, and measured values in benchmark tables. Prose, labels and headings never use it.
+**The Sentence Case Rule.** Headings, group labels and buttons are sentence case. Case transforms only tidy words that come lowercase from the data: coverage category names and the first letter of a gate name. No uppercase labels.
 
 ## Layout
 
-Content sits in one wrap, 92rem maximum, with a fluid gutter (clamp(1rem, 2.6vw, 2rem)). The ink shell is sticky at 3.25rem (52px); table heads stick directly under it.
+A two-column app shell: a 15.5rem (248px) sidebar and a main column. The main column holds a sticky 3.25rem toolbar, the page, and a footer. Pages centre at 76rem plus the gutter, with a fluid gutter of clamp(1rem, 3.2vw, 2.5rem) and 4rem of bottom padding.
 
-**The Map.** A two-column grid: the track table (minmax(0, 1fr)) and the claims column (minmax(20rem, 27rem)), 2.5rem apart. The table is seven equal family columns. Each column is a family head (3.3rem tall, a 3px family rule on top) over a stack of cells ordered by maturity, solid at the top and hollow at the foot, then by open-problem count. Cells tile on 1px gaps over the hairline colour, and neighbouring columns overlap by 1px so every edge is one rule. The gap claims sit in the empty ground under the last pair of adjacent columns with room for them, under a "No track yet" head; when no pair has room they form a shelf under the table. The table stays sticky beside the claims column while the viewport is wider than 80rem and taller than 50rem.
+A page opens with a head: large title and lead, 1.5rem above and 1.75rem below. Content then comes in titled groups, as Settings sets them: the heading sits outside the sheet, 0.625rem above it, and groups stand 2.25rem apart. Inside a sheet, rows inset 1.25rem from the sheet edge and separate with 1px hairlines. Row padding is 0.75rem in tables and 0.875rem in lists.
 
-**Detail pages.** A reading column beside the 19rem Plate, 3rem apart. The Plate sticks 1.5rem below the shell. Section blocks stack 2.25rem apart.
+Note pages use a detail grid: the article at minmax(0, 1fr) and a 19.5rem inspector, 2.75rem apart. The inspector sticks 1rem below the toolbar and scrolls on its own. The problems board uses a 15.5rem filter column, sticky the same way, beside the results.
 
-**Index views.** Indexes are ruled tables, never card grids. Projects, red team and the repositories with no project note fix their column widths with a colgroup. The tracks index gives every area's table the same colgroup, so the columns line up down the page.
-
-**Density.** Claim rows pad 0.5rem vertically, table cells 0.55rem. Coverage squares and priority squares sit 1px to 2px apart. Regions separate by 4rem. No whitespace inflation: modules touch on hairlines, sections separate by space.
-
-**Responsive.**
-- 80rem and below: the claims column moves under the table, and the table stops sticking.
-- 64rem and below: the legend moves under the title. The nav scrolls sideways and fades at the right edge, and at the left edge too once scrolled. On load it scrolls so the current view sits in the centre.
-- 60rem and below: the Plate moves above the reading column and stops sticking. The problem filters fold into a "Filter problems" disclosure above the list, closed on load unless the URL carries a filter.
-- 56rem and below: cell titles hyphenate automatically; benchmark strips and system panels stack to one column.
-- 48rem and below: the table becomes one section per family, each a two-column grid of cells, with a lone last cell spanning both columns. Index tables become wrapped rows. The shell drops the descriptor, the commit stamp and the key hint.
-- 40rem and below: the problems table and the benchmark measure rows stack.
+Responsive behaviour, by breakpoint:
+- **62rem**: the detail grid collapses to one column; the inspector moves above the article body, under the head.
+- **60rem**: the filter column folds into a disclosure with a count pill.
+- **56rem**: the sidebar leaves the grid and becomes a native popover floating 0.5rem from the edges, up to 18.5rem wide. The toolbar gains sidebar and search buttons, and the breadcrumb collapses to a single blue back link.
+- **52rem**: the coverage matrix becomes a list; each covered area shows as a small labelled chip.
+- **44rem**: tables marked `stack` become lists. The first cell leads, the rest wrap beneath as labelled facts, and a priority mark hangs in the left margin as in Reminders.
+- **40rem**: the large title drops to 1.75rem and the lead to 1rem; the find panel docks 0.75rem from the top and drops its keycaps.
 
 ### Named Rules
-**The Hairline Tiling Rule.** Modules tile on 1px rules: a 1px gap over a hairline-coloured ground. Cells tile on Graphite Hairline; coverage squares tile on Strong Hairline so pale research squares keep an edge. Where a row of tiles can end short, each tile draws its own 1px outline over no background, so empty slots show ground, never a grey slab.
+**The Settings Group Rule.** A heading sits outside its sheet, never inside it as a banner.
 
-**The No Shrunken Table Rule.** A phone gets one section per family, never the seven-column table scaled down.
+**The Page Scrolls Rule.** Every view prerenders and reads without JavaScript. Sticky heads and the sticky inspector keep context; nothing hijacks scroll.
 
 ## Elevation & Depth
 
-The system is flat. Surfaces sit on the ground with tonal layering only: Paper White (the Plate, tiled list items, the dialog) one step above Cool White Ground, with Blue-Grey Wash for hover and quiet fills. Depth for meaning comes from three devices that are not shadows: hairlines, ink inversion for selection, and dimming. While linking, every unlinked cell and claim drops to opacity 0.2. Inset rings drawn with box-shadow (the speculative outline, the linked ring, a held gate) are strokes, not elevation.
+Depth comes from layering, not from shadow. Window grey is the floor, sheets sit on it with a hairline ring and a 1px shadow, and frosted materials float above scrolling content. Real offset shadows belong to surfaces that float free of the page: the find panel, the phone sidebar and the skip link.
+
+The frosted material is `saturate(180%) blur(20px)` on the sidebar, toolbar and sticky table heads; `blur(30px)` on the phone sidebar; `blur(40px)` on the find panel. The toolbar starts transparent with no border at scroll 0. A CSS scroll-driven animation brings in its material and bottom hairline over the first 1.5rem of scroll, and fades the page title into the toolbar between 2.5rem and 4.5rem. Without scroll-timeline support, or under reduced motion, the toolbar is frosted from the start.
 
 ### Shadow Vocabulary
-- **Dialog lift** (`box-shadow: 0 24px 60px -20px color-mix(in oklch, var(--ink) 35%, transparent), 0 2px 6px color-mix(in oklch, var(--ink) 8%, transparent)`): the quick-find dialog only, over a backdrop of ink at 35%.
+- **Sheet** (`box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05)`): every sheet. A ring and a contact shadow, barely there.
+- **Control** (`box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1.5px rgba(0, 0, 0, 0.08)`): secondary buttons and the problems search input.
+- **Float** (`box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 18px 40px -12px rgba(0, 0, 0, 0.28), 0 4px 10px -4px rgba(0, 0, 0, 0.1)`): the find panel, the phone sidebar, the focused skip link.
+- **Chip lift** (`box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.25)` with a 1px rise): a linked track chip on hover.
 
 ### Named Rules
-**The Flat Ground Rule.** Nothing that rests on the page casts a shadow. The quick-find dialog, which floats above the page, is the one raised surface.
+**The Glass Over Motion Rule.** Use the frosted material only where content passes beneath the surface. A static card is opaque white.
+
+**The Float Shadow Rule.** The float shadow is for surfaces above the page: panels, popovers, menus. Never put it on a sheet.
 
 ## Shapes
 
-Square-cornered and ruled. Cells, the Plate, tiled lists and panels have no radius. Controls take 2px corners: nav items, chips, key hints, the find button, the dialog, inputs, the Weight, the Lifecycle and inline code. Marks take 1px: family dots (0.6rem), swatches (0.75rem), coverage squares (0.75rem), priority squares (6px) and high-priority ticks (5px). The one circle is the project disc (1.05rem).
+Continuous, modest curves in three steps: 12px on sheets, 8px on controls, 6px on chips. Floating panels (find, phone sidebar) round to 16px. Buttons and the sidebar search field use 7px, sidebar rows and breadcrumbs 6px, find result rows 9px. Status badges are full pills. Maturity squares are 0.75rem with a 3px radius; area dots are 0.625rem circles.
 
-Lines carry meaning by weight and dash. Hairlines are 1px. Dashed blanks and the speculative outline are 1.5px. Family heads carry a 3px solid rule; the "No track yet" head carries a 3px dashed rule. The disclosure chevron is two 1.5px strokes, rotated.
+Borders are 1px hairlines, never heavier, with one deliberate exception: the dashed outline. A dashed 1px label-3 border marks every gap and every absence: a gap chip, a gap box in prose, a not-started badge, an empty table cell marker and the "no measurement" note on the benchmark chart. The app icon's fourth square is dashed for the same reason.
 
-The mark is the system in miniature: a 2×2 grid of 9px squares at 22px, one solid, one at 55% fill, one at 22% fill, and one dashed outline (1.5px stroke, dash 2.2 1.6). It is the fill ladder and the gap in one glyph.
+Icons come from one authored set on a 20-unit grid: 1.5 stroke, round caps and joins, no fill, drawn at 18px by default and 13 to 16px inline. They inherit `currentColor`.
 
 ### Named Rules
-**The Dashed Blank Rule.** A dashed line means absent, not yet, or withdrawn: gap cells, the "?" blank, empty states, a Lifecycle that reads scaffold, not started or not stated, a Markdown table with no filled row, a missing README status, strips and baselines with no data, a retracted finding's border. A solid line never means absence.
+**The Dashed Means Absent Rule.** A dashed outline says "nothing here yet". Do not use dashes for decoration or emphasis.
 
 ## Components
 
-### Shell
-Ink band, sticky, quiet.
-- **Structure:** mark and wordmark, then the descriptor "AI Verification Observatory" in Reversed Grey at 0.75rem, nine view links, the quick-find button, and the commit stamp at the right.
-- **Nav links:** 0.8125rem at weight 500, Reversed Grey. Hover lifts to Reversed White over Reversed White mixed at 8%. The current view inverts to a Reversed White chip with ink text.
-- **Quick-find button:** Reversed White at 7% fill with a 14% border and 2px corners, "Find" and a "/" key hint; the border brightens to 35% on hover. "/" or Cmd/Ctrl+K opens it.
-- **Commit stamp:** two mono lines, "knowledge-base" over the short hash and date, linked to the tree at that commit.
-- **Focus:** a 2px Reversed White outline on ink.
-- **Below 64rem:** the nav scrolls sideways, centred on the current view at load. It fades at the right edge, and at the left edge too once scrolled.
-
-### Track Cell (signature)
-One research track, about 124 by 76px on the desktop Map.
-- **Shape:** no radius, 4.6rem minimum height, padding 0.45rem 0.55rem 0.5rem.
-- **Fill:** the maturity fill of its family (Fill Is Maturity Rule).
-- **Top row:** the open-problem count (700, 0.8125rem, 100% width) followed by one 5px square per high-priority problem. At the right, the project disc: an ink circle with a reversed numeral (600, 0.6875rem), flipped to a Reversed White disc with a Deep numeral inside a deployable cell.
-- **Foot:** the track name in the cell title style.
-- **Paused or closed tracks:** greyscale in place. They keep their position.
-- **Hover, focus, selected:** ink inversion; the disc flips to Reversed White with an ink numeral.
-- **Linked:** a 2px inset ink ring.
-- **Mini size:** 3.6rem minimum height, padding 0.4rem 0.5rem, the same 0.8125rem title. Used in tile rows and on the Plate.
-
-### Gap Cell
-A claim no track covers, drawn as a cell the table has not filled.
-- **Style:** 1.5px dashed Third Ink border on Cool White Ground, "?" in the count slot, the claim title up to three lines at 0.8125rem, 90% width and weight 500. Gap cells stack 4px apart under the "No track yet" head.
-- **Hover, focus, selected:** ink inversion, like every selected item: an ink ground, reversed text, and the border turns solid ink.
-- **Linked:** the same 2px inset ink ring as a track cell.
-
-### Claim Row and Coverage Strip
-- **Structure:** a 5.25rem coverage column beside the claim text, body dense, a hairline below.
-- **Coverage strip:** one 0.75rem square per covering track, in that track's family and maturity, sorted solid first, tiled 1px apart on Strong Hairline. A claim with no track shows the "?" blank: a 2rem by 1rem dashed box, its "?" at 0.6875rem and weight 700.
-- **Hover:** the claim text underlines.
-- **Selected:** ink inversion; the "?" blank's dash turns Reversed Grey.
-
-### Linking and Motion
-- **Linking:** hovering or focusing a track or claim inverts it. Linked cells take the inset ink ring; linked claim rows stay at full opacity. Every other cell and claim drops to opacity 0.2. A readout line above the table states the link in words.
-- **Motion:** cells and claim rows transition opacity, background and colour over 180ms on the ease (cubic-bezier(0.16, 1, 0.3, 1)). The disclosure chevron turns on the same 180ms. Nothing enters, scrolls or animates on load. Reduced motion sets every transition to 0ms.
-
-### Plate
-Fixed furniture on every detail page: the same plate, in the same place.
-- **Style:** Paper White, 1px Graphite Hairline border, no radius, no shadow, padding 1rem 1.1rem 1.1rem, 19rem wide.
-- **Order:** the note type as a tag with its family dot; the key facts as a two-column list (terms in Third Ink at 0.75rem, values at 0.8125rem); then, under a hairline, the source file path in mono with an external-link arrow and "at" the short commit, with the date it last changed.
-- **Status:** a project's or red-team target's Plate shows its status as a Lifecycle label.
-
-### Weight
-A finding's weight: status and strength, always together.
-- **Style:** one strip with a 1px ink border and 2px corners, 0.75rem at weight 600, each segment padded 0.3rem 0.45rem: result (when present), strength, status.
-- **Strength:** Blue-Grey Wash with ink text. A 1px ink rule divides it from the status; the result segment carries the same divider.
-- **Reproduced:** the status segment fills Held Green with reversed text.
-- **Retracted:** the border turns dashed Broke Red and the divider Broke Red, the strength strikes through in Third Ink, the status turns Broke Red. The finding stays in every list, its title struck through.
-- **Negative result:** italic, in the same space as a positive one.
-
-### Lifecycle
-A project's or red-team target's status, in the words its source uses.
-- **Style:** 0.75rem at weight 600, line height 1, padding 0.25rem 0.45rem, 1px ink border, 2px corners, ink text. The value is shown as written, with no case change.
-- **Quiet:** "scaffold", "not started" or a missing value (shown as "not stated") takes a 1.5px dashed Third Ink border and Second Ink text. It reads as not running yet, or not stated.
-- **Where:** the status column on the projects and red-team indexes, and the Status row on project and target Plates.
+### Buttons
+Restrained, like a macOS push button.
+- **Shape:** gently rounded (7px), 1.875rem tall, 0.75rem side padding, 0.8125rem at 500.
+- **Primary:** Apple blue with white text and a slight shadow; hover lightens to accent-hover.
+- **Secondary:** white with the control shadow; hover #fbfbfd, active #f0f0f2.
+- **Toolbar button:** a 2rem transparent square with an icon in secondary label; hover fills fill-2 and darkens to label over 160ms.
+- **Text button (linkish):** unstyled link-blue text with an underline on hover; used for Copy permalink and Reset.
 
 ### Chips
-- **Style:** Blue-Grey Wash, Second Ink text, 0.75rem at weight 600, padding 0.3rem 0.45rem, 2px corners. A family chip leads with its key-colour dot.
-- **Hover (linked chips):** Graphite Hairline ground, ink text.
-- **Wrapping:** inside a dense table a chip may wrap to a second line. On the projects index at 48rem and below, chips stay whole and the row wraps instead. Below 24rem any chip may wrap.
+- **Plain chip:** fill-2 background, label text, 0.75rem at 500, 6px radius. Linked chips darken to fill on hover. Project chips carry a blue folder icon.
+- **Track chip:** the signature chip. Hue comes from the area, fill from maturity. The open-problem count follows the name in a lighter tone; a folder icon follows when a project runs on the track. Linked track chips rise 1px with the chip-lift shadow on hover.
 
-### Tile Row
-A row of mini track cells: the tracks on a claim page and the related tracks on a track page.
-- **Grid:** auto-fill columns of at least 9.5rem, 1px apart, inside 1px of padding.
-- **Edges:** each tile draws its own 1px Graphite Hairline outline and the row has no background, so a short last row leaves ground, not a grey slab (Hairline Tiling Rule).
+### Badges
+Status words in the words the source uses, as small pills: fill-2 background, 0.75rem at 500.
+- **Quiet:** no fill, ringed with separator-strong, secondary label. Used for strength.
+- **Dashed:** no fill, dashed label-3 border, secondary label. Used when a status is not started or not stated.
+- **Weight:** a finding's strength and status always appear together. Reproduced status turns held green on a 10% held wash; retracted status turns broke red on an 8% wash and is struck through. Retracted findings stay visible.
 
-### Priority Mark
-Three 6px squares, 2px apart, filled ink from the left; unfilled squares take Strong Hairline. One scale for priority everywhere.
+### Priority marks
+Priority uses Reminders' marks: `!!!` for high, `!!` for medium, `!` for low, counted from the schema's priority list. Weight 750, tracking -0.06em, in a 1.5em column. High is label; medium is secondary label; low is secondary label at 600.
 
-### Inputs and Filters
-- **Search input:** 1px Strong Hairline border, 2px corners, Paper White. Focus: a 2px ink outline and an ink border.
-- **Filter options:** 2px corners, Blue-Grey Wash on hover; a checked option inverts to ink.
-- **Below 60rem:** the filters fold into a "Filter problems" disclosure with a hairline below, closed on load unless the URL carries a filter.
+### Cards / Containers (sheets)
+- **Corner Style:** 12px.
+- **Background:** white on window grey.
+- **Shadow Strategy:** the sheet shadow (see Elevation & Depth).
+- **Border:** none; rows inside separate with 1px hairlines.
+- **Internal Padding:** 1.25rem side inset; rows at 0.75rem to 0.875rem vertical.
+- **Callout:** a fill-2 block with an info icon, 8px radius, for a fact the reader needs before the numbers.
+- **Gap box:** a dashed 12px box in prose naming what is missing and what would fill it.
+- **Empty state:** centred icon in label-3, a 1.0625rem title, a short explanation, and an optional button.
 
-### Disclosures
-- **Marker:** a drawn chevron, not the browser marker: a 0.4rem box with 1.5px right and bottom strokes in the current colour, rotated -45° closed and 45° open.
+### Inputs / Fields
+- **Sidebar search field:** a fill-tinted 7px field, 1.875rem tall, with a search icon, "Search" and a ⌘K keycap. It opens find.
+- **Problems search input:** a white 8px field with the control shadow. Focus replaces the shadow with a 0.5px blue ring and a 3.5px blue halo at 35%.
+- **Checkboxes:** 0.875rem, 4px radius, hairline inset ring; checked fills Apple blue with a white tick drawn in CSS.
 
-### Quick Find
-- **Dialog:** 40rem maximum, 12vh from the top, Paper White, 1px Strong Hairline border, 2px corners, the one shadow.
-- **Field:** borderless at 1.125rem with a mono "esc" key hint.
-- **Results:** a 6.5rem type column (with family dot) beside the title; the active result inverts to ink.
+### Navigation
+- **Sidebar:** brand (32px app icon, "Lab" at 0.9375rem 600, organisation name in caption), the search field, three view groups (unlabelled, Work, Library) and the Areas group, then the commit read at the foot. Rows are 1.875rem, 6px radius, 0.8125rem at 450, with a blue icon or an area dot, the label and a right-aligned count. Hover fills fill-2; the current page fills black at 8.5% and sets weight 550.
+- **Toolbar:** breadcrumbs in secondary label with small chevrons, then the page title at 600 once the large title has scrolled away. On a phone the crumbs become a single blue back link.
+- **Footer:** caption-size secondary text naming each source repository at its short commit, and the line that the lab adds no facts.
 
-### Dense Tables
-- **Heads:** 0.75rem at weight 600 in Second Ink, sticky under the shell on Cool White Ground, Strong Hairline below.
-- **Rows:** body dense, a Graphite Hairline below each, Blue-Grey Wash on hover, numbers right-aligned.
-- **Columns:** index tables fix their widths with a colgroup (see Layout).
-- **Phones:** heads and colgroups hide and each row wraps: the title takes the full width and the other cells follow it, with counts carrying their label in Third Ink.
+### Quick find
+A Spotlight-style dialog opened from the sidebar field, the toolbar search button, ⌘K or /. It floats 13vh from the top, up to 40rem wide and 34rem tall, on the find material at 16px radius with the float shadow. It opens over 220ms with a 0.375rem drop and 98.5% scale. The query sits in a 3.75rem box at 1.375rem. Results group under caption heads; each row has a 1.75rem icon tile (tinted with its area at 16% when it has one), title, a one-line excerpt and a kind label. The selected row fills Apple blue with white text, as Spotlight does.
 
-### Benchmark Chart
-- **Scale:** one log scale for every rung. An ink bar runs from the left edge to the system's multiple of production serving, labelled at its end.
-- **Key:** a 3px Held Green rule at the left edge marks 1×, production serving. The same 3px green mark sits beside each rung's "Production serving" line, and the caption names it as the key.
-- **No data:** a dashed Strong Hairline note on the strip.
-- **Below 40rem:** measure rows stack, each label above its value and range.
+### Inspector
+Every note page carries an inspector sheet: a header with the note type and its area dot or icon, a two-column definition list (6.75rem terms) separated by hairlines, and a recessed footer with the source file path in link blue and monospace, "at" the short commit, the date it changed, and a Copy permalink text button. Copy permalink appears only with JavaScript and confirms with "Copied" and a check for 1.8s.
 
-### Empty States
-- **Box:** a 1.5px dashed Strong Hairline box, padding 1.25rem 1.5rem, 70ch maximum, the lead sentence in ink at weight 650. An absence is stated, not filled.
-- **Empty table:** a Markdown table with no filled row renders one "none yet" row: a single cell across every column, 1.5px dashed Third Ink, Second Ink text.
-- **Missing status:** a project whose README has no status section shows a dashed Third Ink line at 0.75rem naming the README file and the commit read.
+### Coverage matrix
+Claims by category against the seven areas, in a fixed-layout table with sticky frosted heads. Each cell holds a maturity square for every track that gives evidence. Pointing at a track scales its square 1.3× with a blue ring, dims unrelated claim rows to 32%, washes lit rows with 5% blue, and a readout above the table states the relation in words. Transitions run 140 to 180ms.
+
+### Maturity squares and fills
+Maturity is fill, applied through four classes that set background, text, outline and secondary text:
+- **Deployable:** solid area ink, white text, no outline.
+- **Engineering:** the area hue mixed 30% into white, label text, a 22% ink outline.
+- **Research:** the area hue mixed 10% into white, label text, a 24% ink outline.
+- **Speculative:** white, label text, a full ink outline (1.5px on chips).
+- **Gap:** no fill, a dashed label-3 border, secondary label text.
+
+Squares always keep a 1.25px ink outline, except deployable, so each reads on white.
+
+### Benchmark chart
+A log-scale strip chart. Each system is a row with a 15rem label column and a track of hairline ticks. Measured bars are neutral (label-2) with a 4px end radius; the value pins outside the bar, or inside in white when the bar is long. Production serving at 1× is a 3px production-green rule at the origin. A row with no measurement shows a dashed note instead of a bar. Gate lists use held and broke icons; the verdict is a held or broke pill.
+
+### Motion
+One easing, `cubic-bezier(0.2, 0.8, 0.2, 1)`. Row hovers 120ms; control hovers and chip lifts 160ms; coverage dimming 140 to 180ms; disclosure chevrons 200ms; find opening 220ms; the phone sidebar slides in from 1.5rem over 280ms. Nothing animates on load. Under `prefers-reduced-motion: reduce`, every transition and animation drops to 0ms and the toolbar's scroll animations are removed.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set a family with `data-area` and take every fill from `--solid`, `--tint`, `--pale`, `--key` and `--deep`.
-- **Do** map maturity to fill exactly: deployable solid with reversed text, engineering tint, research pale, speculative paper white with a 1.5px inset outline in the family key.
-- **Do** draw every gap as a dashed blank (1.5px dashed Third Ink) with "?", where the missing item would sit.
-- **Do** tile modules on 1px hairlines: a 1px gap over a hairline-coloured ground, cells sharing edges.
-- **Do** show a finding's status and strength together, every time, with the Weight.
-- **Do** show a project's or target's status with the Lifecycle, dashed when it reads scaffold, not started or not stated.
-- **Do** keep retracted findings in place, marked: dashed Broke Red border, strength struck through.
-- **Do** give every detail page the Plate in the same position, ending with the source file at the commit the build read.
-- **Do** carry type hierarchy with Archivo's width and weight, and keep figures tabular.
-- **Do** turn the table into one section per family at 48rem and below, cells two to a row.
-- **Do** keep page copy precise: no "secure", "proven" or "verified" without saying what and under which assumption.
+- **Do** put content on white sheets (12px, sheet shadow) over window grey, with the heading outside the sheet.
+- **Do** use the frosted material only on surfaces content scrolls beneath: sidebar, toolbar, find, sticky table heads, phone sidebar.
+- **Do** draw maturity as fill (solid ink, 30% tint, 10% wash, outline) and every gap or absence as a dashed neutral outline.
+- **Do** set text in an area's ink, never its bright hue, and keep each ink at 4.5:1 or better on white.
+- **Do** show a finding's strength and status together, and keep retracted findings visible, struck in broke red.
+- **Do** mark commits, paths and hashes in the system monospace, and link every source path to its file at the commit read.
+- **Do** keep transitions between 120 and 200ms on the shared easing, animate nothing on load, and honour reduced motion.
+- **Do** draw new icons on the 20-unit grid with a 1.5 stroke, round caps and joins, no fill.
 
 ### Don't:
-- **Don't** use ink inversion for anything but the selected or current item.
-- **Don't** add a hue that does not name a family. Held Green and Broke Red are the only state colours.
-- **Don't** add a fifth fill density, or tint a gap to make the table look complete.
-- **Don't** hide a retracted finding, a paused track or an uncovered claim. Restyle it in place.
-- **Don't** shadow a surface that rests on the page. The quick-find dialog is the one raised surface.
-- **Don't** round a corner past 2px. The project disc is the one circle.
-- **Don't** set prose, labels or headings in Chivo Mono.
-- **Don't** set text in uppercase outside the Plate tag.
-- **Don't** shrink the table to fit a phone.
-- **Don't** add entrance motion, scroll effects or decorative transitions. State changes take 180ms on opacity, background and colour.
-- **Don't** draw relations as a node-link graph or lay entities out as a card grid.
+- **Don't** build a marketing hero or a row of big-number tiles; counts belong inline in the lead.
+- **Don't** use glass as decoration or on any surface that does not have content passing beneath it.
+- **Don't** use blue for anything but interaction: not for an area, a status or a maturity.
+- **Don't** set text in label-3 (#86868b, 3.6:1); it is for icons and outlines only.
+- **Don't** put the float shadow on a sheet or a card that sits in the page.
+- **Don't** use dashed lines for anything but a gap or an absence.
+- **Don't** add a web font; the system stack is the type system.
+- **Don't** add dark-appearance tokens by inversion. Dark is not designed yet and needs its own pass.

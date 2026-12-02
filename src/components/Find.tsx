@@ -3,7 +3,12 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent }
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Icon, { type IconName } from './Icon';
 import type { FindEntry } from '../lib/kb';
+
+const KIND_ICON: Record<string, IconName> = {
+  Track: 'tracks', Claim: 'claims', Problem: 'problems', Project: 'projects', Finding: 'findings', Source: 'sources',
+};
 
 /** Up to 12 entries: title prefix, then a word start, then anywhere in the title, then the question. Empty lists tracks. */
 function rank(index: FindEntry[], query: string) {
@@ -20,17 +25,17 @@ function rank(index: FindEntry[], query: string) {
     .map((x) => x.e);
 }
 
-const Lens = ({ size }: { size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6" /></svg>
-);
+/** Open quick find from anywhere else on the page, such as the toolbar's search button on a phone. */
+export const FIND_EVENT = 'lab:find';
 
-/** Quick find: `/` or Cmd-K opens it from anywhere. Without JavaScript the button stays hidden and the views remain. */
+/** Quick find, Spotlight-style: `/` or Cmd-K opens it from anywhere. Without JavaScript the field stays hidden and the views remain. */
 export default function Find({ index }: { index: FindEntry[] }) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [ready, setReady] = useState(false);
+  const [mac, setMac] = useState(true);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const hits = rank(index, query);
@@ -46,6 +51,7 @@ export default function Find({ index }: { index: FindEntry[] }) {
 
   useEffect(() => {
     setReady(true);
+    setMac(/Mac|iPhone|iPad/.test(navigator.userAgent));
     const onKey = (ev: KeyboardEvent) => {
       const typing = (ev.target as HTMLElement).closest?.('input, textarea, select, [contenteditable]');
       if ((ev.key === '/' && !typing) || (ev.key?.toLowerCase() === 'k' && (ev.metaKey || ev.ctrlKey))) {
@@ -53,8 +59,10 @@ export default function Find({ index }: { index: FindEntry[] }) {
         if (!dialog.current?.open) open();
       }
     };
+    const onAsk = () => { if (!dialog.current?.open) open(); };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener(FIND_EVENT, onAsk);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener(FIND_EVENT, onAsk); };
   }, []);
 
   // Braces matter: scrollIntoView may return a promise, and an effect may only return a cleanup function.
@@ -76,14 +84,15 @@ export default function Find({ index }: { index: FindEntry[] }) {
 
   return (
     <>
-      <button className="find-open" type="button" hidden={!ready} aria-haspopup="dialog" onClick={open}>
-        <Lens size={14} />
-        Find <kbd>/</kbd>
+      <button className="search-field" type="button" hidden={!ready} aria-haspopup="dialog" onClick={open}>
+        <Icon name="search" size={15} />
+        <span>Search</span>
+        <kbd>{mac ? '⌘K' : 'Ctrl K'}</kbd>
       </button>
       {ready && createPortal(
         <dialog ref={dialog} className="find" aria-label="Find a note" onClick={(ev) => ev.target === ev.currentTarget && close()}>
           <form method="dialog" className="find-box">
-            <Lens size={16} />
+            <Icon name="search" size={22} />
             <input
               ref={input}
               type="search"
@@ -98,20 +107,35 @@ export default function Find({ index }: { index: FindEntry[] }) {
             />
             <kbd>esc</kbd>
           </form>
-          <ul className="find-list" role="listbox" ref={list}>
+          <p className="find-head" hidden={hits.length === 0}>{query.trim() ? 'Top hits' : 'Tracks'}</p>
+          <ul className="find-list" role="listbox" ref={list} aria-label="Results">
             {hits.map((e, i) => (
-              <li key={e.u} role="option" aria-selected={i === at} id={`find-${i}`}>
+              <li key={e.u} role="option" aria-selected={i === at} id={`find-${i}`} onPointerMove={() => i !== at && setActive(i)}>
                 <Link href={e.u} data-area={e.a} onClick={close}>
-                  <span className="find-k">{e.a && <i className="dot" />}{e.k}</span>
-                  <span className="find-t">{e.t}</span>
+                  <span className="find-i"><Icon name={KIND_ICON[e.k] ?? 'file'} size={16} /></span>
+                  <span className="find-t">{e.t}{e.q && <span className="find-q">{e.q}</span>}</span>
+                  <span className="find-k">{e.k}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="find-none" hidden={hits.length > 0}>Nothing in the knowledge base matches. Try a shorter word.</p>
+          <div className="find-none" hidden={hits.length > 0}>
+            <p>Nothing in the knowledge base matches. Try a shorter word.</p>
+          </div>
         </dialog>,
         document.body,
       )}
     </>
+  );
+}
+
+/** The toolbar's search button, for screens where the sidebar's field is tucked away. */
+export function FindButton() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return (
+    <button className="tb-btn tb-find" type="button" hidden={!ready} aria-label="Find a note" onClick={() => document.dispatchEvent(new Event(FIND_EVENT))}>
+      <Icon name="search" />
+    </button>
   );
 }

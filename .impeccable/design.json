@@ -1,598 +1,795 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T12:25:03.000Z",
+  "generatedAt": "2026-12-02T15:36:47.722Z",
   "title": "Design System: Lab",
   "extensions": {
     "colorMeta": {
-      "ink": {
+      "window": {
+        "role": "neutral",
+        "displayName": "Window Grey",
+        "canonical": "#f5f5f7",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262627",
+          "#454546",
+          "#666667",
+          "#89898b",
+          "#aeaeaf",
+          "#d1d1d2",
+          "#eeeeef"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "sheet-recessed": {
+        "role": "neutral",
+        "displayName": "Recessed Sheet",
+        "canonical": "#fafafc",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262627",
+          "#454546",
+          "#666667",
+          "#89898b",
+          "#aeaeaf",
+          "#d1d1d2",
+          "#eeeeef"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Fill",
+        "canonical": "rgba(118, 118, 128, 0.12)"
+      },
+      "fill-2": {
+        "role": "neutral",
+        "displayName": "Fill 2",
+        "canonical": "rgba(118, 118, 128, 0.08)"
+      },
+      "fill-3": {
+        "role": "neutral",
+        "displayName": "Fill 3",
+        "canonical": "rgba(118, 118, 128, 0.045)"
+      },
+      "material-bar": {
+        "role": "neutral",
+        "displayName": "Toolbar Material",
+        "canonical": "rgba(245, 245, 247, 0.74)"
+      },
+      "material-sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Material",
+        "canonical": "rgba(236, 236, 240, 0.78)"
+      },
+      "material-sheet": {
+        "role": "neutral",
+        "displayName": "Sheet Material",
+        "canonical": "rgba(255, 255, 255, 0.8)"
+      },
+      "material-find": {
+        "role": "neutral",
+        "displayName": "Find Material",
+        "canonical": "rgba(250, 250, 252, 0.84)"
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Label",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262628",
+          "#454547",
+          "#666668",
+          "#89898b",
+          "#aeaeb0",
+          "#d1d1d2",
+          "#eeeeef"
+        ]
+      },
+      "label-2": {
+        "role": "neutral",
+        "displayName": "Secondary Label",
+        "canonical": "#6e6e73",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#26262a",
+          "#444449",
+          "#65656a",
+          "#88888e",
+          "#adadb2",
+          "#d1d1d3",
+          "#eeeeef"
+        ]
+      },
+      "label-2-sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Secondary Label",
+        "canonical": "#5f5f64",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#26262a",
+          "#444449",
+          "#65656a",
+          "#88888e",
+          "#adadb2",
+          "#d1d1d3",
+          "#eeeeef"
+        ]
+      },
+      "label-3": {
+        "role": "neutral",
+        "displayName": "Tertiary Label (icons only)",
+        "canonical": "#86868b",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#262629",
+          "#444449",
+          "#65656a",
+          "#88888e",
+          "#adadb2",
+          "#d1d1d3",
+          "#eeeeef"
+        ]
+      },
+      "separator": {
+        "role": "neutral",
+        "displayName": "Separator",
+        "canonical": "rgba(0, 0, 0, 0.08)"
+      },
+      "separator-strong": {
+        "role": "neutral",
+        "displayName": "Strong Separator",
+        "canonical": "rgba(0, 0, 0, 0.14)"
+      },
+      "accent": {
         "role": "primary",
-        "displayName": "Blue-Black Ink",
-        "canonical": "oklch(0.205 0.03 264)",
+        "displayName": "Apple Blue",
+        "canonical": "#0071e3",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
-        ],
-        "note": "Ramp is the build's neutral ladder: ink, ink-2, ink-3, rule-2, rule, wash, ground, panel."
+          "#000531",
+          "#001774",
+          "#003aa8",
+          "#0060d1",
+          "#2786fa",
+          "#69afff",
+          "#acd4ff",
+          "#e1f0ff"
+        ]
       },
-      "quantify-solid": {
-        "role": "secondary",
-        "displayName": "Ochre",
-        "canonical": "oklch(0.5 0.12 66)",
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Apple Blue Hover",
+        "canonical": "#0077ed",
         "tonalRamp": [
-          "oklch(0.38 0.096 66)",
-          "oklch(0.5 0.12 66)",
-          "oklch(0.56 0.12 66)",
-          "oklch(0.82 0.0744 66)",
-          "oklch(0.935 0.036 66)"
-        ],
-        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+          "#000432",
+          "#001577",
+          "#0039ab",
+          "#0060d4",
+          "#1f86fd",
+          "#66afff",
+          "#abd4ff",
+          "#e1f0ff"
+        ]
       },
-      "collect-solid": {
-        "role": "secondary",
-        "displayName": "Field Green",
-        "canonical": "oklch(0.5 0.12 148)",
+      "link": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "canonical": "#0066cc",
         "tonalRamp": [
-          "oklch(0.38 0.096 148)",
-          "oklch(0.5 0.12 148)",
-          "oklch(0.56 0.12 148)",
-          "oklch(0.82 0.0744 148)",
-          "oklch(0.935 0.036 148)"
-        ],
-        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+          "#00062d",
+          "#001b6e",
+          "#003da0",
+          "#0062c8",
+          "#3388f1",
+          "#6fb0ff",
+          "#afd4ff",
+          "#e2f0ff"
+        ]
       },
-      "analyse-solid": {
-        "role": "secondary",
-        "displayName": "Signal Blue",
-        "canonical": "oklch(0.5 0.14 252)",
-        "tonalRamp": [
-          "oklch(0.38 0.112 252)",
-          "oklch(0.5 0.14 252)",
-          "oklch(0.56 0.14 252)",
-          "oklch(0.82 0.0868 252)",
-          "oklch(0.935 0.042 252)"
-        ],
-        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+      "selection-wash": {
+        "role": "primary",
+        "displayName": "Selection Wash",
+        "canonical": "rgba(0, 113, 227, 0.1)"
       },
-      "defend-solid": {
-        "role": "secondary",
-        "displayName": "Vermilion",
-        "canonical": "oklch(0.5 0.16 28)",
+      "text-selection": {
+        "role": "primary",
+        "displayName": "Text Selection",
+        "canonical": "#b3d7ff",
         "tonalRamp": [
-          "oklch(0.38 0.128 28)",
-          "oklch(0.5 0.16 28)",
-          "oklch(0.56 0.16 28)",
-          "oklch(0.82 0.0992 28)",
-          "oklch(0.935 0.048 28)"
-        ],
-        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
-      },
-      "protocols-solid": {
-        "role": "secondary",
-        "displayName": "Violet",
-        "canonical": "oklch(0.5 0.13 308)",
-        "tonalRamp": [
-          "oklch(0.38 0.104 308)",
-          "oklch(0.5 0.13 308)",
-          "oklch(0.56 0.13 308)",
-          "oklch(0.82 0.0806 308)",
-          "oklch(0.935 0.039 308)"
-        ],
-        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
-      },
-      "strategy-solid": {
-        "role": "secondary",
-        "displayName": "Teal",
-        "canonical": "oklch(0.5 0.1 196)",
-        "tonalRamp": [
-          "oklch(0.38 0.08 196)",
-          "oklch(0.5 0.1 196)",
-          "oklch(0.56 0.1 196)",
-          "oklch(0.82 0.062 196)",
-          "oklch(0.935 0.03 196)"
-        ],
-        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
-      },
-      "methods-solid": {
-        "role": "secondary",
-        "displayName": "Slate",
-        "canonical": "oklch(0.5 0.035 262)",
-        "tonalRamp": [
-          "oklch(0.38 0.028 262)",
-          "oklch(0.5 0.035 262)",
-          "oklch(0.56 0.035 262)",
-          "oklch(0.82 0.0217 262)",
-          "oklch(0.935 0.0105 262)"
-        ],
-        "note": "Ramp is the build's own five fills, dark to light: deep, solid, key, tint, pale."
+          "#020c18",
+          "#0e2842",
+          "#284768",
+          "#48698c",
+          "#6b8cb1",
+          "#95b1d0",
+          "#c3d3e5",
+          "#e9eff6"
+        ]
       },
       "held": {
         "role": "tertiary",
         "displayName": "Held Green",
-        "canonical": "oklch(0.5 0.12 155)",
+        "canonical": "#1f7f38",
         "tonalRamp": [
-          "oklch(0.15 0.036 155)",
-          "oklch(0.27 0.066 155)",
-          "oklch(0.38 0.096 155)",
-          "oklch(0.5 0.12 155)",
-          "oklch(0.62 0.108 155)",
-          "oklch(0.74 0.078 155)",
-          "oklch(0.86 0.042 155)",
-          "oklch(0.95 0.0144 155)"
-        ],
-        "note": "Ramp synthesised for the panel; the build uses only the canonical value."
+          "#001200",
+          "#003400",
+          "#00570e",
+          "#187a33",
+          "#459f56",
+          "#7cc186",
+          "#b7ddba",
+          "#e5f3e6"
+        ]
       },
       "broke": {
         "role": "tertiary",
         "displayName": "Broke Red",
-        "canonical": "oklch(0.52 0.19 28)",
+        "canonical": "#d70015",
         "tonalRamp": [
-          "oklch(0.15 0.057 28)",
-          "oklch(0.27 0.1045 28)",
-          "oklch(0.38 0.152 28)",
-          "oklch(0.5 0.19 28)",
-          "oklch(0.62 0.171 28)",
-          "oklch(0.74 0.1235 28)",
-          "oklch(0.86 0.0665 28)",
-          "oklch(0.95 0.0228 28)"
-        ],
-        "note": "Ramp synthesised for the panel; the build uses only the canonical value."
-      },
-      "ground": {
-        "role": "neutral",
-        "displayName": "Cool White Ground",
-        "canonical": "oklch(0.984 0.004 255)",
-        "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#2b0000",
+          "#680000",
+          "#9c0000",
+          "#c70000",
+          "#f33532",
+          "#ff796c",
+          "#ffb8ad",
+          "#ffe6e1"
         ]
       },
-      "panel": {
-        "role": "neutral",
-        "displayName": "Paper White",
-        "canonical": "oklch(1 0 0)",
+      "production-green": {
+        "role": "tertiary",
+        "displayName": "Production Green",
+        "canonical": "#34c759",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#001300",
+          "#003800",
+          "#005c00",
+          "#008104",
+          "#00a638",
+          "#60c872",
+          "#abe1b1",
+          "#e1f5e3"
         ]
       },
-      "wash": {
-        "role": "neutral",
-        "displayName": "Blue-Grey Wash",
-        "canonical": "oklch(0.962 0.006 258)",
+      "quantify": {
+        "role": "secondary",
+        "displayName": "Quantify compute Hue",
+        "canonical": "#ff9500",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#210000",
+          "#540000",
+          "#801c00",
+          "#a84500",
+          "#d06a00",
+          "#ec9844",
+          "#f7c69c",
+          "#fdebdc"
         ]
       },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Second Ink",
-        "canonical": "oklch(0.4 0.025 264)",
+      "quantify-ink": {
+        "role": "secondary",
+        "displayName": "Quantify compute Ink",
+        "canonical": "#c93400",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#260000",
+          "#5f0000",
+          "#900000",
+          "#ba2300",
+          "#e55029",
+          "#ff8768",
+          "#ffbdab",
+          "#ffe8e1"
         ]
       },
-      "ink-3": {
-        "role": "neutral",
-        "displayName": "Third Ink",
-        "canonical": "oklch(0.5 0.02 264)",
+      "collect": {
+        "role": "secondary",
+        "displayName": "Collect evidence Hue",
+        "canonical": "#34c759",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#001300",
+          "#003800",
+          "#005c00",
+          "#008104",
+          "#00a638",
+          "#60c872",
+          "#abe1b1",
+          "#e1f5e3"
         ]
       },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Graphite Hairline",
-        "canonical": "oklch(0.89 0.008 262)",
+      "collect-ink": {
+        "role": "secondary",
+        "displayName": "Collect evidence Ink",
+        "canonical": "#1f7f38",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#001200",
+          "#003400",
+          "#00570e",
+          "#187a33",
+          "#459f56",
+          "#7cc186",
+          "#b7ddba",
+          "#e5f3e6"
         ]
       },
-      "rule-2": {
-        "role": "neutral",
-        "displayName": "Strong Hairline",
-        "canonical": "oklch(0.79 0.012 262)",
+      "analyse": {
+        "role": "secondary",
+        "displayName": "Analyse evidence Hue",
+        "canonical": "#5856d6",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#080030",
+          "#1f0073",
+          "#3727a7",
+          "#5350cf",
+          "#7376f9",
+          "#99a2ff",
+          "#c4ccff",
+          "#e9edff"
         ]
       },
-      "on-ink": {
-        "role": "neutral",
-        "displayName": "Reversed White",
-        "canonical": "oklch(0.975 0.005 262)",
+      "analyse-ink": {
+        "role": "secondary",
+        "displayName": "Analyse evidence Ink",
+        "canonical": "#3634a3",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#06022d",
+          "#1b0d6d",
+          "#332f9e",
+          "#4f55c6",
+          "#707bef",
+          "#97a5ff",
+          "#c3cdff",
+          "#e9edff"
         ]
       },
-      "on-ink-2": {
-        "role": "neutral",
-        "displayName": "Reversed Grey",
-        "canonical": "oklch(0.8 0.02 262)",
+      "defend": {
+        "role": "secondary",
+        "displayName": "Defend against physical circumvention Hue",
+        "canonical": "#ff3b30",
         "tonalRamp": [
-          "oklch(0.205 0.03 264)",
-          "oklch(0.4 0.025 264)",
-          "oklch(0.5 0.02 264)",
-          "oklch(0.79 0.012 262)",
-          "oklch(0.89 0.008 262)",
-          "oklch(0.962 0.006 258)",
-          "oklch(0.984 0.004 255)",
-          "oklch(1 0 0)"
+          "#2b0000",
+          "#6a0000",
+          "#9e0000",
+          "#ca0000",
+          "#f63027",
+          "#ff7867",
+          "#ffb7aa",
+          "#ffe6e1"
+        ]
+      },
+      "defend-ink": {
+        "role": "secondary",
+        "displayName": "Defend against physical circumvention Ink",
+        "canonical": "#d70015",
+        "tonalRamp": [
+          "#2b0000",
+          "#680000",
+          "#9c0000",
+          "#c70000",
+          "#f33532",
+          "#ff796c",
+          "#ffb8ad",
+          "#ffe6e1"
+        ]
+      },
+      "protocols": {
+        "role": "secondary",
+        "displayName": "Protocols Hue",
+        "canonical": "#af52de",
+        "tonalRamp": [
+          "#190029",
+          "#430064",
+          "#6a0093",
+          "#8e2dbb",
+          "#b457e3",
+          "#d28bfa",
+          "#e7bffe",
+          "#f6e8ff"
+        ]
+      },
+      "protocols-ink": {
+        "role": "secondary",
+        "displayName": "Protocols Ink",
+        "canonical": "#8944ab",
+        "tonalRamp": [
+          "#160022",
+          "#3e0056",
+          "#631a82",
+          "#8641a8",
+          "#ac66d0",
+          "#cb94ea",
+          "#e2c3f4",
+          "#f5eafc"
+        ]
+      },
+      "strategy": {
+        "role": "secondary",
+        "displayName": "Strategy Hue",
+        "canonical": "#30b0c7",
+        "tonalRamp": [
+          "#001018",
+          "#003042",
+          "#005268",
+          "#00758b",
+          "#009ab1",
+          "#65bdcf",
+          "#acdae4",
+          "#e2f2f6"
+        ]
+      },
+      "strategy-ink": {
+        "role": "secondary",
+        "displayName": "Strategy Ink",
+        "canonical": "#007a8a",
+        "tonalRamp": [
+          "#000f15",
+          "#002f3c",
+          "#005160",
+          "#007484",
+          "#3698a8",
+          "#74bbc8",
+          "#b3d9e0",
+          "#e4f1f4"
+        ]
+      },
+      "methods": {
+        "role": "secondary",
+        "displayName": "Methods Hue",
+        "canonical": "#a2845e",
+        "tonalRamp": [
+          "#130900",
+          "#372102",
+          "#5a3f1a",
+          "#7d603b",
+          "#a1835d",
+          "#c2a98b",
+          "#ddcfbd",
+          "#f3eee7"
+        ]
+      },
+      "methods-ink": {
+        "role": "secondary",
+        "displayName": "Methods Ink",
+        "canonical": "#7f6545",
+        "tonalRamp": [
+          "#120901",
+          "#352207",
+          "#584020",
+          "#7b6141",
+          "#9f8463",
+          "#c0aa8f",
+          "#dccfbf",
+          "#f2eee8"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "page titles on index and detail pages, 30ch maximum."
+      "large-title": {
+        "displayName": "Large Title",
+        "purpose": "One per page, in the page head. 1.75rem under 40rem."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "the Map's one-sentence title, 26ch maximum, kept small so the table owns the first viewport. Claim titles on claim pages use the same size and width, 36ch maximum."
+        "purpose": "Group headings above sheets and section headings in articles."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "benchmark rungs and systems."
-      },
-      "heading": {
-        "displayName": "Heading",
-        "purpose": "section heads, each followed by its count in Third Ink at 0.8125rem and weight 450."
+        "purpose": "Row titles in tables and lists."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "the question under a page title, in Second Ink, 62ch maximum."
+        "purpose": "The line under the large title, counts in bold label. 1.1875rem on note pages."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "base text. Prose rendered from Markdown runs at line height 1.6 and 70ch maximum; its lists take square markers in Third Ink."
+        "purpose": "Base size of the app; tabular figures on."
       },
-      "body-dense": {
-        "displayName": "Body dense",
-        "purpose": "claim rows, tables, the Plate, problem lists."
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Markdown rendered from notes, up to 68ch."
       },
-      "cell-title": {
-        "displayName": "Cell title",
-        "purpose": "the track name at the foot of a cell. On wide screens it breaks only at hyphens already in the name; at 56rem and below it hyphenates automatically."
+      "table": {
+        "displayName": "Table",
+        "purpose": "Table cells, sidebar rows, crumbs, buttons, the inspector."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "family heads, category heads, legend terms. Table heads, chips, the Weight and the Lifecycle use this size at weight 600."
+        "purpose": "Chips, badges, legends, table heads at 600."
       },
-      "tag": {
-        "displayName": "Tag",
-        "purpose": "the note type at the top of the Plate. It is the only uppercase text in the system."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "\"Lab\" in the shell."
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Sidebar group heads, filter legends, find section heads, coverage column heads, keycaps."
       },
       "mono": {
         "displayName": "Mono",
-        "purpose": "the commit stamp. Inline, mono runs at the larger of 0.75rem and 0.86em with proportional figures."
+        "purpose": "Commits, paths, hashes and configs only."
       }
     },
     "shadows": [
       {
-        "name": "dialog-lift",
-        "value": "0 24px 60px -20px color-mix(in oklch, var(--ink) 35%, transparent), 0 2px 6px color-mix(in oklch, var(--ink) 8%, transparent)",
-        "purpose": "The quick-find dialog only; the one raised surface. Backdrop: oklch(0.205 0.03 264 / 0.35), written out by hand because ::backdrop cannot read root custom properties in browsers before 2024."
+        "name": "sheet",
+        "value": "0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05)",
+        "purpose": "Every sheet: a hairline ring and a contact shadow."
       },
       {
-        "name": "ring-speculative",
-        "value": "inset 0 0 0 1.5px var(--key)",
-        "purpose": "Stroke, not elevation: the outline that is the whole fill of a speculative cell or square."
+        "name": "control",
+        "value": "0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1.5px rgba(0, 0, 0, 0.08)",
+        "purpose": "Secondary buttons and the white search input."
       },
       {
-        "name": "ring-linked",
-        "value": "inset 0 0 0 2px var(--ink)",
-        "purpose": "Stroke, not elevation: a cell linked to the selected track or claim."
+        "name": "float",
+        "value": "0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 18px 40px -12px rgba(0, 0, 0, 0.28), 0 4px 10px -4px rgba(0, 0, 0, 0.1)",
+        "purpose": "Find panel, phone sidebar, focused skip link."
       },
       {
-        "name": "ring-held",
-        "value": "inset 0 0 0 1px var(--held)",
-        "purpose": "Stroke, not elevation: a benchmark gate that held."
+        "name": "chip-lift",
+        "value": "0 3px 8px -3px rgba(0, 0, 0, 0.25)",
+        "purpose": "A linked track chip on hover, with a 1px rise."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid rgba(0, 113, 227, 0.5); outline-offset: 1px",
+        "purpose": "Every :focus-visible."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 0.5px #0071e3, 0 0 0 3.5px rgba(0, 113, 227, 0.35)",
+        "purpose": "Focused search input."
+      },
+      {
+        "name": "glass",
+        "value": "backdrop-filter: saturate(180%) blur(20px)",
+        "purpose": "Sidebar, toolbar, sticky table heads. 30px on the phone sidebar, 40px on find."
       }
     ],
     "motion": [
       {
         "name": "ease",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The one easing curve, for every state transition."
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "The one easing for every transition."
       },
       {
-        "name": "state",
-        "value": "180ms",
-        "purpose": "Cells and claim rows: opacity, background-color and color (cells also box-shadow). The disclosure chevron rotates over the same duration."
+        "name": "row-hover",
+        "value": "120ms",
+        "purpose": "Table rows, claim rows, filter options."
       },
       {
-        "name": "shell-state",
-        "value": "150ms",
-        "purpose": "Shell nav links and the find button: color, background-color, border-color. Differs from the 180ms rule; recorded as built."
+        "name": "control-hover",
+        "value": "160ms",
+        "purpose": "Sidebar rows, toolbar buttons, chips, chip lift, search field."
       },
       {
-        "name": "dim",
-        "value": "opacity: 0.2",
-        "purpose": "Every unlinked cell and claim while a track or claim is selected."
+        "name": "coverage-link",
+        "value": "140ms to 180ms",
+        "purpose": "Coverage dimming, square scale and ring."
       },
       {
-        "name": "reduced",
-        "value": "transition-duration: 0ms",
-        "purpose": "prefers-reduced-motion: reduce zeroes every transition and animation."
+        "name": "disclosure",
+        "value": "200ms",
+        "purpose": "Chevron rotation on disclosures."
+      },
+      {
+        "name": "find-open",
+        "value": "220ms",
+        "purpose": "Find panel opens with a 0.375rem drop and 98.5% scale."
+      },
+      {
+        "name": "sidebar-popover",
+        "value": "280ms translate, 200ms opacity",
+        "purpose": "Phone sidebar slides in from 1.5rem."
+      },
+      {
+        "name": "toolbar-scroll",
+        "value": "scroll(root): material 0 to 1.5rem; title 2.5rem to 4.5rem",
+        "purpose": "Scroll-driven toolbar material and title."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0ms",
+        "purpose": "All transitions and animations off; toolbar scroll animations removed."
       }
     ],
     "breakpoints": [
       {
-        "name": "narrowest",
-        "value": "24rem",
-        "purpose": "Any chip may wrap."
-      },
-      {
-        "name": "small",
-        "value": "40rem",
-        "purpose": "The problems table and benchmark measure rows stack; problem-list meta moves under the title."
-      },
-      {
         "name": "phone",
-        "value": "48rem",
-        "purpose": "Family sections replace the table; index tables become wrapped rows; chips on the projects index stay whole; shell drops descriptor, stamp and key hint; display and headline step down."
+        "value": "40rem"
       },
       {
-        "name": "narrow",
-        "value": "56rem",
-        "purpose": "Cell titles hyphenate automatically; benchmark strips and system panels stack."
+        "name": "stack-tables",
+        "value": "44rem"
       },
       {
-        "name": "detail",
-        "value": "60rem",
-        "purpose": "The Plate moves above the reading column; the problem filters fold into a disclosure, closed on load unless the URL carries a filter."
+        "name": "coverage-list",
+        "value": "52rem"
       },
       {
-        "name": "head",
-        "value": "64rem",
-        "purpose": "Map legend moves under the title; the nav scrolls, centres the current view on load, and fades at the right edge, and at the left once scrolled."
+        "name": "sidebar-popover",
+        "value": "56rem"
       },
       {
-        "name": "map",
-        "value": "80rem",
-        "purpose": "Claims column moves under the table; the table stops sticking."
+        "name": "board-fold",
+        "value": "60rem"
       },
       {
-        "name": "short",
-        "value": "50rem (max-height)",
-        "purpose": "The table stops sticking on short viewports."
+        "name": "detail-single",
+        "value": "62rem"
       }
     ]
   },
   "components": [
     {
-      "name": "Shell",
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action in a view, in Apple blue.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Open in GitHub</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 6px; height: 1.875rem; padding: 0 12px; border: 0; border-radius: 7px; font: 500 0.8125rem/1 var(--font); white-space: nowrap; cursor: pointer; } .ds-btn-primary { background: #0071e3; color: #fff; box-shadow: 0 1px 1.5px rgba(0,0,0,0.12); } .ds-btn-primary:hover { background: #0077ed; } .ds-btn:focus-visible { outline: 3px solid rgba(0,113,227,0.5); outline-offset: 1px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A white push button with a hairline ring, for every other action.",
+      "html": "<button class=\"ds-btn2\">Show all problems</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; height: 1.875rem; padding: 0 12px; border: 0; border-radius: 7px; background: #fff; color: #1d1d1f; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.14), 0 1px 1.5px rgba(0,0,0,0.08); font: 500 0.8125rem/1 var(--font); cursor: pointer; } .ds-btn2:hover { background: #fbfbfd; } .ds-btn2:active { background: #f0f0f2; } .ds-btn2:focus-visible { outline: 3px solid rgba(0,113,227,0.5); outline-offset: 1px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "A white field with a blue focus halo, as on the problems board.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"><circle cx=\"8.75\" cy=\"8.75\" r=\"5.25\"/><path d=\"m12.6 12.6 4.15 4.15\"/></svg><input placeholder=\"Filter problems\"></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 7px; width: 18rem; height: 2rem; padding: 0 10px; border-radius: 8px; background: #fff; color: #6e6e73; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.14), 0 1px 1.5px rgba(0,0,0,0.08); transition: box-shadow 160ms cubic-bezier(0.2,0.8,0.2,1); } .ds-search:focus-within { box-shadow: 0 0 0 0.5px #0071e3, 0 0 0 3.5px rgba(0,113,227,0.35); } .ds-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 0.8125rem var(--font); color: #1d1d1f; } .ds-search input::placeholder { color: #6e6e73; }"
+    },
+    {
+      "name": "Sidebar",
       "kind": "nav",
-      "refersTo": "shell",
-      "description": "Sticky ink band: mark, wordmark, views, quick find, commit stamp. The current view inverts.",
-      "html": "<header class=\"ds-shell\"><a class=\"ds-brand\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"9\" height=\"9\" fill=\"currentColor\"/><rect x=\"12\" y=\"1\" width=\"9\" height=\"9\" fill=\"currentColor\" opacity=\"0.55\"/><rect x=\"1\" y=\"12\" width=\"9\" height=\"9\" fill=\"currentColor\" opacity=\"0.22\"/><rect x=\"12.75\" y=\"12.75\" width=\"7.5\" height=\"7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.2 1.6\"/></svg><b>Lab</b><span>AI Verification Observatory</span></a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Map</a><a href=\"#\">Claims</a><a href=\"#\">Tracks</a><a href=\"#\">Problems</a></nav><button class=\"ds-find-open\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M11 11l3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg> Find <kbd>/</kbd></button><a class=\"ds-stamp\" href=\"#\">knowledge-base<br>0e3910d · 2026-12-02</a></header>",
-      "css": ".ds-shell { display: flex; align-items: center; gap: 1.5rem; height: var(--shell-h); padding: 0 var(--gutter); background: var(--ink); color: var(--on-ink); font-family: var(--sans); } .ds-brand { display: flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; } .ds-brand b { font-weight: 800; font-stretch: 112%; font-size: var(--t-l); letter-spacing: -0.01em; } .ds-brand span { font-size: var(--t-xs); color: var(--on-ink-2); line-height: 1.15; max-width: 9rem; } .ds-nav { display: flex; gap: 0.15rem; flex: 1; } .ds-nav a { text-decoration: none; font-size: var(--t-s); font-weight: 500; padding: 0.35rem 0.6rem; border-radius: var(--radius); color: var(--on-ink-2); transition: color 150ms var(--ease), background-color 150ms var(--ease); } .ds-nav a:hover { color: var(--on-ink); background: color-mix(in oklch, var(--on-ink) 8%, transparent); } .ds-nav a[aria-current=\"page\"] { color: var(--ink); background: var(--on-ink); } .ds-shell :focus-visible { outline: 2px solid var(--on-ink); outline-offset: 2px; } .ds-find-open { display: flex; align-items: center; gap: 0.5rem; font: inherit; font-size: var(--t-s); background: color-mix(in oklch, var(--on-ink) 7%, transparent); border: 1px solid color-mix(in oklch, var(--on-ink) 14%, transparent); border-radius: var(--radius); color: var(--on-ink-2); padding: 0.3rem 0.5rem 0.3rem 0.6rem; cursor: pointer; transition: border-color 150ms var(--ease), color 150ms var(--ease); } .ds-find-open:hover { color: var(--on-ink); border-color: color-mix(in oklch, var(--on-ink) 35%, transparent); } .ds-find-open kbd { font: 500 var(--t-2xs) var(--mono); border: 1px solid color-mix(in oklch, var(--on-ink) 20%, transparent); border-radius: var(--radius); padding: 0 0.3rem; } .ds-stamp { font: 400 var(--t-xs) / 1.2 var(--mono); color: var(--on-ink-2); text-decoration: none; text-align: right; } .ds-stamp:hover { color: var(--on-ink); }"
+      "refersTo": "sidebar-row",
+      "description": "Frosted sidebar rows with blue icons, counts and a current-page fill.",
+      "html": "<nav class=\"ds-side\"><a class=\"ds-side-row\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"6\" height=\"6\" rx=\"1.6\"/><rect x=\"11\" y=\"3\" width=\"6\" height=\"6\" rx=\"1.6\"/><rect x=\"3\" y=\"11\" width=\"6\" height=\"6\" rx=\"1.6\"/><rect x=\"11\" y=\"11\" width=\"6\" height=\"6\" rx=\"1.6\"/></svg><span>Overview</span><span class=\"ds-n\"></span></a><a class=\"ds-side-row\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5.25h8.25M8 10h8.25M8 14.75h8.25\"/><rect x=\"3.25\" y=\"4\" width=\"2.5\" height=\"2.5\" rx=\".75\"/><rect x=\"3.25\" y=\"8.75\" width=\"2.5\" height=\"2.5\" rx=\".75\"/><rect x=\"3.25\" y=\"13.5\" width=\"2.5\" height=\"2.5\" rx=\".75\"/></svg><span>Tracks</span><span class=\"ds-n\">35</span></a><a class=\"ds-side-row\"><i class=\"ds-dot\" style=\"background:#34c759\"></i><span>Collect evidence</span><span class=\"ds-n\">8</span></a></nav>",
+      "css": ".ds-side { width: 15.5rem; padding: 10px; display: grid; gap: 1px; background: rgba(236,236,240,0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); } .ds-side-row { display: grid; grid-template-columns: 1.25rem minmax(0,1fr) auto; align-items: center; gap: 8px; min-height: 1.875rem; padding: 0 8px; border-radius: 6px; font: 450 0.8125rem var(--font); color: #1d1d1f; text-decoration: none; cursor: pointer; transition: background-color 160ms cubic-bezier(0.2,0.8,0.2,1); } .ds-side-row svg { color: #0071e3; justify-self: center; } .ds-side-row:hover { background: rgba(118,118,128,0.08); } .ds-side-row[aria-current='page'] { background: rgba(0,0,0,0.085); font-weight: 550; } .ds-n { font-size: 0.75rem; color: #5f5f64; font-variant-numeric: tabular-nums; } .ds-dot { width: 0.625rem; height: 0.625rem; border-radius: 50%; justify-self: center; }"
     },
     {
-      "name": "Track Cell",
-      "kind": "custom",
-      "refersTo": "track-cell",
-      "description": "One research track. Family hue, maturity fill; open problems top left with high-priority ticks, project disc top right. Hover inverts to ink.",
-      "html": "<div class=\"ds-cells ds-fam-collect\"><a class=\"ds-cell ds-m-deployable\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">1</span><span class=\"ds-cell-p ds-none\"></span></span><span class=\"ds-cell-t\">Physical inspection</span></a><a class=\"ds-cell ds-m-engineering\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">3<span class=\"ds-cell-hi\"><i></i><i></i></span></span><span class=\"ds-cell-p ds-none\"></span></span><span class=\"ds-cell-t\">Network certifier</span></a><a class=\"ds-cell ds-m-research\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">5<span class=\"ds-cell-hi\"><i></i><i></i></span></span><span class=\"ds-cell-p\">1</span></span><span class=\"ds-cell-t\">Memory exhaustion</span></a><a class=\"ds-cell ds-m-speculative\" href=\"#\"><span class=\"ds-cell-top\"><span class=\"ds-cell-n\">2</span><span class=\"ds-cell-p ds-none\"></span></span><span class=\"ds-cell-t\">Trustworthy prover hardware</span></a></div>",
-      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-m-deployable { background: var(--solid); color: var(--on-ink); } .ds-m-engineering { background: var(--tint); color: var(--ink); } .ds-m-research { background: var(--pale); color: var(--ink); } .ds-m-speculative { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--key); } .ds-cells { display: grid; grid-template-columns: repeat(2, 7.75rem); gap: 1px; background: var(--rule); border: 1px solid var(--rule); font-family: var(--sans); font-variant-numeric: tabular-nums; } .ds-cell { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; text-decoration: none; padding: 0.45rem 0.55rem 0.5rem; min-height: 4.6rem; transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease); } .ds-cell-top { display: flex; justify-content: space-between; align-items: flex-start; line-height: 1; } .ds-cell-n { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; font-size: var(--t-s); font-stretch: 100%; } .ds-cell-hi { display: inline-flex; gap: 2px; } .ds-cell-hi i { width: 5px; height: 5px; background: currentColor; border-radius: 1px; } .ds-cell-p { font: 600 var(--t-2xs)/1 var(--sans); min-width: 1.05rem; height: 1.05rem; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--on-ink); } .ds-m-deployable .ds-cell-p { background: var(--on-ink); color: var(--deep); } .ds-none { visibility: hidden; } .ds-cell-t { font-weight: 650; font-stretch: 84%; font-size: var(--t-s); line-height: 1.12; letter-spacing: -0.005em; hyphens: manual; } .ds-cell:hover, .ds-cell:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: none; outline: none; } .ds-cell:hover .ds-cell-p, .ds-cell:focus-visible .ds-cell-p { background: var(--on-ink); color: var(--ink); }"
+      "name": "Track Chips by Maturity",
+      "kind": "chip",
+      "refersTo": "track-chip-deployable",
+      "description": "Hue by area, fill by maturity: solid ink, 30% tint, 10% wash, outline; a gap is dashed and neutral.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-tchip ds-dep\">Physical inspection <b>1</b></a><a class=\"ds-tchip ds-eng\">Network certifier <b>3</b></a><a class=\"ds-tchip ds-res\">Proof of useful work <b>6</b></a><a class=\"ds-tchip ds-spec\">Trustworthy prover hardware <b>2</b></a><span class=\"ds-gap\">No track yet</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; --area: #34c759; --ink: #1f7f38; } .ds-tchip { display: inline-flex; align-items: baseline; gap: 7px; padding: 5px 10px; border-radius: 6px; font: 500 0.8125rem/1.25 var(--font); letter-spacing: -0.01em; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.2,0.8,0.2,1), box-shadow 160ms cubic-bezier(0.2,0.8,0.2,1); } .ds-tchip b { font-size: 0.75rem; font-weight: 600; color: #6e6e73; } .ds-dep { background: var(--ink); color: #fff; } .ds-dep b { color: rgba(255,255,255,0.82); } .ds-eng { background: color-mix(in srgb, var(--area) 30%, #fff); color: #1d1d1f; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); } .ds-res { background: color-mix(in srgb, var(--area) 10%, #fff); color: #1d1d1f; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent); } .ds-spec { background: #fff; color: #1d1d1f; box-shadow: inset 0 0 0 1.5px var(--ink); } .ds-tchip:hover { transform: translateY(-1px); filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12)); } .ds-gap { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 6px; border: 1px dashed #86868b; color: #6e6e73; font: 500 0.75rem var(--font); }"
     },
     {
-      "name": "Gap Cell",
-      "kind": "custom",
-      "refersTo": "gap-cell",
-      "description": "A claim no track covers: a dashed blank with \"?\" under the \"No track yet\" head. Hover, focus or selection inverts it to ink and turns the border solid.",
-      "html": "<div class=\"ds-gaps\"><h4 class=\"ds-gaps-h\">No track yet<span>3</span></h4><a class=\"ds-gapcell\" href=\"#\"><span class=\"ds-gap-n\">?</span><span class=\"ds-gap-t\">Major decisions about this compute are made by specified parties.</span></a></div>",
-      "css": ".ds-gaps { display: grid; gap: 1px; width: 15rem; font-family: var(--sans); } .ds-gaps-h { margin: 0; display: flex; justify-content: space-between; font-size: var(--t-xs); font-weight: 650; line-height: 1.15; color: var(--ink-2); padding: 0.3rem 0.55rem 0.4rem; border-top: 3px dashed var(--ink-3); } .ds-gaps-h span { font-weight: 500; color: var(--ink-3); } .ds-gapcell { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; min-height: 4.6rem; padding: 0.45rem 0.55rem 0.5rem; text-decoration: none; border: 1.5px dashed var(--ink-3); background: var(--ground); color: var(--ink); transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease); } .ds-gap-n { font-weight: 700; font-size: var(--t-s); line-height: 1; } .ds-gap-t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--t-s); font-stretch: 90%; font-weight: 500; line-height: 1.3; } .ds-gapcell:hover, .ds-gapcell:focus-visible { border-style: solid; border-color: var(--ink); background: var(--ink); color: var(--on-ink); outline: none; }"
+      "name": "Status Badges and Priority",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Status words as pills; strength quiet; not started dashed; retracted struck in red; Reminders-style priority marks.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-prio\">!!!</span><span class=\"ds-prio ds-p2\">!!</span><span class=\"ds-prio ds-p3\">!</span><span class=\"ds-badge ds-quiet\">moderate</span><span class=\"ds-badge ds-held\">reproduced</span><span class=\"ds-badge ds-broke\">retracted</span><span class=\"ds-badge\">running</span><span class=\"ds-badge ds-dashed\">not started</span></div>",
+      "css": ".ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font); } .ds-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: rgba(118,118,128,0.08); color: #1d1d1f; font-size: 0.75rem; font-weight: 500; line-height: 1.35; white-space: nowrap; } .ds-quiet { background: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14); color: #6e6e73; } .ds-dashed { background: none; border: 1px dashed #86868b; color: #6e6e73; } .ds-held { color: #1f7f38; background: color-mix(in srgb, #1f7f38 10%, #fff); } .ds-broke { color: #d70015; background: color-mix(in srgb, #d70015 8%, #fff); text-decoration: line-through; } .ds-prio { width: 1.5em; font-weight: 750; letter-spacing: -0.06em; color: #1d1d1f; font-size: 0.875rem; } .ds-p2 { color: #6e6e73; } .ds-p3 { color: #6e6e73; font-weight: 600; }"
     },
     {
-      "name": "Claim Row",
-      "kind": "custom",
-      "refersTo": "claim-row",
-      "description": "A claim with its coverage strip: one square per covering track in family and maturity, tiled on a hairline. A claim with no track shows the \"?\" blank.",
-      "html": "<ul class=\"ds-claims\"><li><a class=\"ds-claim\" href=\"#\"><span class=\"ds-cov ds-tiles\"><i class=\"ds-sq ds-fam-collect ds-m-deployable\"></i><i class=\"ds-sq ds-fam-protocols ds-m-deployable\"></i><i class=\"ds-sq ds-fam-collect ds-m-engineering\"></i><i class=\"ds-sq ds-fam-collect ds-m-research\"></i></span><span>Declared compute is off and stays off.</span></a></li><li><a class=\"ds-claim\" href=\"#\"><span class=\"ds-cov\"><i class=\"ds-blank-q\">?</i></span><span>Major decisions about this compute are made by specified parties.</span></a></li></ul>",
-      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-m-deployable { background: var(--solid); color: var(--on-ink); } .ds-m-engineering { background: var(--tint); color: var(--ink); } .ds-m-research { background: var(--pale); color: var(--ink); } .ds-m-speculative { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--key); } .ds-claims { list-style: none; margin: 0; padding: 0; width: 26rem; font-family: var(--sans); } .ds-claim { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.5rem 0.4rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); font-size: var(--t-s); line-height: 1.38; transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease); } .ds-cov { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.2rem; } .ds-tiles { justify-self: start; gap: 1px; padding: 1px; background: var(--rule-2); } .ds-sq { width: 0.75rem; height: 0.75rem; border-radius: 1px; box-shadow: none; } .ds-sq.ds-m-speculative { box-shadow: inset 0 0 0 1.5px var(--key); } .ds-blank-q { width: 2rem; height: 1rem; display: grid; place-items: center; border: 1.5px dashed var(--ink-3); color: var(--ink-2); font: 700 var(--t-2xs)/1 var(--sans); font-style: normal; } .ds-claim:hover span:last-child { text-decoration: underline; text-decoration-color: var(--rule-2); } .ds-claim:focus-visible { background: var(--ink); color: var(--on-ink); outline: none; } .ds-claim:focus-visible .ds-blank-q { border-color: var(--on-ink-2); color: var(--on-ink); }"
-    },
-    {
-      "name": "Plate",
+      "name": "Sheet with Group Heading",
       "kind": "card",
-      "refersTo": "plate",
-      "description": "Fixed furniture on every detail page: note type, key facts, and the source file at the commit the build read.",
-      "html": "<aside class=\"ds-plate ds-fam-collect\"><p class=\"ds-type-tag\"><i class=\"ds-dot\"></i>Track</p><dl><dt>Maturity</dt><dd><i class=\"ds-sw ds-m-deployable\"></i>deployable</dd><dt>Status</dt><dd>open</dd><dt>Open problems</dt><dd>1</dd></dl><div class=\"ds-plate-src\"><a href=\"#\"><span class=\"ds-mono\">tracks/physical-inspection.md</span></a><span>at <span class=\"ds-mono\">0e3910d</span> · changed 2026-12-02</span></div></aside>",
-      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-m-deployable { background: var(--solid); color: var(--on-ink); } .ds-m-engineering { background: var(--tint); color: var(--ink); } .ds-m-research { background: var(--pale); color: var(--ink); } .ds-m-speculative { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--key); } .ds-plate { width: 19rem; background: var(--panel); border: 1px solid var(--rule); padding: 1rem 1.1rem 1.1rem; display: grid; gap: 0.9rem; font-family: var(--sans); font-size: var(--t-s); color: var(--ink); } .ds-type-tag { margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; font: 600 var(--t-2xs) / 1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); } .ds-dot { width: 0.6rem; height: 0.6rem; background: var(--key); border-radius: 1px; } .ds-sw { width: 0.75rem; height: 0.75rem; border-radius: 1px; display: inline-block; margin-right: 0.3rem; } .ds-plate dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: baseline; } .ds-plate dt { color: var(--ink-3); font-size: var(--t-xs); } .ds-plate dd { margin: 0; display: flex; align-items: center; } .ds-plate-src { border-top: 1px solid var(--rule); padding-top: 0.75rem; display: grid; gap: 0.2rem; color: var(--ink-3); font-size: var(--t-xs); word-break: break-all; } .ds-plate-src a { color: var(--ink-2); text-decoration-color: var(--rule-2); text-underline-offset: 0.2em; } .ds-plate-src a:hover { text-decoration-color: currentColor; } .ds-mono { font-family: var(--mono); font-size: max(0.75rem, 0.86em); }"
+      "refersTo": "sheet",
+      "description": "A titled group: heading outside, white sheet below with hairline rows.",
+      "html": "<section class=\"ds-group\"><h2>Claims <span>23</span></h2><ul class=\"ds-sheet\"><li><a>Compute used for training stays under the agreed threshold</a><span class=\"ds-sq\"></span></li><li><a>No undeclared cluster exists</a><span class=\"ds-gapc\">No track yet</span></li></ul></section>",
+      "css": ".ds-group { display: grid; gap: 10px; padding: 20px; background: #f5f5f7; font-family: var(--font); } .ds-group h2 { margin: 0; font-size: 1.25rem; font-weight: 650; letter-spacing: -0.016em; color: #1d1d1f; } .ds-group h2 span { font-size: 0.9375rem; font-weight: 450; color: #6e6e73; } .ds-sheet { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 12px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.05); } .ds-sheet li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 16px 13px 20px; font-size: 0.875rem; font-weight: 500; color: #1d1d1f; transition: background-color 120ms cubic-bezier(0.2,0.8,0.2,1); } .ds-sheet li + li { border-top: 1px solid rgba(0,0,0,0.08); } .ds-sheet li:hover { background: rgba(118,118,128,0.045); } .ds-sheet li:hover a { color: #0066cc; } .ds-sq { width: 0.75rem; height: 0.75rem; border-radius: 3px; background: #1f7f38; } .ds-gapc { padding: 4px 10px; border-radius: 6px; border: 1px dashed #86868b; color: #6e6e73; font-size: 0.75rem; }"
     },
     {
-      "name": "Weight",
-      "kind": "chip",
-      "refersTo": "weight-status-reproduced",
-      "description": "A finding's status and strength, always together. The strength segment is wash with ink text behind an ink divider; reproduced fills held green; retracted stays visible with a dashed red border and struck strength.",
-      "html": "<div class=\"ds-row\"><span class=\"ds-weight ds-w-reproduced\"><span class=\"ds-w-strength\">measured</span><span class=\"ds-w-status\">reproduced</span></span><span class=\"ds-weight ds-w-retracted\"><span class=\"ds-w-strength\">sampled</span><span class=\"ds-w-status\">retracted</span></span></div>",
-      "css": ".ds-row { display: flex; gap: 1rem; font-family: var(--sans); } .ds-weight { display: inline-flex; align-items: stretch; font-size: var(--t-xs); font-weight: 600; line-height: 1; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; white-space: nowrap; color: var(--ink); } .ds-weight > span { padding: 0.3rem 0.45rem; } .ds-w-strength { background: var(--wash); color: var(--ink); border-right: 1px solid var(--ink); } .ds-w-reproduced .ds-w-status { background: var(--held); color: var(--on-ink); } .ds-w-retracted { border-style: dashed; border-color: var(--broke); } .ds-w-retracted .ds-w-strength { background: transparent; color: var(--ink-3); text-decoration: line-through; border-right-color: var(--broke); } .ds-w-retracted .ds-w-status { color: var(--broke); }"
-    },
-    {
-      "name": "Lifecycle",
-      "kind": "chip",
-      "refersTo": "lifecycle",
-      "description": "A project's or red-team target's status, in its source's words. Outlined in ink; dashed Third Ink when it reads scaffold, not started or not stated.",
-      "html": "<div class=\"ds-row\"><span class=\"ds-lc\">active</span><span class=\"ds-lc ds-quiet\">scaffold</span><span class=\"ds-lc ds-quiet\">not stated</span></div>",
-      "css": ".ds-row { display: flex; gap: 1rem; font-family: var(--sans); } .ds-lc { display: inline-block; font-size: var(--t-xs); font-weight: 600; line-height: 1; white-space: nowrap; padding: 0.25rem 0.45rem; border: 1px solid var(--ink); border-radius: var(--radius); color: var(--ink); } .ds-lc.ds-quiet { border: 1.5px dashed var(--ink-3); color: var(--ink-2); }"
-    },
-    {
-      "name": "Family Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "A linked track or area, led by its family key dot. Wash ground, darkens to the hairline on hover.",
-      "html": "<a class=\"ds-chip ds-fam-analyse\" href=\"#\"><i class=\"ds-dot\"></i>Proof of inference</a>",
-      "css": ".ds-fam-quantify { --h: 66; --c: 0.12; } .ds-fam-collect { --h: 148; --c: 0.12; } .ds-fam-analyse { --h: 252; --c: 0.14; } .ds-fam-defend { --h: 28; --c: 0.16; } .ds-fam-protocols { --h: 308; --c: 0.13; } .ds-fam-strategy { --h: 196; --c: 0.1; } .ds-fam-methods { --h: 262; --c: 0.035; } [class*=\"ds-fam-\"] { --solid: oklch(0.5 var(--c) var(--h)); --tint: oklch(0.82 calc(var(--c) * 0.62) var(--h)); --pale: oklch(0.935 calc(var(--c) * 0.3) var(--h)); --key: oklch(0.56 var(--c) var(--h)); --deep: oklch(0.38 calc(var(--c) * 0.8) var(--h)); } .ds-chip { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; line-height: 1; padding: 0.3rem 0.45rem; border-radius: var(--radius); background: var(--wash); color: var(--ink-2); white-space: nowrap; text-decoration: none; } .ds-chip:hover { color: var(--ink); background: var(--rule); } .ds-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .ds-dot { width: 0.6rem; height: 0.6rem; flex: none; background: var(--key); border-radius: 1px; }"
-    },
-    {
-      "name": "Priority Mark",
+      "name": "Inspector",
       "kind": "custom",
-      "refersTo": "priority-mark",
-      "description": "One scale for priority everywhere: three 6px squares filled ink from the left.",
-      "html": "<div class=\"ds-row\"><span class=\"ds-prio\" role=\"img\" aria-label=\"high priority\"><i></i><i></i><i></i></span><span class=\"ds-prio\" role=\"img\" aria-label=\"medium priority\"><i></i><i></i><i class=\"ds-off\"></i></span><span class=\"ds-prio\" role=\"img\" aria-label=\"low priority\"><i></i><i class=\"ds-off\"></i><i class=\"ds-off\"></i></span></div>",
-      "css": ".ds-row { display: flex; gap: 1.5rem; } .ds-prio { display: inline-flex; gap: 2px; } .ds-prio i { width: 6px; height: 6px; background: var(--ink); border-radius: 1px; } .ds-prio i.ds-off { background: var(--rule-2); }"
+      "refersTo": "sheet",
+      "description": "The sheet on every note page: type, fields, the source file at its commit, Copy permalink.",
+      "html": "<aside class=\"ds-insp\"><h2><i class=\"ds-dot\"></i>Track</h2><dl><dt>Maturity</dt><dd>research</dd><dt>Status</dt><dd><span class=\"ds-b\">open</span></dd></dl><div class=\"ds-src\"><a>tracks/proof-of-useful-work.md</a><span>at <code>0e3910d</code>, changed 2026-11-28</span><button>Copy permalink</button></div></aside>",
+      "css": ".ds-insp { width: 19.5rem; background: #fff; border-radius: 12px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.05); font: 400 0.8125rem/1.45 var(--font); color: #1d1d1f; } .ds-insp h2 { display: flex; align-items: center; gap: 8px; margin: 0; padding: 14px 16px 12px; font-size: 0.8125rem; font-weight: 600; } .ds-dot { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #34c759; } .ds-insp dl { margin: 0; padding: 0 16px; display: grid; grid-template-columns: 6.75rem 1fr; } .ds-insp dt, .ds-insp dd { margin: 0; padding: 10px 0; border-top: 1px solid rgba(0,0,0,0.08); } .ds-insp dt { color: #6e6e73; } .ds-b { padding: 2px 8px; border-radius: 999px; background: rgba(118,118,128,0.08); font-size: 0.75rem; font-weight: 500; } .ds-src { display: grid; gap: 6px; padding: 14px 16px 16px; border-top: 1px solid rgba(0,0,0,0.08); background: #fafafc; border-radius: 0 0 12px 12px; font-size: 0.75rem; color: #6e6e73; } .ds-src a { color: #0066cc; font-family: ui-monospace, 'SF Mono', Menlo, monospace; cursor: pointer; } .ds-src a:hover { text-decoration: underline; } .ds-src code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; } .ds-src button { all: unset; justify-self: start; color: #0066cc; cursor: pointer; } .ds-src button:hover { text-decoration: underline; } .ds-src button:focus-visible { outline: 3px solid rgba(0,113,227,0.5); outline-offset: 1px; border-radius: 3px; }"
     },
     {
       "name": "Quick Find",
-      "kind": "input",
-      "refersTo": "find-dialog",
-      "description": "The one raised surface: search field with esc hint, results with a type column; the active result inverts to ink.",
-      "html": "<div class=\"ds-find\"><div class=\"ds-find-box\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M11 11l3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg><input type=\"search\" placeholder=\"Find a track, problem, claim, project or source\"><kbd>esc</kbd></div><ul class=\"ds-find-list\"><li class=\"ds-active\"><a href=\"#\"><span class=\"ds-find-k\">Track</span><span>Proof of inference</span></a></li><li><a href=\"#\"><span class=\"ds-find-k\">Problem</span><span>Inspection persistence</span></a></li></ul></div>",
-      "css": ".ds-find { width: 32rem; background: var(--panel); color: var(--ink); border: 1px solid var(--rule-2); border-radius: var(--radius); box-shadow: 0 24px 60px -20px color-mix(in oklch, var(--ink) 35%, transparent), 0 2px 6px color-mix(in oklch, var(--ink) 8%, transparent); font-family: var(--sans); } .ds-find-box { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); color: var(--ink-3); } .ds-find-box input { flex: 1; border: 0; outline: 0; background: none; font: inherit; font-size: var(--t-l); color: var(--ink); } .ds-find-box input::placeholder { color: var(--ink-3); } .ds-find-box kbd { font: 500 var(--t-2xs) var(--mono); border: 1px solid var(--rule-2); border-radius: var(--radius); padding: 0.05rem 0.3rem; } .ds-find-list { list-style: none; margin: 0; padding: 0.35rem; } .ds-find-list a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; align-items: baseline; padding: 0.5rem 0.65rem; text-decoration: none; color: inherit; border-radius: var(--radius); } .ds-find-list .ds-active a, .ds-find-list a:hover, .ds-find-list a:focus-visible { background: var(--ink); color: var(--on-ink); outline: none; } .ds-find-k { font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); } .ds-active .ds-find-k, .ds-find-list a:hover .ds-find-k { color: var(--on-ink-2); }"
+      "kind": "custom",
+      "refersTo": "find-row-selected",
+      "description": "Spotlight-style panel on frosted material; the selected row fills Apple blue.",
+      "html": "<div class=\"ds-find\"><div class=\"ds-fbox\"><input value=\"proof\"><kbd>esc</kbd></div><ul><li class=\"ds-sel\"><i>T</i><span>Proof of useful work<small>Can useful work double as proof of compute?</small></span><em>Track</em></li><li><i>P</i><span>Proof size under load<small>An open problem on Proof of inference</small></span><em>Problem</em></li></ul></div>",
+      "css": ".ds-find { width: 32rem; border-radius: 16px; overflow: hidden; background: rgba(250,250,252,0.84); backdrop-filter: saturate(180%) blur(40px); -webkit-backdrop-filter: saturate(180%) blur(40px); box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1), 0 18px 40px -12px rgba(0,0,0,0.28), 0 4px 10px -4px rgba(0,0,0,0.1); font-family: var(--font); color: #1d1d1f; } .ds-fbox { display: flex; align-items: center; gap: 12px; min-height: 3.75rem; padding: 0 18px; border-bottom: 1px solid rgba(0,0,0,0.08); } .ds-fbox input { flex: 1; border: 0; outline: 0; background: transparent; font: 400 1.375rem var(--font); letter-spacing: -0.022em; } .ds-fbox kbd { padding: 3px 7px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14); font: 500 0.6875rem var(--font); color: #6e6e73; } .ds-find ul { list-style: none; margin: 0; padding: 4px 8px 8px; } .ds-find li { display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 9px; cursor: pointer; } .ds-find i { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 7px; background: rgba(118,118,128,0.08); color: #6e6e73; font-style: normal; font-size: 0.75rem; } .ds-find span { display: grid; font-size: 0.875rem; font-weight: 500; } .ds-find small, .ds-find em { font-size: 0.75rem; font-weight: 400; font-style: normal; color: #6e6e73; } .ds-find li.ds-sel { background: #0071e3; color: #fff; } .ds-find li.ds-sel small, .ds-find li.ds-sel em { color: rgba(255,255,255,0.86); } .ds-find li.ds-sel i { background: rgba(255,255,255,0.2); color: #fff; }"
     }
   ],
   "narrative": {
-    "northStar": "The Periodic Table of the Field",
-    "overview": "Lab draws AI verification research the way Mendeleev drew chemistry. One table holds every research track, grouped into seven agenda families. A cell is solid where the field can deploy today and hollow where the work is speculative. Claims that no track covers sit inside the table as dashed blanks with a question mark, left in on purpose. The page reads as an instrument: cool white ground, blue-black ink, graphite hairlines that tile cells edge to edge.\n\nDensity is the default. Modules share 1px rules with no whitespace between them, type stays small and tabular, and the first viewport carries the whole table, the counts and the legend. Colour carries two facts only: hue names the family, fill density names the maturity. Ink is reserved for the shell, for small marks and for the inversion that means selected. Width, not a second typeface, carries the type hierarchy.\n\nThe system rejects two pictures of a knowledge base: the glowing node-link graph and the card-grid dashboard. Relations show by linking in place. Point at or focus a claim and the tracks that give evidence for it stay lit while everything else drops back. Every surface that shows a fact names the file and commit it came from, because the lab renders and never authors.",
+    "northStar": "The Research Workspace, Finished Like a First-Party App",
+    "overview": "**Creative North Star: \"The Research Workspace, Finished Like a First-Party App\"**\n\nLab is a research dashboard drawn the way the category ships it, at the finish of Apple's own apps. A frosted sidebar lists the views and the seven agenda areas. A toolbar sits over scrolling content. Tables and lists live on white sheets laid on window grey. Every note page carries an inspector with its source file at the commit read. A Spotlight-style panel finds any note from ⌘K or /. The page is dense, quiet and light. Colour is reserved for meaning: area hue, maturity fill, interaction blue, held green and broken red.\n\nGlass is a material, not a decoration. It appears only where content scrolls beneath a surface: the sidebar, the toolbar, the find panel, sticky table heads and the phone sidebar popover. Everything else is opaque. Nothing animates on load. Interaction moves are short (120 to 200ms for hovers and toggles) and all motion stops under reduced motion.\n\nThe system rejects the marketing hero, rows of big-number tiles, and glass used for show or at the cost of legibility. Dark appearance is not designed yet: the use scene (a desk in daylight, a shared screen) set light first. Do not invent dark tokens; design dark as its own pass.",
     "keyCharacteristics": [
-      "Seven family hues, one per agenda area, each with five derived fills.",
-      "Maturity is fill density: solid, tint, pale, outline.",
-      "A gap is a dashed blank with \"?\", drawn where the missing item would sit.",
-      "Selection is ink inversion. Nothing else inverts.",
-      "Hairline tiling and flat surfaces. One shadow in the system, on the quick-find dialog.",
-      "One grotesk, Archivo, from 84% to 112% width, with tabular figures throughout.",
-      "An ink shell with a commit stamp, and the same Plate on every detail page.",
-      "State changes only, in 180ms. No entrance motion."
+      "Window grey under white sheets, separated by hairlines and a whisper of shadow.",
+      "Frosted material only where content passes beneath it.",
+      "System font stack (San Francisco on Apple devices), tabular figures everywhere, system monospace for commits, paths and hashes.",
+      "One interaction blue; links a step darker.",
+      "Seven area hues from Apple's system palette, each paired with an ink that holds 4.5:1 on white.",
+      "Maturity drawn as fill; gaps drawn dashed and neutral.",
+      "An authored icon set on a 20-unit grid with a 1.5 stroke."
     ],
     "rules": [
       {
-        "name": "The Family Rule",
-        "body": "Hue names the agenda area and nothing else. Set the family with `data-area` and take every fill from the five derived properties; never write a family colour by hand.",
+        "name": "The Ink Carries Text Rule",
+        "body": "An area's bright hue fills dots, tints and washes. Text, outlines and solid fills use the area ink.",
         "section": "colors"
       },
       {
-        "name": "The Fill Is Maturity Rule",
-        "body": "Deployable is solid with reversed text, engineering is tint, research is pale, speculative is paper white with a 1.5px inset outline in the family key. Four densities, no fifth.",
+        "name": "The One Blue Rule",
+        "body": "Blue means \"you can act here or you have acted\". It never names an area or a state of the data.",
         "section": "colors"
       },
       {
-        "name": "The One Inversion Rule",
-        "body": "An ink ground with reversed text means selected or current: the hovered, focused or chosen track cell, gap cell, claim row, filter option or quick-find result, and the current nav item. No data state borrows it: the Weight's strength segment and the Lifecycle label are outlined in ink, never filled with it.",
+        "name": "The Tertiary Is Not Text Rule",
+        "body": "label-3 is for icons and decoration. Any text in grey uses label-2.",
         "section": "colors"
       },
       {
-        "name": "The One Family Rule",
-        "body": "Archivo sets everything a reader reads. Hierarchy comes from width (set with `font-stretch`) and weight, never from a second display face.",
-        "section": "typography"
-      },
-      {
-        "name": "The Tabular Rule",
-        "body": "Every figure is tabular. The body sets `tnum`, so counts in cells, tables and the summary line align in columns.",
+        "name": "The Tabular Figures Rule",
+        "body": "`font-variant-numeric: tabular-nums` sits on `body`. Every count, date and measure lines up in a column without extra work.",
         "section": "typography"
       },
       {
         "name": "The Machine Text Rule",
-        "body": "Chivo Mono marks machine identifiers only: commit hashes, file paths, repository names, configuration and control identifiers, keyboard keys, and measured values in benchmark tables. Prose, labels and headings never use it.",
+        "body": "Monospace marks text a machine wrote: commits, paths, hashes, configs. Never use it for emphasis or labels.",
         "section": "typography"
       },
       {
-        "name": "The Hairline Tiling Rule",
-        "body": "Modules tile on 1px rules: a 1px gap over a hairline-coloured ground. Cells tile on Graphite Hairline; coverage squares tile on Strong Hairline so pale research squares keep an edge. Where a row of tiles can end short, each tile draws its own 1px outline over no background, so empty slots show ground, never a grey slab.",
+        "name": "The Sentence Case Rule",
+        "body": "Headings, group labels and buttons are sentence case. Case transforms only tidy words that come lowercase from the data: coverage category names and the first letter of a gate name. No uppercase labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Settings Group Rule",
+        "body": "A heading sits outside its sheet, never inside it as a banner.",
         "section": "layout"
       },
       {
-        "name": "The No Shrunken Table Rule",
-        "body": "A phone gets one section per family, never the seven-column table scaled down.",
+        "name": "The Page Scrolls Rule",
+        "body": "Every view prerenders and reads without JavaScript. Sticky heads and the sticky inspector keep context; nothing hijacks scroll.",
         "section": "layout"
       },
       {
-        "name": "The Flat Ground Rule",
-        "body": "Nothing that rests on the page casts a shadow. The quick-find dialog, which floats above the page, is the one raised surface.",
+        "name": "The Glass Over Motion Rule",
+        "body": "Use the frosted material only where content passes beneath the surface. A static card is opaque white.",
         "section": "elevation"
       },
       {
-        "name": "The Dashed Blank Rule",
-        "body": "A dashed line means absent, not yet, or withdrawn: gap cells, the \"?\" blank, empty states, a Lifecycle that reads scaffold, not started or not stated, a Markdown table with no filled row, a missing README status, strips and baselines with no data, a retracted finding's border. A solid line never means absence.",
+        "name": "The Float Shadow Rule",
+        "body": "The float shadow is for surfaces above the page: panels, popovers, menus. Never put it on a sheet.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed Means Absent Rule",
+        "body": "A dashed outline says \"nothing here yet\". Do not use dashes for decoration or emphasis.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do set a family with `data-area` and take every fill from `--solid`, `--tint`, `--pale`, `--key` and `--deep`.",
-      "Do map maturity to fill exactly: deployable solid with reversed text, engineering tint, research pale, speculative paper white with a 1.5px inset outline in the family key.",
-      "Do draw every gap as a dashed blank (1.5px dashed Third Ink) with \"?\", where the missing item would sit.",
-      "Do tile modules on 1px hairlines: a 1px gap over a hairline-coloured ground, cells sharing edges.",
-      "Do show a finding's status and strength together, every time, with the Weight.",
-      "Do show a project's or target's status with the Lifecycle, dashed when it reads scaffold, not started or not stated.",
-      "Do keep retracted findings in place, marked: dashed Broke Red border, strength struck through.",
-      "Do give every detail page the Plate in the same position, ending with the source file at the commit the build read.",
-      "Do carry type hierarchy with Archivo's width and weight, and keep figures tabular.",
-      "Do turn the table into one section per family at 48rem and below, cells two to a row.",
-      "Do keep page copy precise: no \"secure\", \"proven\" or \"verified\" without saying what and under which assumption."
+      "Do put content on white sheets (12px, sheet shadow) over window grey, with the heading outside the sheet.",
+      "Do use the frosted material only on surfaces content scrolls beneath: sidebar, toolbar, find, sticky table heads, phone sidebar.",
+      "Do draw maturity as fill (solid ink, 30% tint, 10% wash, outline) and every gap or absence as a dashed neutral outline.",
+      "Do set text in an area's ink, never its bright hue, and keep each ink at 4.5:1 or better on white.",
+      "Do show a finding's strength and status together, and keep retracted findings visible, struck in broke red.",
+      "Do mark commits, paths and hashes in the system monospace, and link every source path to its file at the commit read.",
+      "Do keep transitions between 120 and 200ms on the shared easing, animate nothing on load, and honour reduced motion.",
+      "Do draw new icons on the 20-unit grid with a 1.5 stroke, round caps and joins, no fill."
     ],
     "donts": [
-      "Don't use ink inversion for anything but the selected or current item.",
-      "Don't add a hue that does not name a family. Held Green and Broke Red are the only state colours.",
-      "Don't add a fifth fill density, or tint a gap to make the table look complete.",
-      "Don't hide a retracted finding, a paused track or an uncovered claim. Restyle it in place.",
-      "Don't shadow a surface that rests on the page. The quick-find dialog is the one raised surface.",
-      "Don't round a corner past 2px. The project disc is the one circle.",
-      "Don't set prose, labels or headings in Chivo Mono.",
-      "Don't set text in uppercase outside the Plate tag.",
-      "Don't shrink the table to fit a phone.",
-      "Don't add entrance motion, scroll effects or decorative transitions. State changes take 180ms on opacity, background and colour.",
-      "Don't draw relations as a node-link graph or lay entities out as a card grid."
+      "Don't build a marketing hero or a row of big-number tiles; counts belong inline in the lead.",
+      "Don't use glass as decoration or on any surface that does not have content passing beneath it.",
+      "Don't use blue for anything but interaction: not for an area, a status or a maturity.",
+      "Don't set text in label-3 (#86868b, 3.6:1); it is for icons and outlines only.",
+      "Don't put the float shadow on a sheet or a card that sits in the page.",
+      "Don't use dashed lines for anything but a gap or an absence.",
+      "Don't add a web font; the system stack is the type system.",
+      "Don't add dark-appearance tokens by inversion. Dark is not designed yet and needs its own pass."
     ]
   }
 }
